@@ -1,0 +1,449 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Kolmogorov widths of Cartesian squares}
+\fancyhead[R]{\small Ma Yicen}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ac}{\operatorname{absconv}_{\F}}
+\newcommand{\spn}{\operatorname{span}_{\F}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\Btwo}{B_2}
+\newcommand{\kap}{\kappa}
+\title{A counterexample to a uniform product inequality\texorpdfstring{\\}{ }for Kolmogorov widths}
+\author{Ma Yicen}
+\date{December 1, 2026\\[3pt]\small Unpublished draft}
+\hypersetup{pdftitle={A counterexample to a uniform product inequality for Kolmogorov widths},pdfauthor={Ma Yicen},pdfsubject={MathOverflow 233102; quantitative probabilistic counterexample}}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+For an operator between Banach spaces, let $\delta_n$ denote its Kolmogorov width with approximating subspaces of dimension at most $n$. We construct finite-dimensional operators for which $\delta_{2n}(T\times T)/\delta_n(T)$ tends to zero, when both Cartesian products carry the maximum norm. Thus the universal positive lower bound asked for in MathOverflow question 233102 fails over each of the real and complex fields. The construction combines a graph approximation with a Gaussian convex body associated with a five-point spectrum. We give explicit residual-variance and probability estimates: for every $d\in100\mathbb N$ with $d\ge10^{72}$, one can take $n=d/2$, $\dim Y=d$, and $\dim X=d^3$, with $\delta_{2n}(T\times T)\le1$ and $\delta_n(T)\ge d^{1/4}$. The large threshold is only a convenient sufficient bound.
+\end{abstract}
+
+\section{The question and the result}
+
+Fix $\F\in\{\R,\C\}$. All dimensions, linear subspaces, and absolute convex hulls in this paper are over $\F$. For a bounded operator $T:X\to Y$, write
+\begin{equation}\label{eq:width}
+\delta_n(T)=\inf\bigl\{t>0:T(B_X)\subseteq L+tB_Y
+\text{ for some }L\subseteq Y,\ \dim_{\F}L\le n\bigr\}.
+\end{equation}
+Here $B_X$ and $B_Y$ are closed unit balls. In the finite-dimensional setting used below this agrees with the usual infimum of the worst distance to an approximating subspace.
+
+In 2016, Wengenroth asked whether the elementary upper bound
+$\delta_{2n}(T\times T)\le\delta_n(T)$ has a converse with a universal positive constant \cite{MO}. The products in that question use the maximum norm on both the domain and the range. The question does not specify a scalar field; we treat the two fields separately. If instead operator Kolmogorov numbers $d_m(T)$ are indexed by $\dim L<m$, then
+\[
+\delta_n(T)=d_{n+1}(T).
+\]
+Consequently the proposed converse is $d_{2m-1}(T\times T)\ge c\,d_m(T)$ with $m=n+1$.
+
+\begin{theorem}\label{thm:main}
+Let $\F=\R$ or $\C$. For every integer $d\ge10^{72}$ divisible by $100$, there are a $d$-dimensional Banach space $Y$ over $\F$ and a linear operator
+\[
+T:\ell_1^{d^3}(\F)\longrightarrow Y
+\]
+such that, with $n=d/2$,
+\begin{equation}\label{eq:main}
+\delta_{2n}(T\times T)\le1,
+\qquad
+\delta_n(T)\ge d^{1/4}.
+\end{equation}
+The products carry the maximum norm. In particular, no universal $c>0$ can satisfy $\delta_{2n}(T\times T)\ge c\,\delta_n(T)$, even if only finite-dimensional spaces over either one of the two fields are considered.
+\end{theorem}
+
+The construction is probabilistic. It specifies a distribution and proves a positive probability of success; it does not provide the entries of a particular matrix. The proof uses only finite-dimensional linear algebra, elementary Gaussian estimates, and a volumetric covering argument.
+
+Related results of Ostrovskii \cite{Ost10} and Oikhberg--Ostrovskii \cite{OO13} show that Kolmogorov widths can change substantially when the ambient Banach space is enlarged. Their setting differs from the identical Cartesian square considered here. Gaussian convex bodies and finite nets are classical tools in this area; see \cite[Section~5]{OO13}, which credits Gluskin and Szarek. The role of the five-point spectrum below is to retain independent Gaussian noise after observing the generators of the random unit ball.
+
+\section{The construction and its deterministic geometry}
+
+Put
+\begin{equation}\label{eq:parameters}
+d=100m,\qquad n=50m,\qquad k=m,\qquad M=d^3,
+\qquad r=d^{1/4},\qquad \kap=\frac1{780}.
+\end{equation}
+Equip $\F^d$ temporarily with its Euclidean or Hermitian inner product, taken to be linear in the second variable. Decompose it orthogonally as
+\[
+\F^d=V_1\oplus\cdots\oplus V_5,\qquad \dim_{\F}V_s=d/5,
+\]
+and define the self-adjoint contraction $D$ by
+\begin{equation}\label{eq:spectrum}
+D|_{V_s}=\lambda_s I,\qquad
+(\lambda_1,\ldots,\lambda_5)=(-1,-1/2,0,1/2,1).
+\end{equation}
+For a list of vectors, our convention is
+\[
+\ac(v_1,\ldots,v_q)
+=\left\{\sum_{s=1}^q c_sv_s:c_s\in\F,\ \sum_{s=1}^q|c_s|\le1\right\}.
+\]
+Let $g_1,\ldots,g_M$ be independent standard $\F$-Gaussian vectors. A real standard coordinate is $N(0,1)$; a complex standard coordinate is $(\xi+i\zeta)/\sqrt2$, with $\xi,\zeta$ independent $N(0,1)$. Thus in both cases $\E|g_{j,s}|^2=1$.
+
+Set
+\begin{equation}\label{eq:bodies}
+A=\ac(g_j:1\le j\le M),\qquad
+B=\ac(g_j,D^2g_j:1\le j\le M).
+\end{equation}
+Almost surely, the first $d$ Gaussian vectors are linearly independent, since the determinant vanishes on a Lebesgue-null set. On this event $B$ is a compact, absorbing, absolutely convex set and is the closed unit ball of a norm. Let $Y=(\F^d,\norm{\cdot}_B)$ and define
+\begin{equation}\label{eq:operator}
+Te_j=Dg_j\qquad(1\le j\le M).
+\end{equation}
+Then $T(B_{\ell_1^M})=DA$.
+
+\begin{lemma}[Graph approximation]\label{lem:graph}
+For every spanning choice of the $g_j$, the operator in \eqref{eq:operator} satisfies $\delta_d(T\times T)\le1$.
+\end{lemma}
+\begin{proof}
+The subspace $\mathcal G_D=\{(z,Dz):z\in\F^d\}$ has dimension $d$. Given $a,b\in A$, choose $z=Da+b$. Then
+\[
+(Da,Db)-(z,Dz)=(-b,-D^2a)\in B\times B.
+\]
+Thus $DA\times DA\subseteq\mathcal G_D+B\times B$, exactly the required approximation for the maximum norm.
+\end{proof}
+
+\begin{lemma}[Uniform residual directions]\label{lem:directions}
+For every $n$-dimensional subspace $N\subseteq\F^d$, there are orthonormal $h_1,\ldots,h_k\in N$ for which the spaces
+\[
+W_i=\spn\{h_i,Dh_i,D^2h_i\}
+\]
+are mutually orthogonal and
+\begin{equation}\label{eq:residual}
+\dist_2\bigl(Dh_i,\spn\{h_i,D^2h_i\}\bigr)^2\ge\kap.
+\end{equation}
+This assertion holds for every positive $d\in100\mathbb N$.
+\end{lemma}
+\begin{proof}
+Suppose $h_1,\ldots,h_{i-1}$ have been chosen and put
+\[
+E_i=N\cap\bigcap_{\substack{j<i\\0\le s\le4}}(D^sh_j)^\perp.
+\]
+Since $i\le m$, we have $\dim E_i\ge50m-5(i-1)\ge45m+5$.
+Enumerate the ten unordered pairs $p<q$ of spectral blocks. Successively choose unit vectors
+\[
+v_{pq}\in E_i\cap(V_p\oplus V_q)^\perp
+\]
+orthogonal to all previously chosen $v$'s. After $t\le9$ choices the available dimension is at least
+\[
+(45m+5)-40m-t=5m+5-t\ge1.
+\]
+The vectors therefore exist and are orthonormal. Define $h_i=10^{-1/2}\sum_{p<q}v_{pq}$. Then $h_i\in E_i$ and $\norm{h_i}_2=1$.
+
+Let $Q_{pq}$ be the orthogonal projection onto $(V_p\oplus V_q)^\perp$. Because $v_{pq}$ is one of the orthonormal summands,
+\[
+\norm{Q_{pq}h_i}_2^2
+\ge |\ip{v_{pq}}{Q_{pq}h_i}|^2=\frac1{10}.
+\]
+Write $u_s=\norm{P_{V_s}h_i}_2^2$. The sum of the $u_s$ outside any two indices is at least $1/10$. Applying this to the two largest masses shows that the third largest mass is at least $1/30$. There are therefore three distinct spectral values with mass at least $1/30$.
+
+For any three distinct $x,y,z$ in \eqref{eq:spectrum}, elementary least squares gives
+\begin{equation}\label{eq:threepoint}
+\inf_{a,b\in\F}\sum_{t\in\{x,y,z\}}|t-a-bt^2|^2
+=\frac{[(y-x)(z-x)(z-y)]^2}
+{(y^2-z^2)^2+(z^2-x^2)^2+(x^2-y^2)^2}
+\ge\frac1{26}.
+\end{equation}
+Indeed, the vector $(y^2-z^2,z^2-x^2,x^2-y^2)$ is perpendicular to both $(1,1,1)$ and $(x^2,y^2,z^2)$. The ten rational values are recorded in Appendix~\ref{app:constants}. The same formula holds over $\C$, since imaginary coefficients cannot improve a fit to real data with real design vectors. Consequently
+\[
+\norm{Dh_i-ah_i-bD^2h_i}_2^2
+=\sum_{s=1}^5u_s|\lambda_s-a-b\lambda_s^2|^2
+\ge\frac1{30}\frac1{26}=\kap.
+\]
+Finally, for $j<i$ and $p,q\in\{0,1,2\}$,
+$\ip{D^ph_i}{D^qh_j}=\ip{h_i}{D^{p+q}h_j}=0$.
+This proves both mutual orthogonality and \eqref{eq:residual}.
+\end{proof}
+
+\section{An explicit independent Gaussian component}
+
+Fix $N$ and the deterministic vectors from Lemma~\ref{lem:directions}. Define the contraction
+\[
+R:\F^d\longrightarrow\F^k,\qquad
+Rx=(\ip{h_i}{x})_{i=1}^k,
+\]
+and the random vectors
+\begin{equation}\label{eq:observations}
+a_j=Rg_j,\qquad b_j=RD^2g_j,\qquad w_j=RDg_j.
+\end{equation}
+The projected body is $K=RB=\ac(a_j,b_j:1\le j\le M)$.
+
+\begin{lemma}[Independent residual representation]\label{lem:noise}
+There are deterministic real numbers $\alpha_i,\beta_i$ and mutually independent Gaussian vectors $\eta_1,\ldots,\eta_M\in\F^k$, independent of the entire array $(a_j,b_j)_{j=1}^M$, such that
+\begin{equation}\label{eq:noise}
+w_{j,i}=\alpha_i a_{j,i}+\beta_i b_{j,i}+\eta_{j,i}.
+\end{equation}
+The coordinates of each $\eta_j$ are independent and have variances $\sigma_i^2$ satisfying $\kap\le\sigma_i^2\le1$. In the complex case they are circular Gaussians, with variance meaning $\E|\eta_{j,i}|^2$.
+\end{lemma}
+\begin{proof}
+For each $i$, put $m_{i,s}=\ip{h_i}{D^sh_i}\in\R$ and
+\[
+\Delta_i=m_{i,4}-m_{i,2}^2.
+\]
+With the spectral masses $u_s$ in the preceding proof,
+\[
+\Delta_i=\sum_{p<q}u_pu_q(\lambda_p^2-\lambda_q^2)^2\ge\frac1{14400}.
+\]
+For the last bound, among three distinct spectral values carrying mass at least $1/30$, two squares differ by at least $1/4$. Thus one summand is at least $(1/30)^2(1/4)^2$.
+Define
+\begin{equation}\label{eq:regression}
+\alpha_i=\frac{m_{i,1}m_{i,4}-m_{i,2}m_{i,3}}{\Delta_i},
+\qquad
+\beta_i=\frac{m_{i,3}-m_{i,1}m_{i,2}}{\Delta_i},
+\end{equation}
+and $q_i=Dh_i-\alpha_i h_i-\beta_iD^2h_i$. Solving the two normal equations shows that $q_i$ is perpendicular to $h_i$ and $D^2h_i$. Mutual orthogonality of the $W_i$ gives
+\[
+q_i\perp h_\ell,\quad q_i\perp D^2h_\ell\quad\text{for every }i,\ell,
+\qquad q_i\perp q_\ell\quad(i\ne\ell).
+\]
+Set $\eta_{j,i}=\ip{q_i}{g_j}$ and $\sigma_i^2=\norm{q_i}_2^2$. Lemma~\ref{lem:directions} gives the lower bound, and orthogonal projection together with $\norm{D}_\op\le1$ gives the upper bound.
+
+Extend the orthonormal vectors $q_i/\sigma_i$ and an orthonormal basis of $\spn\{h_\ell,D^2h_\ell\}_\ell$ to an orthonormal basis of $\F^d$. Coordinates of a standard real Gaussian, or a standard circular complex Gaussian, in that basis are independent standard Gaussians. Independence across $j$ then proves all the assertions, and \eqref{eq:noise} follows by taking inner products with $g_j$.
+\end{proof}
+
+This representation gives a direct way to use conditional independence: first fix the observed array $(a_j,b_j)$, and then integrate the independent residual vectors $\eta_j$. It requires no choice of directions depending on the sampled Gaussians.
+
+\section{A uniform probability estimate}
+
+In this section $B_2$ denotes the Euclidean unit ball of $\F^k$.
+
+\begin{lemma}[A translate cannot capture the residual]\label{lem:smallball}
+Assume $d\in100\mathbb N$ and $d\ge10^{72}$, with the parameters in \eqref{eq:parameters}. Let $v_1,\ldots,v_{2M}\in\F^k$ satisfy $\norm{v_s}_2\le2\sqrt d$, and put $K=\ac(v_1,\ldots,v_{2M})$. Let $\eta$ have independent centered $\F$-Gaussian coordinates of variances $\sigma_i^2\in[\kap,1]$, circular in the complex case. Then, for every $\mu\in\F^k$,
+\begin{equation}\label{eq:half}
+\Prob\{\mu+\eta\in rK+B_2\}\le\frac12.
+\end{equation}
+More precisely, the square of the left side is at most
+\begin{equation}\label{eq:beta}
+\beta_d:=e^{-d/1600}+4d^3e^{-d^{1/3}/16}<\frac14.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\eta'$ be an independent copy, and set $Z=\eta-\eta'$. If both $\mu+\eta$ and $\mu+\eta'$ belong to $rK+B_2$, then $Z\in2rK+2B_2$. Independence therefore gives
+\begin{equation}\label{eq:symmetrization}
+\Prob\{\mu+\eta\in rK+B_2\}^2
+\le\Prob\{Z\in2rK+2B_2\}.
+\end{equation}
+The covariance of $Z$ is $2\operatorname{diag}(\sigma_i^2)$.
+
+We use two elementary tail bounds, valid for both scalar fields:
+\begin{align}
+\Prob\{\norm Z_2^2<\kap k\}&\le e^{-k/16},\label{eq:lower-tail}\\
+\Prob\{|\ip{Z}{v}|>t\}&\le2e^{-t^2/(16d)}
+\quad\text{if }\norm v_2\le2\sqrt d.\label{eq:scalar-tail}
+\end{align}
+For \eqref{eq:lower-tail}, in the real case $\norm Z_2^2$ dominates $2\kap\chi_k^2$, and in the complex case it dominates $\kap\chi_{2k}^2$. For every positive integer $s$, the Gaussian integral and Markov's inequality yield
+\[
+\Prob\{\chi_s^2\le s/2\}
+\le e^{s/4}\E e^{-\chi_s^2/2}
+=e^{s/4}2^{-s/2}\le e^{-s/16},
+\]
+using $\log2\ge5/8$. In \eqref{eq:scalar-tail}, the real variance, or the complex second moment, of $\ip{Z}{v}$ is at most $2\norm v_2^2\le8d$. The real Gaussian exponential-moment bound gives the stated estimate. For a circular complex scalar of second moment $s^2$, the exact tail is $e^{-t^2/s^2}$, which is no larger than the stated bound.
+
+Take $t=d^{2/3}$. Except on an event of probability at most $\beta_d$, the union bound gives
+\begin{equation}\label{eq:goodZ}
+\norm Z_2\ge\sqrt{\kap k},\qquad
+\max_{1\le s\le2M}|\ip{Z}{v_s}|\le d^{2/3}.
+\end{equation}
+If also $Z\in2rK+2B_2$, taking the real part of the inner product with $Z$ would imply
+\[
+\norm Z_2^2-2\norm Z_2\le2r\max_s|\ip{Z}{v_s}|
+\le2d^{11/12}.
+\]
+But $\sqrt{\kap k}\ge4$, so on \eqref{eq:goodZ} the left side is at least
+\[
+\frac12\norm Z_2^2\ge\frac{d}{156000}>2d^{11/12}.
+\]
+The strict inequality follows from $d^{1/12}\ge10^6>312000$. This is a contradiction. Hence the right side of \eqref{eq:symmetrization} is at most $\beta_d$. Appendix~\ref{app:constants} verifies $\beta_d<1/4$ without any asymptotic notation.
+\end{proof}
+
+\begin{corollary}[One fixed subspace]\label{cor:fixed}
+For a fixed $N$, $R$, and the observations in \eqref{eq:observations}, let
+\[
+H_N=\{\max_j(\norm{a_j}_2,\norm{b_j}_2)\le2\sqrt d\},
+\qquad
+E_N=\{w_j\in rK+B_2\text{ for every }j\}.
+\]
+Then $\Prob(E_N\cap H_N)\le2^{-M}$.
+\end{corollary}
+\begin{proof}
+Both events are Borel measurable: the distance to a finite absolute convex hull is continuous in the point and in its generators, as follows by minimizing over the compact coefficient ball.
+The event $H_N$ and the set $K$ are determined by the observed array. For each fixed array in $H_N$, Lemma~\ref{lem:noise} leaves independent residuals, and Lemma~\ref{lem:smallball} bounds each of the $M$ probabilities by $1/2$, uniformly in its mean. Their product is at most $2^{-M}$. Integrating over the observations proves the result.
+\end{proof}
+
+\section{The finite net and completion of the proof}
+
+\begin{lemma}[Projection net]\label{lem:net}
+The rank-$n$ orthogonal projections on $\F^d$ have a $1/d$-net in operator norm, with centers themselves rank-$n$ orthogonal projections, of cardinality at most
+\begin{equation}\label{eq:net}
+J_d=(1+2d)^{2d^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Regard the space of $\F$-linear matrices as a real normed space of dimension $q\le2d^2$. All orthogonal projections have norm at most one. Choose a maximal $1/d$-separated set of such projections. The open operator-norm balls of radius $1/(2d)$ about its points are disjoint and lie in the ball of radius $1+1/(2d)$. Comparing real Lebesgue volumes bounds the number by $(1+2d)^q$. The same packing bound guarantees finiteness, and maximality guarantees the net property.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose the finite net before sampling the $g_j$. For each center $P_N$, fix directions from Lemma~\ref{lem:directions} and the associated map $R_N$. Only finitely many deterministic choices are involved.
+
+Let
+\[
+G=\{\max_{1\le j\le M}\norm{g_j}_2\le2\sqrt d\}.
+\]
+The standard exponential-moment estimate gives, in either field,
+\begin{equation}\label{eq:globalG}
+\Prob(G^c)\le M e^{-d/2}.
+\end{equation}
+For example, in the real case
+$\Prob\{\norm g_2^2>4d\}\le e^{-d}\E e^{\norm g_2^2/4}=e^{-d}2^{d/2}\le e^{-d/2}$.
+In the complex case the choice of exponential parameter $1/2$ gives $e^{-2d}2^d\le e^{-d/2}$.
+
+We claim that a sample in $G$ admitting a subspace $L$, $\dim L\le n$, with
+\begin{equation}\label{eq:containment}
+Dg_j\in L+rB\qquad\text{for every }j
+\end{equation}
+must belong to $E_N\cap H_N$ for some net center. Extend $L$ to dimension $n$ and choose $P_N$ with
+$\norm{P_N-P_{L^\perp}}_\op\le1/d$.
+Write $Dg_j=\ell_j+ry_j$, where $\ell_j\in L$ and $y_j\in B$.
+On $G$, the contraction property of $D$ gives $B\subseteq2\sqrt d\,B_2$, so
+\[
+\norm{\ell_j}_2\le2(1+r)\sqrt d.
+\]
+The rows of $R_N$ are orthonormal vectors in $N$, hence $R_N=R_NP_N$ and $\norm{R_N}_\op=1$. Since $P_{L^\perp}\ell_j=0$,
+\[
+\norm{R_N\ell_j}_2
+=\norm{R_N(P_N-P_{L^\perp})\ell_j}_2
+\le\frac{2(1+r)}{\sqrt d}\le1.
+\]
+The last inequality holds already for $d\ge100$. Thus $R_NDg_j\in rR_NB+B_2$ for every $j$, which is $E_N$. Also $G\subseteq H_N$, because both $R_N$ and $D^2$ are Euclidean contractions. This proves the claim.
+
+By Corollary~\ref{cor:fixed} and the union bound,
+\begin{equation}\label{eq:failure}
+\Prob\left(G^c\cup\bigcup_N(E_N\cap H_N)\right)
+\le d^3e^{-d/2}+(1+2d)^{2d^2}2^{-d^3}<\frac12.
+\end{equation}
+The last numerical inequality is verified in Appendix~\ref{app:constants}. Notice that we did not condition the Gaussian independence argument on $G$: we used the observable event $H_N$, and only afterwards used $G\subseteq H_N$.
+
+There is therefore a spanning sample in $G$ outside every $E_N\cap H_N$. For this sample no subspace $L$ of dimension at most $n$ satisfies \eqref{eq:containment}. If $\delta_n(T)<r$, its defining infimum would give containment of $T(B_{\ell_1^M})$ in $L+tB$ with some $t<r$, which would imply \eqref{eq:containment}. This contradiction proves $\delta_n(T)\ge r$. No attainment of the width infimum is needed. Lemma~\ref{lem:graph} gives $\delta_{2n}(T\times T)\le1$, completing the proof.
+\end{proof}
+
+\section{Scope and verification status}
+
+The proof establishes a family of finite-dimensional counterexamples, with
+\[
+0\le\frac{\delta_{2n}(T\times T)}{\delta_n(T)}\le d^{-1/4}\longrightarrow0.
+\]
+No sharp rate, small-dimensional example, or efficient search algorithm is asserted. The displayed dimension threshold is deliberately conservative. The result is a written mathematical proof, not a Lean theorem or a computationally exhibited matrix certificate.
+
+For formalization, a useful dependency order is: the ten rational identities in \eqref{eq:threepoint}; the dimension and spectral-mass argument in Lemma~\ref{lem:directions}; the explicit coefficients \eqref{eq:regression}; independence of orthogonal real or circular complex Gaussian coordinates; Lemma~\ref{lem:smallball}; and the finite-net transfer. The probabilistic and finite-dimensional existence arguments still need to be formalized. The accompanying Python script checks only the rational constants and sufficient scalar inequalities; it is not a substitute for these arguments.
+
+The original question and the relevant published sources were checked for this draft. A targeted literature search did not locate an earlier resolution of the same universal comparison. This is a limited search finding, not an exhaustive priority claim. Additional source-status details are recorded in Appendix~\ref{app:audit}.
+
+\appendix
+\section{Exact constants and a sufficient dimension}\label{app:constants}
+
+For clarity, here are all ten values in \eqref{eq:threepoint}. This table uses exact rational arithmetic.
+\begin{center}
+\begin{tabular}{@{}cc@{\qquad\qquad}cc@{}}
+\toprule
+Triple & Squared residual & Triple & Squared residual\\
+\midrule
+$(-1,-1/2,0)$ & $1/26$ & $(-1,1/2,1)$ & $2$\\
+$(-1,-1/2,1/2)$ & $1/2$ & $(-1/2,0,1/2)$ & $1/2$\\
+$(-1,-1/2,1)$ & $2$ & $(-1/2,0,1)$ & $9/26$\\
+$(-1,0,1/2)$ & $9/26$ & $(-1/2,1/2,1)$ & $1/2$\\
+$(-1,0,1)$ & $2$ & $(0,1/2,1)$ & $1/26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $\kap=(1/30)(1/26)=1/780$, and the moment determinant lower bound is $(1/30)^2(1/4)^2=1/14400$.
+
+We give elementary uniform checks of all size assumptions. Set $d_0=10^{72}$. For $d\ge d_0$,
+\begin{equation}\label{eq:logs}
+\log d\le d^{1/12},\qquad \log(1+2d)\le d/8.
+\end{equation}
+At $d_0$, use $\log10<3$ to obtain $\log d_0<216<10^6=d_0^{1/12}$. The derivative of $d^{1/12}-\log d$ is positive for $d^{1/12}>12$, so the first inequality persists. For the second, $\log(1+2d_0)<\log(3d_0)<218<d_0/8$, using $\log3<2$. The derivative of $d/8-\log(1+2d)$ is positive for $d>15/2$.
+
+Write $u=d^{1/12}\ge10^6$. Then $\log32<4$ and \eqref{eq:logs} imply
+\[
+\log(32d^3)<4+3u<\frac{u^4}{16}=\frac{d^{1/3}}{16}.
+\]
+The middle inequality follows, for example, from $4+3u\le4u$ and $u^3>64$. Hence $4d^3e^{-d^{1/3}/16}<1/8$. Also $d/1600>\log8$, giving $e^{-d/1600}<1/8$. This proves \eqref{eq:beta}. The elementary inequalities $\log2\ge5/8$, $\log32<4$, $\log10<3$, and $\log3<2$ can all be obtained from finite exponential-series bounds or the integral of $1/x$.
+
+Further, $\kap k=d/78000\ge16$ and $d^{1/12}>312000$, which are precisely the size inequalities used in Lemma~\ref{lem:smallball}. For \eqref{eq:failure}, the first term is less than $1/4$ because
+\[
+\log(4d^3)<2+3u<d/2.
+\]
+The last inequality follows from $2+3u\le4u$ and $u^{11}>8$. Finally, using \eqref{eq:logs} and $\log2\ge1/2$,
+\[
+\log\bigl((1+2d)^{2d^2}2^{-d^3}\bigr)
+\le2d^2(d/8)-d^3/2=-d^3/4<-\log4.
+\]
+Thus the second term is also less than $1/4$. These are sufficient inequalities for every $d\ge d_0$, rather than floating-point evaluations at a single dimension.
+
+\section{Source and provenance audit}\label{app:audit}
+
+The conventions in Section~1 are those of Wengenroth's original question \cite{MO}: dimensions at most $n$, maximum norms on the products, and no prescribed scalar field. The retrieved question page displayed no answer. Ostrovskii's comment links \cite{Ost10}; its Theorem~1.5 concerns enlargement of the ambient space. The Gaussian and net methods in \cite[Section~5]{OO13} were also inspected. Neither cited paper is being represented as a previous answer to the Cartesian-square question.
+
+A public pull request \cite{PR} was inspected at the following commit:
+\begin{center}
+\small\texttt{041b8867d699e9f00aea8b468b37fbc6d8dd039f}.
+\end{center}
+Its file \texttt{statements/mo-233102.lean} states the affirmative universal comparison and ends with \texttt{by sorry}; it does not prove or disprove the statement. The request was open and unmerged when checked. The current Left to Solve catalogue status could not be independently retrieved. These checks, made for the December~1, 2026 draft, do not establish exhaustive historical priority.
+
+The starting construction was supplied from an AI-assisted working discussion. ChatGPT Work assisted with the subsequent proof audit, quantitative estimates, and exposition. The mathematical arguments needed for the stated theorem are given in the manuscript; the private conversation is not used as a publicly verifiable mathematical reference. This draft has not been formally verified in Lean.
+
+\begin{thebibliography}{9}
+
+\bibitem{MO}
+J.~Wengenroth,
+\emph{Kolmogorov width for cartesian products},
+MathOverflow, question 233102, March 8, 2016.
+\url{https://mathoverflow.net/q/233102}.
+
+\bibitem{Ost10}
+M.~I.~Ostrovskii,
+\emph{Asymptotic properties of Kolmogorov widths},
+Bull. Aust. Math. Soc. \textbf{82} (2010), no.~1, 10--17.
+\href{https://doi.org/10.1017/S0004972710000043}{doi:10.1017/S0004972710000043}.
+
+\bibitem{OO13}
+T.~Oikhberg and M.~I.~Ostrovskii,
+\emph{Dependence of Kolmogorov widths on the ambient space},
+J. Math. Phys. Anal. Geom. \textbf{9} (2013), no.~1, 25--50.
+\href{https://arxiv.org/abs/1205.0095}{arXiv:1205.0095}.
+Published bibliographic record:
+\url{https://www.mathnet.ru/eng/jmag547}.
+
+\bibitem{PR}
+GitHub user ssepic,
+\emph{mo-233102}, pull request 135907,
+\texttt{lefttosolve2/open-math-agents}, created November 30, 2026.
+Statement-only submission, inspected at the commit specified in Appendix~\ref{app:audit}.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/135907}.
+
+\end{thebibliography}
+\end{document}

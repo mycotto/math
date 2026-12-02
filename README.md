@@ -2,8 +2,10 @@
 
 Archive of public Zenodo manuscripts under the account’s author-name variants. Zenodo remains the source of record. Files are copied verbatim; publication and proof status are unchanged. No repository-wide license is imposed on the papers; see each original record.
 
-| Date | Title and DOI | Archived PDFs |
+| Date | Title and DOI | Archived files |
 | --- | --- | --- |
+| 2026-12-02 | [A counterexample to a uniform product inequality for Kolmogorov widths](https://doi.org/10.5281/zenodo.24740568) | [PDF](24740568-kolmogorov-width-product-counterexample.pdf) · [LaTeX](24740568-kolmogorov-width-product-counterexample.tex) |
+| 2026-12-02 | [Reductive, Non-Self-Adjoint Commutants with an Atomless Invariant-Subspace Lattice](https://doi.org/10.5281/zenodo.24740511) | [PDF](24740511-reductive-non-self-adjoint-commutants.pdf) · [LaTeX](24740511-reductive-non-self-adjoint-commutants.tex) |
 | 2026-12-02 | [Group von Neumann Algebras of Orbifold Spheres with Three Cone Points of Order Two](https://doi.org/10.5281/zenodo.24740127) | [1](24740127-group-von-neumann-algebras-of-orbifold-spheres.pdf) |
 | 2026-12-02 | [Planar Graphs Require Unboundedly Many Convex Curves to Cover Their Vertices](https://doi.org/10.5281/zenodo.24737569) | [1](24737569-planar-graphs-require-unboundedly-many-convex-curves-to-cover-their-vertices.pdf) |
 | 2026-12-02 | [An explicit series for the mean exit time of correlated Brownian motion from a square](https://doi.org/10.5281/zenodo.24735884) | [1](24735884-an-explicit-series-for-the-mean-exit-time-of-correlated-brownian-motion-from-a-square.pdf) |

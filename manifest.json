@@ -1,6 +1,58 @@
 {
   "records": [
     {
+      "record": "24740568",
+      "doi": "10.5281/zenodo.24740568",
+      "title": "A counterexample to a uniform product inequality for Kolmogorov widths",
+      "publication_date": "2026-12-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "mo233102_counterexample.pdf",
+          "path": "24740568-kolmogorov-width-product-counterexample.pdf",
+          "bytes": 410152,
+          "sha256": "309625e6b7dd20b45aa9f7fc2fe54c2efea898a842305f106e55dabc60e07801"
+        },
+        {
+          "source_filename": "mo233102_counterexample.tex",
+          "path": "24740568-kolmogorov-width-product-counterexample.tex",
+          "bytes": 25142,
+          "sha256": "3f583a52616341f5ea7844cc1958c25bdf41d6c34cd84a84e5dc28adee3ac2ea"
+        }
+      ]
+    },
+    {
+      "record": "24740511",
+      "doi": "10.5281/zenodo.24740511",
+      "title": "Reductive, Non-Self-Adjoint Commutants with an Atomless Invariant-Subspace Lattice",
+      "publication_date": "2026-12-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Reductive_Commutants.pdf",
+          "path": "24740511-reductive-non-self-adjoint-commutants.pdf",
+          "bytes": 329786,
+          "sha256": "69b89bc46ea9e8ac3ea66acea7bc3a03c5ed235d6ac6db7b6c452f8e6ead7c0b"
+        },
+        {
+          "source_filename": "Reductive_Commutants.tex",
+          "path": "24740511-reductive-non-self-adjoint-commutants.tex",
+          "bytes": 8879,
+          "sha256": "84f6dbf8613d455f2db403917bd7ce44e97d080ecb0956def26af34a332d373b"
+        }
+      ]
+    },
+    {
       "record": "24740127",
       "doi": "10.5281/zenodo.24740127",
       "title": "Group von Neumann Algebras of Orbifold Spheres with Three Cone Points of Order Two",

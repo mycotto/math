@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Lat}{\operatorname{Lat}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\br}[2]{[#1,#2]}
+
+\title{Reductive, Non-Self-Adjoint Commutants\protect\\ with an Atomless Invariant-Subspace Lattice}
+\author{Ma Yicen}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Reductive, Non-Self-Adjoint Commutants with an Atomless Invariant-Subspace Lattice},pdfauthor={Ma Yicen}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Radjavi and Rosenthal asked whether every unital weak-operator-closed algebra whose closed invariant subspaces all reduce it is self-adjoint. The transitive commutant constructed in OpenAI's Family~293 gives a negative answer. Starting from its nonzero quasinilpotent operator~$S$, we form the single operator $Tf(x)=xf(x)+Sf(x)$ on $L^2([0,1];K)$. We prove that its commutant is reductive and non-self-adjoint, and that its invariant-subspace lattice is precisely the atomless Boolean algebra of Lebesgue measurable subsets of $[0,1]$ modulo null sets.
+\end{abstract}
+
+\section{The 1971 question}
+
+For a complex Hilbert space $K$, let $\B(K)$ denote its bounded operators. An algebra $\A\subseteq\B(K)$ is \emph{reductive} if it is unital, weak-operator closed, and $M^\perp$ is $\A$-invariant whenever $M$ is a closed $\A$-invariant subspace. In their 1971 paper, Radjavi and Rosenthal used the term \emph{Hermitian} for this property and asked in assertion~(v) whether it implies self-adjointness \cite[p.~589]{RR}. They observed that an affirmative answer would force every transitive weak-operator-closed unital algebra to be $\B(K)$. Here transitive means that the only common closed invariant subspaces are $0$ and~$K$.
+
+The input is OpenAI's \emph{Backward intertwiners and a transitive commutant} \cite[Corollary~1.2]{OpenAI}. It supplies, on a separable infinite-dimensional complex Hilbert space $K$, a nonzero $S\in\B(K)$ with
+\[
+    \lim_{n\to\infty}\|S^n\|^{1/n}=0,
+    \qquad
+    \Lat(\{S\}')=\{0,K\}.
+\]
+For any $R\in\B(K)$, the map $X\mapsto XR-RX$ is weak-operator continuous, so $\{S\}'$ is unital and weak-operator closed. By transitivity it is reductive. It contains $S$, and self-adjointness would put $S^*$ in $\{S\}'$. This would make $S$ normal, in which case the spectral-radius formula for normal operators gives $\|S\|=0$. Thus $S^*\notin\{S\}'$, which gives the negative answer to (v). The existence of this transitive commutant is the result of \cite{OpenAI}. The construction below gives a reductive commutant with many proper nonzero invariant subspaces.
+
+\section{A commutant with an atomless lattice}
+
+We write $\widetilde R$ for the operator on $\Hh=L^2([0,1];K)$ that applies $R\in\B(K)$ pointwise, $M_\varphi$ for scalar multiplication by $\varphi\in L^\infty([0,1])$, and $P_E=M_{\one_E}$ for a measurable set~$E$. All measurability and equalities almost everywhere refer to Lebesgue measure.
+
+\begin{theorem}\label{thm:main}
+Let $S\ne 0$ be a quasinilpotent operator on a separable complex Hilbert space $K$, and suppose $\{S\}'$ is transitive. Set $T=M_x+\widetilde S$ on $\Hh$. Then
+\[
+   \sigma(T)=[0,1],
+   \qquad
+   \Lat(\{T\}')=\{P_E\Hh:E\subseteq[0,1]\ \text{measurable}\}.
+\]
+Every subspace in this lattice reduces $\{T\}'$, and $\{T\}'$ is a unital weak-operator-closed algebra that fails to be self-adjoint. The lattice is atomless.
+\end{theorem}
+
+\begin{lemma}\label{lem:mult}
+For $T$ as in Theorem~\ref{thm:main}, every operator commuting with $T$ commutes with every $M_\varphi$.
+\end{lemma}
+
+\begin{proof}
+Write $T_E=T|_{P_E\Hh}$. Each $P_E$ commutes with $T$. Fix $0<a<b<1$ and set $E=[0,a]$ and $F=[b,1]$. If $X$ commutes with $T$, the map $Y=P_F X|_{P_E\Hh}$ intertwines $T_E$ with $T_F$. For every $u\geq 0$,
+\[
+                     Y=e^{-uT_F}Y e^{uT_E}.
+\]
+Given $\varepsilon>0$, quasinilpotence gives a constant $C_\varepsilon\geq 1$ such that $\|S^n\|\leq C_\varepsilon\varepsilon^n$ for all $n\geq 0$. The exponential series then gives $\|e^{\pm uS}\|\leq C_\varepsilon e^{u\varepsilon}$. On each of the two subspaces, scalar multiplication commutes with the constant operator $\widetilde S$, so
+\[
+    \|e^{-uT_F}\|\leq C_\varepsilon e^{u(\varepsilon-b)},
+    \qquad
+    \|e^{uT_E}\|\leq C_\varepsilon e^{u(\varepsilon+a)}.
+\]
+Taking $2\varepsilon<b-a$ and letting $u\to\infty$ forces $Y=0$. For the opposite block $Z=P_E X|_{P_F\Hh}$, the identity $Z=e^{uT_E}Z e^{-uT_F}$ gives zero by the same estimates. As $b\downarrow a$, the projections $P_F$ converge strongly to $I-P_E$. It follows that both off-diagonal blocks of $X$ relative to $P_E$ vanish, so $X$ commutes with $P_E$. The projections for rational $a$ generate all scalar multiplication operators as a von Neumann algebra. Thus $X$ commutes with each $M_\varphi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\A=\{T\}'$. It contains the multiplier algebra and every $\widetilde R$ with $R\in\{S\}'$. Let $P$ be the orthogonal projection onto a closed $\A$-invariant subspace. The subspace reduces the self-adjoint multiplier algebra, so $P$ commutes with every $M_\varphi$.
+
+We recall directly why such a $P$ acts pointwise by a measurable field of orthogonal projections. Choose a countable dense $\mathbb Q(i)$-linear subspace $D\subset K$. For $v\in D$, write $p_v$ for a measurable representative of $P$ applied to the constant function with value $v$. Since $P$ commutes with every $P_E$,
+\[
+     \int_E\|p_v(x)\|^2\,dx\leq \|P\|^2\|v\|^2\,|E|
+\]
+for every measurable $E$. Thus $\|p_v(x)\|\leq\|P\|\|v\|$ almost everywhere. Countability lets us enforce these inequalities and $\mathbb Q(i)$-linearity on a common set of full measure. For each such $x$, the map $v\mapsto p_v(x)$ extends continuously to a bounded complex-linear operator $P(x)$ on $K$. Its action on each vector is measurable by approximation from $D$. Commutation with $P_E$ identifies $P$ with the pointwise action of $P(x)$ on simple functions and hence on $\Hh$. The identities $P=P^*=P^2$, tested on indicators times vectors in $D$, give $P(x)=P(x)^*=P(x)^2$ almost everywhere.
+
+For each $R\in\{S\}'$, invariance implies $(I-P)\widetilde R P=0$, hence $(I-P(x))RP(x)=0$ almost everywhere. The unit ball of $\{S\}'$ has a countable strongly dense subset, because on the unit ball of $\B(K)$ the strong topology is induced by evaluation on countably many vectors and is second countable. We can therefore enforce the fiber identity first on a common set of full measure for that countable subset and then for the entire unit ball by strong continuity. Thus $P(x)K$ is $\{S\}'$-invariant almost everywhere. Transitivity forces $P(x)=0$ or $P(x)=I_K$. The set $E$ on which it equals $I_K$ is measurable, as one sees by evaluating $P(x)$ on a fixed unit vector. Consequently $P=P_E$.
+
+Conversely, Lemma~\ref{lem:mult} implies that every $P_E$ commutes with all of $\A$. This gives the lattice equality and reductivity. Since Lebesgue measure is atomless, each positive-measure set has a measurable subset of strictly smaller positive measure. Hence every nonzero member of the lattice contains a proper nonzero member. Finally, $\widetilde S\in\A$ while
+\[
+                 \br{\widetilde{S^*}}{T}
+                   =\widetilde{\br{S^*}{S}}\ne 0,
+\]
+as a nonzero quasinilpotent operator cannot be normal. This proves the failure of self-adjointness.
+
+To determine the spectrum, for $z\notin[0,1]$ the series
+\[
+             \sum_{n=0}^{\infty}M_{(z-x)^{-n-1}}\widetilde S^{\,n}
+\]
+converges in operator norm by quasinilpotence and is an inverse of $zI-T$ by telescoping. For $z\in[0,1]$ and $\delta>0$, choose a unit vector $v$ with $\|Sv\|<\delta$. Such vectors exist because boundedness below by $c>0$ would give $\|S^n\|\geq c^n$. Let $g$ be a scalar unit vector in $L^2([0,1])$ supported where $|x-z|<\delta$. The unit vector $gv$ satisfies $\|(T-zI)(gv)\|<2\delta$. Thus every $z\in[0,1]$ belongs to $\sigma(T)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{RR}
+H.~Radjavi and P.~Rosenthal,
+\emph{A sufficient condition that an operator algebra be self-adjoint},
+Canad. J. Math. \textbf{23} (1971), no.~4, 588--597.
+\href{https://doi.org/10.4153/CJM-1971-066-7}{doi:10.4153/CJM-1971-066-7}.
+
+\bibitem{OpenAI}
+OpenAI,
+\emph{Backward intertwiners and a transitive commutant},
+preprint dated September 27, 2026, Family~293, Corollary~1.2.
+\href{https://github.com/openai/math/tree/main/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026}{Manuscript and source}.
+\end{thebibliography}
+
+\end{document}
