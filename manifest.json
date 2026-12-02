@@ -1,0 +1,1485 @@
+{
+  "records": [
+    {
+      "record": "24737569",
+      "doi": "10.5281/zenodo.24737569",
+      "title": "Planar Graphs Require Unboundedly Many Convex Curves to Cover Their Vertices",
+      "publication_date": "2026-12-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "planar-graphs-convex-curves.pdf",
+          "path": "24737569-planar-graphs-require-unboundedly-many-convex-curves-to-cover-their-vertices.pdf",
+          "bytes": 162878,
+          "sha256": "7e008fc1950d928a95319d447ac9e6a4569f1d5114fbecbf5e602599db457bbe"
+        }
+      ]
+    },
+    {
+      "record": "24735884",
+      "doi": "10.5281/zenodo.24735884",
+      "title": "An explicit series for the mean exit time of correlated Brownian motion from a square",
+      "publication_date": "2026-12-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "brownian-square-exit.pdf",
+          "path": "24735884-an-explicit-series-for-the-mean-exit-time-of-correlated-brownian-motion-from-a-square.pdf",
+          "bytes": 68998,
+          "sha256": "19f3691f347d1fb1f17895c857919a64d014d0200683e82934954fa343a12aad"
+        }
+      ]
+    },
+    {
+      "record": "24730569",
+      "doi": "10.5281/zenodo.24730569",
+      "title": "A counterexample to Hilliard's stopping-time conjecture",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "a091984-note.pdf",
+          "path": "24730569-a-counterexample-to-hilliard-s-stopping-time-conjecture.pdf",
+          "bytes": 49788,
+          "sha256": "f9923824fbb1d3fe3a7ab49c489ff9c1aaf53310922ab6992e7eeb10ca6476a2"
+        }
+      ]
+    },
+    {
+      "record": "24727930",
+      "doi": "10.5281/zenodo.24727930",
+      "title": "A Pell-equation proof of three corrected identities of Dement",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "dement-identities.pdf",
+          "path": "24727930-a-pell-equation-proof-of-three-corrected-identities-of-dement.pdf",
+          "bytes": 33982,
+          "sha256": "0eb8b507b8fb865303fdb3196e2b6d29f92d307e04b3c6e967e0244815f78098"
+        }
+      ]
+    },
+    {
+      "record": "24725614",
+      "doi": "10.5281/zenodo.24725614",
+      "title": "补齐三次曲线上的三点线需要多少外点",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Erdos_101_cubic_trisecants.pdf",
+          "path": "24725614.pdf",
+          "bytes": 733049,
+          "sha256": "db315922a6b8241d3049ff6cf4864e5e9990e56bde1663eba74a78294fe41aa8"
+        }
+      ]
+    },
+    {
+      "record": "24725587",
+      "doi": "10.5281/zenodo.24725587",
+      "title": "平面图不能由有界条凸曲线承载全部顶点",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Planar_graphs_on_convex_curves.pdf",
+          "path": "24725587.pdf",
+          "bytes": 3119102,
+          "sha256": "4eb51a9df51fb3982a6732a6a0458f455465a4c5b926d45b271135349627a645"
+        }
+      ]
+    },
+    {
+      "record": "24725575",
+      "doi": "10.5281/zenodo.24725575",
+      "title": "线性增长图的树乘积猜想:一个有界圈秩特例",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "线性增长图的树乘积猜想：一个有界圈秩特例.pdf",
+          "path": "24725575.pdf",
+          "bytes": 56402,
+          "sha256": "0e2c7f8f65421689d3c558c2f28996f931472a728e76d4432d3cd15e3fcea293"
+        }
+      ]
+    },
+    {
+      "record": "24725573",
+      "doi": "10.5281/zenodo.24725573",
+      "title": "单位圆与六次曲线的 Poncelet 四边形",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "单位圆与六次曲线的Poncelet四边形.pdf",
+          "path": "24725573-poncelet.pdf",
+          "bytes": 54926,
+          "sha256": "672ac5853e38ac9a4cc88f059aebdc66adda5192803b2ab34da508b3bf6d2aea"
+        }
+      ]
+    },
+    {
+      "record": "24725561",
+      "doi": "10.5281/zenodo.24725561",
+      "title": "固定三次曲线族的 Poncelet 四步闭合",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "固定三次曲线族的Poncelet四步闭合.pdf",
+          "path": "24725561-poncelet.pdf",
+          "bytes": 52248,
+          "sha256": "8538304ef8d03520d9e9e49cad0dc92bd95ae34ffacfc6ddd14d6bff51472db3"
+        }
+      ]
+    },
+    {
+      "record": "24725553",
+      "doi": "10.5281/zenodo.24725553",
+      "title": "一元复矩的直接证明与生成函数非代数性",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "一元复矩的直接证明与生成函数非代数性.pdf",
+          "path": "24725553.pdf",
+          "bytes": 55292,
+          "sha256": "ec8d9b3e16fceaf2510e7f835f3cb39b09f4f3152306bf2177630416a4abbd16"
+        }
+      ]
+    },
+    {
+      "record": "24725501",
+      "doi": "10.5281/zenodo.24725501",
+      "title": "立方体上的非零幂矩",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "立方体上的非零幂矩.pdf",
+          "path": "24725501.pdf",
+          "bytes": 53906,
+          "sha256": "c3aa234e09dc934138b981825a981ce7ab2083043019c623f8edbd1bfe579311"
+        }
+      ]
+    },
+    {
+      "record": "24725492",
+      "doi": "10.5281/zenodo.24725492",
+      "title": "平方骰子猜想 6.8 的另一类反例",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "平方骰子猜想 6.8 的另一类反例.pdf",
+          "path": "24725492-6-8.pdf",
+          "bytes": 52538,
+          "sha256": "fe59bb99a2fc74c10ab0bac2230fc696f3035ebf9c0752018df7bb8223e7374e"
+        }
+      ]
+    },
+    {
+      "record": "24725483",
+      "doi": "10.5281/zenodo.24725483",
+      "title": "方边骰子重标号的十组解",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "方边骰子重标号的十组解.pdf",
+          "path": "24725483.pdf",
+          "bytes": 54370,
+          "sha256": "b3d67f0fbe8d9e4942088b5e87b05ea47feb7b22fbaced9b18a8c00a699e6628"
+        }
+      ]
+    },
+    {
+      "record": "24725478",
+      "doi": "10.5281/zenodo.24725478",
+      "title": "自逆分裂图的精确计数与渐近式",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "自逆分裂图的精确计数与渐近式.pdf",
+          "path": "24725478.pdf",
+          "bytes": 53678,
+          "sha256": "e1e4b16056150494a8f23022c1fbc561413b9fd4113ecd4f0dab4ea99cda4e60"
+        }
+      ]
+    },
+    {
+      "record": "24725473",
+      "doi": "10.5281/zenodo.24725473",
+      "title": "顶点能量区分同谱且同度序列的树",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "顶点能量区分同谱且同度序列的树.pdf",
+          "path": "24725473.pdf",
+          "bytes": 53356,
+          "sha256": "8f289986b6a40ffef819db40aac7a3990232c5cf36b8db9eb9e7d49257a15c84"
+        }
+      ]
+    },
+    {
+      "record": "24725464",
+      "doi": "10.5281/zenodo.24725464",
+      "title": "连通图首达时间指数的锐渐近上界",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "连通图首达时间指数的锐渐近上界.pdf",
+          "path": "24725464.pdf",
+          "bytes": 58084,
+          "sha256": "c241b1b8c3f30105d97fa3cab7c262625bcf12a35e4119523a567b20cf68e151"
+        }
+      ]
+    },
+    {
+      "record": "24725460",
+      "doi": "10.5281/zenodo.24725460",
+      "title": "路径唯一最大化树的首达时间指数",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "路径唯一最大化树的首达时间指数.pdf",
+          "path": "24725460.pdf",
+          "bytes": 53830,
+          "sha256": "184d8b7e2fcfa203341558c31547c8be4caa1a9dbda7bcb76750d805acb5d54c"
+        }
+      ]
+    },
+    {
+      "record": "24725453",
+      "doi": "10.5281/zenodo.24725453",
+      "title": "可逆向但非两对合之积:两个小域的反例",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "可逆向但非两对合之积：两个小域的反例.pdf",
+          "path": "24725453.pdf",
+          "bytes": 57094,
+          "sha256": "01caef85523d6577142126307a60b5ad1fcd27e66a7d50f156d257a7af56ad7a"
+        }
+      ]
+    },
+    {
+      "record": "24725443",
+      "doi": "10.5281/zenodo.24725443",
+      "title": "图核连通时刻的极限分布与锐窗口判据",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "图核连通时刻的极限分布与锐窗口判据.pdf",
+          "path": "24725443.pdf",
+          "bytes": 57716,
+          "sha256": "10a4540c5e6ee459267f9d9ccad4a6796337461f14cf75ff61c0c699b6b21613"
+        }
+      ]
+    },
+    {
+      "record": "24725438",
+      "doi": "10.5281/zenodo.24725438",
+      "title": "图核随机图的点连通时刻:反例与定理",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "图核随机图的点连通时刻：反例与定理.pdf",
+          "path": "24725438.pdf",
+          "bytes": 61080,
+          "sha256": "6bff651402719a1a6da0675a0781c660d8ae617ccbe478212fc5ec4199e02bc8"
+        }
+      ]
+    },
+    {
+      "record": "24725417",
+      "doi": "10.5281/zenodo.24725417",
+      "title": "轴比二比一椭圆:最优测度具有全支撑",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "轴比二比一椭圆：最优测度具有全支撑.pdf",
+          "path": "24725417.pdf",
+          "bytes": 58741,
+          "sha256": "ea7d85fa5976a4e8da63978154b6f70165dbcd9adacc503779d0b09a563cc091"
+        }
+      ]
+    },
+    {
+      "record": "24725412",
+      "doi": "10.5281/zenodo.24725412",
+      "title": "平面距离能量:仅实心椭圆取等",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "平面距离能量：仅实心椭圆取等.pdf",
+          "path": "24725412.pdf",
+          "bytes": 59443,
+          "sha256": "a7b5b818d1259c8c09bbd06716b9173c548f3956c307e2bd28ba27e8fa96d966"
+        }
+      ]
+    },
+    {
+      "record": "24725408",
+      "doi": "10.5281/zenodo.24725408",
+      "title": "全支配的一个锐阈值:猜想321的证明",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "全支配的一个锐阈值：猜想321的证明.pdf",
+          "path": "24725408-321.pdf",
+          "bytes": 54482,
+          "sha256": "367d4972754d98df9b93b26671ff73904042c62dd2e40849b45d57a0d7054711"
+        }
+      ]
+    },
+    {
+      "record": "24725400",
+      "doi": "10.5281/zenodo.24725400",
+      "title": "一个二阶有理递推的发散阈值",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "二阶有理递推的发散阈值：开放问题17.2.pdf",
+          "path": "24725400.pdf",
+          "bytes": 57206,
+          "sha256": "eae63f139638a46a303142803bd0645aeeafce9af0e796cbb7872e6434fc9ec3"
+        }
+      ]
+    },
+    {
+      "record": "24725340",
+      "doi": "10.5281/zenodo.24725340",
+      "title": "二阶有理递推的全局收敛:猜想 16.1 的证明",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "二阶有理递推的全局收敛：猜想16.1.pdf",
+          "path": "24725340-16-1.pdf",
+          "bytes": 55706,
+          "sha256": "6ad23ccdc63efd8d20923ce9500746fe6fa6eb1c2e8bc24a6de5c2128b088a22"
+        }
+      ]
+    },
+    {
+      "record": "24725301",
+      "doi": "10.5281/zenodo.24725301",
+      "title": "乘积型有理递推的全局收敛",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "乘积型有理递推的全局收敛.pdf",
+          "path": "24725301.pdf",
+          "bytes": 55363,
+          "sha256": "8bf6347369c177ae46772eeaf796e54218b41fc6fd8fa60c6feae4ef3c98dcc6"
+        }
+      ]
+    },
+    {
+      "record": "24725293",
+      "doi": "10.5281/zenodo.24725293",
+      "title": "两个二阶有理递推猜想的解析证明",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "两个二阶有理递推猜想的解析证明.pdf",
+          "path": "24725293.pdf",
+          "bytes": 56891,
+          "sha256": "5387398a6fa11211db302c59cb2a5efc8fcc57209de6837932d396e4c98b5ded"
+        }
+      ]
+    },
+    {
+      "record": "24725282",
+      "doi": "10.5281/zenodo.24725282",
+      "title": "有理递推猜想2.3的证明及高阶推广",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "有理递推猜想2.3的证明及高阶推广.pdf",
+          "path": "24725282-2-3.pdf",
+          "bytes": 54925,
+          "sha256": "0009bba31a881eeea8629e5d2cc65ffb3044cce703db427e8e8bb7a23e802dad"
+        }
+      ]
+    },
+    {
+      "record": "24725244",
+      "doi": "10.5281/zenodo.24725244",
+      "title": "Szarek 无基空间中的可补子空间",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "pelczynski_q3_szarek.pdf",
+          "path": "24725244-szarek.pdf",
+          "bytes": 644846,
+          "sha256": "ea6d2a1d3b0c44d5403c0bc2cf0b45174fb32b016325e2db262788c16b3c5d15"
+        }
+      ]
+    },
+    {
+      "record": "24725231",
+      "doi": "10.5281/zenodo.24725231",
+      "title": "Tarski 怪群上的非正规系数及其平方",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "第20题_Tarski怪群的非正规系数与平方.pdf",
+          "path": "24725231-tarski.pdf",
+          "bytes": 564104,
+          "sha256": "16f2699443d7f637b63a37ab9dd129ad1ae89ea7c8bed5e65e168dda917a23d4"
+        }
+      ]
+    },
+    {
+      "record": "24725207",
+      "doi": "10.5281/zenodo.24725207",
+      "title": "有限角频率符号的 Bergman–Toeplitz 乘积",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "bergman_finite_angular_modes.pdf",
+          "path": "24725207-bergmantoeplitz.pdf",
+          "bytes": 217984,
+          "sha256": "245ad7d31fe17e4bc2575c8c1afd6fac1304303fd8e75bb95ff879bc2fc6e643"
+        }
+      ]
+    },
+    {
+      "record": "24725190",
+      "doi": "10.5281/zenodo.24725190",
+      "title": "一族 Bergman Toeplitz 算子的交换子",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Bergman_Toeplitz_17_concentric_disks.pdf",
+          "path": "24725190-bergman-toeplitz.pdf",
+          "bytes": 368466,
+          "sha256": "805e3ceaae5c02b1a8a9ad3067bda13ee6605be145344fa687e2ea08a5832c35"
+        }
+      ]
+    },
+    {
+      "record": "24725182",
+      "doi": "10.5281/zenodo.24725182",
+      "title": "两个支撑半径如何决定 Toeplitz 平方根",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Bergman_two_radii_commutant_and_square_roots.pdf",
+          "path": "24725182-toeplitz.pdf",
+          "bytes": 500178,
+          "sha256": "13d152a8db8840d08825b2a691473ef6979e81402b30dc8b20f78484eb8a747f"
+        }
+      ]
+    },
+    {
+      "record": "24725159",
+      "doi": "10.5281/zenodo.24725159",
+      "title": "递增网的一个反例与两道 Bergman 算子问题",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "functional_analysis_6_14_16.pdf",
+          "path": "24725159-bergman.pdf",
+          "bytes": 211758,
+          "sha256": "fe8b800138655f675abf0342c724a9aa8b993c0c0092fdb88a23a3ef3f309b2b"
+        }
+      ]
+    },
+    {
+      "record": "24725143",
+      "doi": "10.5281/zenodo.24725143",
+      "title": "两道2008年收敛猜想的解析证明",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "两道2008年收敛猜想的解析证明.pdf",
+          "path": "24725143-2008.pdf",
+          "bytes": 55386,
+          "sha256": "19d3db008c8939dba85e5ea5d1eb7be8f996e9b55321ab9942dc2afdf8126d28"
+        }
+      ]
+    },
+    {
+      "record": "24725134",
+      "doi": "10.5281/zenodo.24725134",
+      "title": "平面哈密顿中心的周期函数凸性",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Gasull问题12：平面哈密顿中心的周期函数.pdf",
+          "path": "24725134.pdf",
+          "bytes": 56029,
+          "sha256": "06b179d17544501e1eb667adf06efba4b5b2218f51346d59b0e1d4a02509a531"
+        }
+      ]
+    },
+    {
+      "record": "24725096",
+      "doi": "10.5281/zenodo.24725096",
+      "title": "Gasull 第29题的七单项式反例",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Gasull第29题的七单项式反例.pdf",
+          "path": "24725096-gasull-29.pdf",
+          "bytes": 55584,
+          "sha256": "88e1188ce8a028f6faf9f5af7c4338eaa0c56989f5c085ccf7d66232275dc167"
+        }
+      ]
+    },
+    {
+      "record": "24725055",
+      "doi": "10.5281/zenodo.24725055",
+      "title": "高斯随机线性微分方程的稳定概率",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "高斯随机线性微分方程的稳定概率.pdf",
+          "path": "24725055.pdf",
+          "bytes": 57105,
+          "sha256": "b0430cb43f2b192337c6b3a1fc3a4af6af254e65bb0987a0b4f11ccf432e5d14"
+        }
+      ]
+    },
+    {
+      "record": "24724995",
+      "doi": "10.5281/zenodo.24724995",
+      "title": "2008年三道有理差分方程问题",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "2008年三道有理差分方程问题.pdf",
+          "path": "24724995-2008.pdf",
+          "bytes": 54703,
+          "sha256": "bc8dbec0ecb21273b6a3dde4f00530a9d4edd7b2f8f0863af370fb370cb84e85"
+        }
+      ]
+    },
+    {
+      "record": "24724965",
+      "doi": "10.5281/zenodo.24724965",
+      "title": "高斯随机差分方程的稳定概率",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "高斯随机差分方程的稳定概率.pdf",
+          "path": "24724965.pdf",
+          "bytes": 59528,
+          "sha256": "43bbc2a1124847e7f3b60ff83a6d1f5fea4be46c2c08880ea2db971f1c39f603"
+        }
+      ]
+    },
+    {
+      "record": "24724915",
+      "doi": "10.5281/zenodo.24724915",
+      "title": "A closed four-ball with open projection onto the two-sphere",
+      "publication_date": "2026-12-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Spherical_Caps_D4.pdf",
+          "path": "24724915-a-closed-four-ball-with-open-projection-onto-the-two-sphere.pdf",
+          "bytes": 206037,
+          "sha256": "4ab2e3907234b8e049d5488b8dde37b193a13908f88ce317accb3818858067b6"
+        }
+      ]
+    },
+    {
+      "record": "24468943",
+      "doi": "10.5281/zenodo.24468943",
+      "title": "YM2",
+      "publication_date": "2026-11-23",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "ma_yicen_predictable_gradients_revised.pdf",
+          "path": "24468943-ym2.pdf",
+          "bytes": 497966,
+          "sha256": "c82279e7cbf6fd5a0fdf871dc6a284b16d033993fe5e432b1780456f0a884e8f"
+        }
+      ]
+    },
+    {
+      "record": "24424455",
+      "doi": "10.5281/zenodo.24424455",
+      "title": "YM proof",
+      "publication_date": "2026-11-21",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "YM_Conditional_Mass_Gap_Ma_Yicen.pdf",
+          "path": "24424455-ym-proof.pdf",
+          "bytes": 353442,
+          "sha256": "789d7283dc228c6f9a5b1275c7fb059d019066d92616cf5f45b6965af10a9e03"
+        }
+      ]
+    },
+    {
+      "record": "24392623",
+      "doi": "10.5281/zenodo.24392623",
+      "title": "wild2",
+      "publication_date": "2026-11-20",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "Wild_Automorphisms_Threefolds_Relative_Diagonal.pdf",
+          "path": "24392623-wild2.pdf",
+          "bytes": 344318,
+          "sha256": "523748af5656644e7dbd2f9a76c2dfe805c9a2f9c3325d83dc56a613ce7abc7a"
+        }
+      ]
+    },
+    {
+      "record": "24389402",
+      "doi": "10.5281/zenodo.24389402",
+      "title": "wild conjecture",
+      "publication_date": "2026-11-20",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "Wild_Automorphisms_Periodic_Multipliers_and_Volume_Jets.pdf",
+          "path": "24389402-wild-conjecture.pdf",
+          "bytes": 336178,
+          "sha256": "6df417046ddac98ee036b3768b56536fa4e6fb9a554b6c2e0806d75d926d491d"
+        }
+      ]
+    },
+    {
+      "record": "24375612",
+      "doi": "10.5281/zenodo.24375612",
+      "title": "froberg",
+      "publication_date": "2026-11-19",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "Froberg_Hilbert_Series_Research_Note.pdf",
+          "path": "24375612-froberg.pdf",
+          "bytes": 377887,
+          "sha256": "fd69abcba9f5597e520b64bd9222e11640fbf0986c5ebe9309cbb851ec608f6e"
+        }
+      ]
+    },
+    {
+      "record": "24368685",
+      "doi": "10.5281/zenodo.24368685",
+      "title": "Riesz",
+      "publication_date": "2026-11-19",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Riesz_Separation_and_Compact_Moduli.pdf",
+          "path": "24368685-riesz.pdf",
+          "bytes": 155890,
+          "sha256": "156ef00f8d4084e4a67ac534cef94a89bc8ba83eb74b0b3374c839d30e15442d"
+        }
+      ]
+    },
+    {
+      "record": "24362728",
+      "doi": "10.5281/zenodo.24362728",
+      "title": "ISP_Diagonal_Rank_One_and_Cauchy_Transforms",
+      "publication_date": "2026-11-19",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "ISP_Diagonal_Rank_One_and_Cauchy_Transforms.pdf",
+          "path": "24362728-isp-diagonal-rank-one-and-cauchy-transforms.pdf",
+          "bytes": 249800,
+          "sha256": "d9e7b73c0c07959da1e1988aa0f8e67c62b7189c8ec2d2b5c1f0ed0a288e073b"
+        }
+      ]
+    },
+    {
+      "record": "24362714",
+      "doi": "10.5281/zenodo.24362714",
+      "title": "ISP_Pearcy_Analytic_Capacity",
+      "publication_date": "2026-11-19",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "ISP_Pearcy_Analytic_Capacity.pdf",
+          "path": "24362714-isp-pearcy-analytic-capacity.pdf",
+          "bytes": 228798,
+          "sha256": "ba5669365128271a8e64e67655e239a4b2276ec1361910fc8557e6e3a6f0a684"
+        }
+      ]
+    },
+    {
+      "record": "24357973",
+      "doi": "10.5281/zenodo.24357973",
+      "title": "Failure of the Local Lifting Property for the Product of Two Free Groups",
+      "publication_date": "2026-11-19",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Local_Lifting_for_Products_of_Free_Groups.pdf",
+          "path": "24357973-failure-of-the-local-lifting-property-for-the-product-of-two-free-groups.pdf",
+          "bytes": 169296,
+          "sha256": "060368018bd9c77d31b97edb504b957252b5152667a50df1a30f2a9542aa7a69"
+        }
+      ]
+    },
+    {
+      "record": "24343080",
+      "doi": "10.5281/zenodo.24343080",
+      "title": "A counterexample to the Nehari extension conjecture on \\(\\ell^p\\)",
+      "publication_date": "2026-11-18",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Nehari_on_ellp_Ma_Yicen.pdf",
+          "path": "24343080-a-counterexample-to-the-nehari-extension-conjecture-on-ell-p.pdf",
+          "bytes": 319908,
+          "sha256": "3458a46f8c475b6f87a6bbf056b17dc1b7f422e79f97007ebe515c881252338d"
+        }
+      ]
+    },
+    {
+      "record": "24343021",
+      "doi": "10.5281/zenodo.24343021",
+      "title": "Popa_Classic_Flip_Counterexample",
+      "publication_date": "2026-11-18",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Popa_Classic_Flip_Counterexample.pdf",
+          "path": "24343021-popa-classic-flip-counterexample.pdf",
+          "bytes": 208782,
+          "sha256": "8bbd8b78cf96787082f977b2fcdf66e8c4afb15abf21a786421b4e356cbda63e"
+        }
+      ]
+    },
+    {
+      "record": "24038583",
+      "doi": "10.5281/zenodo.24038583",
+      "title": "Compactly_Dominated_Products",
+      "publication_date": "2026-11-07",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Compactly_Dominated_Products_Ma_Yicen.pdf",
+          "path": "24038583-compactly-dominated-products.pdf",
+          "bytes": 330998,
+          "sha256": "b4cf8ce2b7c3b7d2476a00a0226ea2669b19846adbf60c49066d885430e30004"
+        }
+      ]
+    },
+    {
+      "record": "23889700",
+      "doi": "10.5281/zenodo.23889700",
+      "title": "OpenAI_AP_BAP_Functional_Analysis_Complete_",
+      "publication_date": "2026-11-02",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "OpenAI_AP_BAP_Functional_Analysis_Complete_Integrated.pdf",
+          "path": "23889700-openai-ap-bap-functional-analysis-complete.pdf",
+          "bytes": 10081766,
+          "sha256": "ad9f44211d78921548184b93fe735b72af9fe1366b37ecdc7a5e209a11b31c20"
+        }
+      ]
+    },
+    {
+      "record": "23888639",
+      "doi": "10.5281/zenodo.23888639",
+      "title": "Positive_Sublattice_Localization",
+      "publication_date": "2026-11-02",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Positive_Sublattice_Localization_Ma_Yicen_2026-11-02.pdf",
+          "path": "23888639-positive-sublattice-localization.pdf",
+          "bytes": 401471,
+          "sha256": "36fa8bf89b68a6580fbee5fb617458be9a60c2566296950376924fb253802b39"
+        }
+      ]
+    },
+    {
+      "record": "23840176",
+      "doi": "10.5281/zenodo.23840176",
+      "title": "simple_密度_villadsen_addendum",
+      "publication_date": "2026-10-31",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "simple_density_villadsen_addendum (1).pdf",
+          "path": "23840176-simple-villadsen-addendum.pdf",
+          "bytes": 114597,
+          "sha256": "f60aa424d36dd6aa6e9226256d4d9ef872893867feade49045c5d0c547496edf"
+        }
+      ]
+    },
+    {
+      "record": "23826972",
+      "doi": "10.5281/zenodo.23826972",
+      "title": "simple_密度_villadsen_addendum",
+      "publication_date": "2026-10-31",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "simple_density_villadsen_addendum.pdf",
+          "path": "23826972-simple-villadsen-addendum.pdf",
+          "bytes": 114597,
+          "sha256": "f60aa424d36dd6aa6e9226256d4d9ef872893867feade49045c5d0c547496edf"
+        }
+      ]
+    },
+    {
+      "record": "23810316",
+      "doi": "10.5281/zenodo.23810316",
+      "title": "Global_Glimm_Research_Report",
+      "publication_date": "2026-10-30",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Global_Glimm_Research_Report_zh.pdf",
+          "path": "23810316-global-glimm-research-report.pdf",
+          "bytes": 343346,
+          "sha256": "9fe320c37ebb346e9861b9e4bd298b057a7cf507698b3010502a0d1323f9265f"
+        }
+      ]
+    },
+    {
+      "record": "23809936",
+      "doi": "10.5281/zenodo.23809936",
+      "title": "Common factors and simultaneous nuclear restrictions",
+      "publication_date": "2026-10-30",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "LSS_DSS_Common_Factors_and_Nuclear_Restrictions_2026-10-30.pdf",
+          "path": "23809936-common-factors-and-simultaneous-nuclear-restrictions.pdf",
+          "bytes": 346837,
+          "sha256": "5f432b383211ddaf4f64672000c7f4d46ebf39ec792a77ac9eb329e72431eccb"
+        }
+      ]
+    },
+    {
+      "record": "23809685",
+      "doi": "10.5281/zenodo.23809685",
+      "title": "对偶 AP–BAP 问题的条件性反例:OpenAI family 330 定量重赋范结论的传递",
+      "publication_date": "2026-10-30",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Dual_AP_BAP_Conditional_Transfer.pdf",
+          "path": "23809685-apbap-openai-family-330.pdf",
+          "bytes": 192371,
+          "sha256": "142c887df866f6b3ca94b6f6bcbf91374d22a95ab7704cf6795ceb07cb2cffdd"
+        }
+      ]
+    },
+    {
+      "record": "23751333",
+      "doi": "10.5281/zenodo.23751333",
+      "title": "LSS_DSS_alternating_chains",
+      "publication_date": "2026-10-29",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "LSS_DSS_alternating_chains_2026-10-29.pdf",
+          "path": "23751333-lss-dss-alternating-chains.pdf",
+          "bytes": 342156,
+          "sha256": "dd109e0f80270803c2a8cbfd5578c53ccb83b9b76dc71062c04d8c6a49d70e40"
+        }
+      ]
+    },
+    {
+      "record": "23724980",
+      "doi": "10.5281/zenodo.23724980",
+      "title": "Positive-cone obstructions and stability for lattice strict singularity",
+      "publication_date": "2026-10-28",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Ma_Yicen_LSS_DSS.pdf",
+          "path": "23724980-positive-cone-obstructions-and-stability-for-lattice-strict-singularity.pdf",
+          "bytes": 399655,
+          "sha256": "fd09be1d24b7ec6178599b9b59b01964e2912cfba6b727fc9eb9c65712be9ead"
+        }
+      ]
+    },
+    {
+      "record": "23721305",
+      "doi": "10.5281/zenodo.23721305",
+      "title": "Independent_Copies_and_Strong_Generation",
+      "publication_date": "2026-10-28",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "SWCG_L1_research_note.pdf",
+          "path": "23721305-independent-copies-and-strong-generation.pdf",
+          "bytes": 446655,
+          "sha256": "6e30f9d5251b4965bedf2ea69f69af98496c950ae78e556222611a67f8d86039"
+        }
+      ]
+    },
+    {
+      "record": "23720388",
+      "doi": "10.5281/zenodo.23720388",
+      "title": "S WCG problem",
+      "publication_date": "2026-10-28",
+      "type": "publication",
+      "subtype": "workingpaper",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Yicen, Ma"
+      ],
+      "files": [
+        {
+          "source_filename": "SWCG_L1_research_note.pdf",
+          "path": "23720388-s-wcg-problem.pdf",
+          "bytes": 468337,
+          "sha256": "4dadf18fd3c48882eceffbc9c3771dad84eba7f42772cde715753a1952b652be"
+        }
+      ]
+    },
+    {
+      "record": "23599418",
+      "doi": "10.5281/zenodo.23599418",
+      "title": "Haagerup_Flows_English_Paper",
+      "publication_date": "2026-10-23",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Haagerup_Flows_English_Paper.pdf",
+          "path": "23599418-haagerup-flows-english-paper.pdf",
+          "bytes": 391445,
+          "sha256": "7725bf00d0a020143ad1c6a47c8802e5d80bcf16848fd559c5dd74cd1e5c01ba"
+        }
+      ]
+    },
+    {
+      "record": "23191831",
+      "doi": "10.5281/zenodo.23191831",
+      "title": "A Proof of the Extremal Conjecture for the First Robin Eigenvalue of Triangles",
+      "publication_date": "2026-10-06",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Robin_Triangle_Global_20261006.pdf",
+          "path": "23191831-a-proof-of-the-extremal-conjecture-for-the-first-robin-eigenvalue-of-triangles.pdf",
+          "bytes": 306368,
+          "sha256": "eab82cdd03e97b8b03848d34e9d47e5db39c693ef2750dd57bb318829fed1eee"
+        }
+      ]
+    },
+    {
+      "record": "23189858",
+      "doi": "10.5281/zenodo.23189858",
+      "title": "Sharp Low-Degree Cesàro Subordination: Results Arising from the Koumandos–Ruscheweyh Conjecture",
+      "publication_date": "2026-10-06",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Sharp_Low_Degree_Cesaro_Subordination.pdf",
+          "path": "23189858-sharp-low-degree-cesaro-subordination-results-arising-from-the-koumandosruscheweyh-co.pdf",
+          "bytes": 387401,
+          "sha256": "4cceb5d06ffd667a8dec37cf18dd3842327488dafe00188d84e635b41bc729fa"
+        }
+      ]
+    },
+    {
+      "record": "23094991",
+      "doi": "10.5281/zenodo.23094991",
+      "title": "A Proof of Tingley's Conjecture for Finite-Dimensional Real Strictly Convex Spaces with a Nonsmooth Point",
+      "publication_date": "2026-10-02",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Tingley_Strictly_Convex_Nonsmooth_Proof.pdf",
+          "path": "23094991-a-proof-of-tingley-s-conjecture-for-finite-dimensional-real-strictly-convex-spaces-wi.pdf",
+          "bytes": 341350,
+          "sha256": "4d7d85043a21c50d6a836aa37ed56fed7f277c1c0fd3bde1e05a7011d2caa87f"
+        }
+      ]
+    },
+    {
+      "record": "23038995",
+      "doi": "10.5281/zenodo.23038995",
+      "title": "Majority Three-Colourings at Out-Degree Five: Small-Order Hypergraph Theorems",
+      "publication_date": "2026-09-29",
+      "type": "publication",
+      "subtype": "journal",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "majority5.pdf",
+          "path": "23038995-majority-three-colourings-at-out-degree-five-small-order-hypergraph-theorems.pdf",
+          "bytes": 453674,
+          "sha256": "246128e465f35abb34cd884885998836b3ba461c461279e4645fa4c21cd01e69"
+        }
+      ]
+    },
+    {
+      "record": "22975437",
+      "doi": "10.5281/zenodo.22975437",
+      "title": "单物种质量作用系统稳态参数区域的拓扑分类_马亦岑",
+      "publication_date": "2026-09-26",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "单物种质量作用系统稳态参数区域的拓扑分类_马亦岑.pdf",
+          "path": "22975437.pdf",
+          "bytes": 677065,
+          "sha256": "360178137ec3933490afe31e8923d2f987584c3862faf73ccc69ff10566e4011"
+        }
+      ]
+    },
+    {
+      "record": "22177887",
+      "doi": "10.5281/zenodo.22177887",
+      "title": "generalized_hilbert_operators",
+      "publication_date": "2026-08-30",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "generalized_hilbert_operators.pdf",
+          "path": "22177887-generalized-hilbert-operators.pdf",
+          "bytes": 389610,
+          "sha256": "bf7f33b1a4b1af29d94dca967ac45f2eb6ef75d6dfcf5d4169f79d8ab7a956ec"
+        }
+      ]
+    },
+    {
+      "record": "22177389",
+      "doi": "10.5281/zenodo.22177389",
+      "title": "NUMERICALINDEX",
+      "publication_date": "2026-08-30",
+      "type": "publication",
+      "subtype": "workingpaper",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "NUMERICALINDEX.pdf",
+          "path": "22177389-numericalindex.pdf",
+          "bytes": 373609,
+          "sha256": "c93dcc90bdd6def7d534b9eb42b9fc8cf9163af82c81146cb897ece77d03c912"
+        }
+      ]
+    },
+    {
+      "record": "22113108",
+      "doi": "10.5281/zenodo.22113108",
+      "title": "rational_bishop_determinants_and_explicit_cyclicity.pdf",
+      "publication_date": "2026-08-26",
+      "type": "publication",
+      "subtype": "workingpaper",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "rational_bishop_determinants_and_explicit_cyclicity.pdf",
+          "path": "22113108-rational-bishop-determinants-and-explicit-cyclicity-pdf.pdf",
+          "bytes": 357026,
+          "sha256": "08facd7967d74537fda16dd7c5c9aea41672219916f75a9cc83421b478313dfb"
+        }
+      ]
+    },
+    {
+      "record": "22108694",
+      "doi": "10.5281/zenodo.22108694",
+      "title": "Explicit gap functions for polynomial cyclic vectors of Bishop operators",
+      "publication_date": "2026-08-26",
+      "type": "publication",
+      "subtype": "dissertation",
+      "license": "cc-by-4.0",
+      "authors": [
+        "Ma, Yicen"
+      ],
+      "files": [
+        {
+          "source_filename": "Explicit gap functions for polynomial cyclic vectors of Bishop operators.pdf",
+          "path": "22108694-explicit-gap-functions-for-polynomial-cyclic-vectors-of-bishop-operators.pdf",
+          "bytes": 290225,
+          "sha256": "cfc0ada3afee55da9b1e627498477ba36756aed773a4260de695f7a779d2c3b1"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
