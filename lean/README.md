@@ -3,7 +3,15 @@
 
 
 
+
+
+
+
 The results below were independently compiled and kernel-checked with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. No proof obligations are left unfilled and no extra axioms are assumed. Only the result named in each row is claimed.
+
+
+
+
 
 
 
