@@ -8,6 +8,7 @@ The results below were independently compiled and kernel-checked with Lean 4.33.
 | Global Convergence for a Rational Recurrence with a Product Denominator and Unit Lag Coefficient | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 4.3 | [Source](mycotto_acl_4_3_14_1.lean) |
 | Global Convergence for a Rational Recurrence with a Nonnegative Lag Coefficient | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 14.1 | [Source](mycotto_acl_4_3_14_1.lean) |
 | Global Convergence for a Rational Recurrence with a Bilinear Numerator | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 2.3 | [Source](mycotto_acl_2_3.lean) |
+| Global Convergence for a Second-Order Rational Recurrence with Reciprocal Terms | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 11.1 | [Source](mycotto_acl_11_1.lean) |
 | Global Convergence for a Second-Order Rational Recurrence with a Linear Lag Term | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 16.1 | [Source](mycotto_acl_16_1.lean) |
 | A Reversible Linear Automorphism over F₂ That Is Not a Product of Two Involutions | de Seguins Pazzis, Conjecture 2 | [Source](mycotto_f2_reversibility.lean) |
 | A Seven-Monomial System with at Least 36 Distinct Nondegenerate Real Intersections | Gasull, Problem 29 | [Source archive](Gasull29_Lean4.33.1_verified.zip) |
