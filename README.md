@@ -1,6 +1,6 @@
 # Mathematics Research Archive
 
-Archive of Ma Yicen’s public Zenodo manuscripts. Titles are shown in English for browsing; follow each DOI for the original title, citation, and license. Archived files are copied verbatim, and listing a manuscript does not change its publication or proof status.
+Archive of public Zenodo manuscripts curated by `mycotto`. Titles are shown in English for browsing; follow each DOI for the original title, citation, and license. Archived files are copied verbatim, and listing a manuscript does not change its publication or proof status.
 
 [Browse Lean formalizations](lean/)
 

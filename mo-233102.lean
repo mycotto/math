@@ -21,7 +21,7 @@ import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 /-!
 # A counterexample to a uniform product inequality for Kolmogorov widths
-Ma Yicen (@mycotto). Formalization produced with GPT-6.2 Astra and independently verified.
+mycotto. Formalization produced with GPT-6.2 Astra and independently verified.
 Paper: https://doi.org/10.5281/zenodo.24740568
 Problem: https://mathoverflow.net/questions/233102
 The width definition and target follow ssepic's statement proposal, PR #135907.
