@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 Amleh, Camouzis and Ladas, IJDE 3 (2008), 195–225, Conjectures 4.3 and 14.1.
 Manuscript: https://doi.org/10.5281/zenodo.24725301.
-Ma Yicen’s manuscript formalized with ChatGPT GPT-6.2 Extra High and independently checked.
+mycotto’s manuscript formalized with ChatGPT GPT-6.2 Extra High and independently checked.
 Lean 4.33.1, Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474.
 Run this standalone file with lake env lean in a project pinned to that revision.
 -/
