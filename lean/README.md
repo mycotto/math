@@ -1,7 +1,11 @@
 # Lean-Verified Mathematics
 
 
+
+
 The results below were independently compiled and kernel-checked with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. No proof obligations are left unfilled and no extra axioms are assumed. Only the result named in each row is claimed.
+
+
 
 
 | Verified result | Original problem | Lean source |
@@ -20,3 +24,6 @@ The results below were independently compiled and kernel-checked with Lean 4.33.
 | Infinitely Many Nonzero Terms in a Digit-Reversal Recurrence | OEIS A085928; whether an individual term vanishes is not addressed | [Source](A085928.lean) |
 | Ten Solutions to the Relabeling Problem for Square-Sided Dice | Fiore–Nasr–Stone, Problem 5.13 | [Source archive](Fiore_Nasr_Stone_5_13_Lean_verified.zip) |
 | First Return in Four Poncelet Steps for a Family of Cubic Ovals | Gasull, Problem 24 (cubic example) | [Source archive](Poncelet_Cubic_FourStep_Lean_4.33.1.zip) |
+| An Explicit Limit for Amleh–Camouzis–Ladas Open Problem 6.2 | Amleh–Camouzis–Ladas (2008), Part 2, Open Problem 6.2 | [Source archive](ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip) |
+| Divergence Threshold and First-Order Critical Behavior for a Second-Order Rational Recurrence | Amleh–Camouzis–Ladas (2008), Part 2, Open Problem 17.2 | [Source archive](RecurrenceThreshold_Lean4_33_1.zip) |
+| A Reversible Linear Automorphism over F₃ That Is Not a Product of Two Involutions | de Seguins Pazzis, Conjecture 2 | [Source archive](pazzis_f3_lean4331_source.zip) |
