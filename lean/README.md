@@ -16,3 +16,4 @@ The results below were independently compiled and kernel-checked with Lean 4.33.
 | A Counterexample to a Uniform Product Inequality for Kolmogorov Widths | MathOverflow 233102 | [Source](../mo-233102.lean) |
 | A Pell-Equation Proof of Three Corrected Identities of Dement | OEIS A007655, corrected indexing | [Source](Dement.lean) |
 | Infinitely Many Nonzero Terms in a Digit-Reversal Recurrence | OEIS A085928; whether an individual term vanishes is not addressed | [Source](A085928.lean) |
+| Ten Solutions to the Relabeling Problem for Square-Sided Dice | Fiore–Nasr–Stone, Problem 5.13 | [Source archive](Fiore_Nasr_Stone_5_13_Lean_verified.zip) |
