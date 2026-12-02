@@ -1,6 +1,32 @@
 {
   "records": [
     {
+      "record": "24750963",
+      "doi": "10.5281/zenodo.24750963",
+      "title": "A Sharp Markov Type–Cotype Dual Estimate and Lipschitz Extension",
+      "publication_date": "2026-12-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "ball-markov-duality.pdf",
+          "path": "24750963-ball-markov-duality.pdf",
+          "bytes": 209621,
+          "sha256": "0270dd3a26bb35500978c8e52bec9c764598c313dd0d0e7f2fe4ec7e32bfcbf2"
+        },
+        {
+          "source_filename": "ball-markov-duality.tex",
+          "path": "24750963-ball-markov-duality.tex",
+          "bytes": 12400,
+          "sha256": "caded2fb81c3250c3c37461dcc6128846365ab5f60cc6481eeb1c9ac0302dfab"
+        }
+      ]
+    },
+    {
       "record": "24740568",
       "doi": "10.5281/zenodo.24740568",
       "title": "A counterexample to a uniform product inequality for Kolmogorov widths",

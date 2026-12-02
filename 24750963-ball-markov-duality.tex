@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{M_2^{\mathrm A}}
+\newcommand{\N}{N_2^{\mathrm{lin}}}
+\newcommand{\R}{\mathbb R}
+\title{A Sharp Markov Type--Cotype Dual Estimate\\and Lipschitz Extension}
+\author{Ma Yicen}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every real Banach space \(X\), we prove
+\(\N(X^*)\le \M(X)\) and \(\N(X)\le \M(X^*)\), where the constants
+use Ball's geometric averaging and linear Markov cotype. The universal
+factor is one. The proof lifts antisymmetric edge data to a finite
+reversible chain and pairs its path sum with the difference of the dual
+endpoint values. A finite-network trace argument also gives the bound
+\(e(S,Y)\le \M(S)\N(Y)\) for a metric source and a reflexive or dual Banach
+target, in the same normalization. These results do not settle Ball's
+quadratic-smoothness renorming question.
+\end{abstract}
+
+\section{Constants and statements}
+Let \(P\) be a finite stochastic matrix reversible with respect to a
+strictly positive probability vector \(\pi\). For a reversible kernel \(K\)
+with the same stationary law and a map \(u\) to a metric space, put
+\[
+ E_K(u)=\sum_{i,j}\pi_i K_{ij}d(u_i,u_j)^2 .
+\]
+For \(s>0\) set \(\alpha=s/(1+s)\) and
+\(C_s=(I+s(I-P))^{-1}=(1-\alpha)\sum_{t\ge0}\alpha^tP^t\).
+Thus \(C_s\) is the transition kernel at an independent geometric time
+\(T\) on \(\{0,1,\ldots\}\) with mean \(s\). The constants \(\M(S)\)
+and \(\N(Y)\) in this note are the least \(M,N\) in
+\[
+ E_{C_s}(u)\le M^2sE_P(u), \qquad
+ sE_P(C_s y)\le N^2 E_{C_s}(y),
+ \tag{1}
+\]
+respectively, for all such data. Here \(C_s y\) is the linear average in
+the Banach target \(Y\). We allow \(+\infty\). We write \(M_2(S)\) for the
+fixed-time version, with \(E_{P^t}(u)\le M_2(S)^2tE_P(u)\) for integer
+\(t\ge1\); geometric averaging gives \(\M(S)\le M_2(S)\).
+
+The first two constants agree with the symmetric-matrix conventions of
+Ball \cite[Definitions 1.3 and 1.5]{Ball}. Indeed, for rational \(\pi\)
+choose positive integers \(m_i\) with \(\pi_i=m_i/\sum_jm_j\). Split state
+\(i\) into \(m_i\) copies and give each transition from a copy of \(i\) to
+a copy of \(j\) probability \(P_{ij}/m_j\). This is a symmetric stochastic
+matrix, and both energies agree for maps constant on each group of
+copies. For general \(\pi\), approximate the symmetric edge weights
+\((\pi_iP_{ij})\) by symmetric nonnegative rational weights of total mass
+one and positive row sums. Normalize by row sums and pass to the limit
+for each \(s\), using continuity of the resolvent and of the finite
+averages. The reverse comparison follows by using uniform \(\pi\).
+
+\begin{theorem}\label{dual}
+For every real Banach space \(X\),
+\[
+ \N(X^*)\le \M(X),\qquad \N(X)\le \M(X^*).
+\]
+The factor \(1\) in each inequality is optimal.
+\end{theorem}
+
+\begin{theorem}\label{ext}
+Let \(S\) be a metric space and \(Y\) a nonzero reflexive or dual real
+Banach space. If \(\M(S)\) and \(\N(Y)\) are finite, every Lipschitz map
+from any subset of \(S\) to \(Y\) extends to \(S\) with Lipschitz constant
+at most \(\M(S)\N(Y)\) times its original constant. In particular, for
+nonzero \(X\) of finite Abel Markov type \(2\),
+\[
+ e(S,X^*)\le \M(S)\M(X)
+\]
+whenever \(\M(S)<\infty\). The universal prefactor \(1\) is optimal.
+\end{theorem}
+
+The first theorem addresses a direction of Ball's duality question
+\cite[Section 6]{Ball}. His Lemma 6.1 gives a related cotype estimate under
+a norming condition on gradients. Theorem \ref{ext} uses his linear
+cotype constant, not metric Markov cotype. In this normalization Ball's
+Theorem 1.7 gives a prefactor \(3\) for reflexive targets. See
+Mendel--Naor \cite[Theorem 1.11 and Section 5]{MN} for the metric
+extension framework and the weighted separation principle.
+
+\section{Path pairing}
+Let \(B\) be a real Banach space with finite \(\M(B)\), and let \(g\)
+be \(B\)-valued antisymmetric edge data:
+\(g(j,i)=-g(i,j)\) and \(g(i,i)=0\). For a stationary \(P\)-chain
+\((Z_k)\) write \(G_t=\sum_{k=1}^t g(Z_{k-1},Z_k)\).
+The finite edge lift used in \cite[Lemma 2.3]{OAI} yields, with the
+geometric average taken at the outset,
+\begin{equation}
+ \E\|G_T\|^2\le \M(B)^2s\sum_{i,j}\pi_iP_{ij}\|g(i,j)\|^2.
+ \tag{2}
+\end{equation}
+Here is the argument. Assign a lattice coordinate to each unordered
+nonloop edge of positive weight. Lift the chain to the product of its
+states with the integer cube \([-R,R]^m\), taking the signed unit step
+in the edge coordinate on moving along that edge. When a proposed step
+leaves the cube, stay at the current product state. The paired moves
+give detailed balance for the law \(\pi\) times uniform cube measure.
+The vector potential on the cube is the sum of the coordinates
+times the corresponding positively oriented edge labels. Its one-step
+energy is at most the edge energy in (2). If the initial cube point
+is at coordinate distance at least \(L\) from the boundary, we may
+couple the first \(L\) moves to the original chain with no rejection.
+The independent geometric time then gives the original sum on
+\(\{T\le L\}\) for all those initial cube points. Apply (1) on the lift,
+let \(R\to\infty\) with \(L\) fixed, and then let \(L\to\infty\) by
+monotone convergence. This proves (2); the case of no nonloop edges
+is immediate.
+
+For vertex data \(y_i\in B^*\), let \(H_t=\sum_{j=0}^{t-1}P^j\), with
+\(H_0=0\). Conditional on the \(k\)-th edge \((i,j)\) of a path of length
+\(t\), stationarity and reversibility give conditional mean endpoint
+values \(P^{t-k}y(j)\) and \(P^{k-1}y(i)\). Summing over \(k\) proves
+\[
+ \E\langle G_t,y(Z_t)-y(Z_0)\rangle
+ =\sum_{i,j}\pi_iP_{ij}
+ \langle g(i,j),H_ty(j)-H_ty(i)\rangle .
+\]
+As \(\Pr(T>j)=\alpha^{j+1}\), one has \(\E H_T=sC_s\).
+All terms may be averaged since the state space is finite and
+\(\E T<\infty\). By (2) and Cauchy--Schwarz, for edge data of
+weighted \(L_2\) norm at most \(1\),
+\[
+ s\Big|\sum_{i,j}\pi_iP_{ij}
+ \langle g(i,j),(C_s y)(j)-(C_s y)(i)\rangle\Big|
+ \le \M(B)\sqrt{s E_{C_s}(y)}.
+\]
+The supremum on the left equals \(s\sqrt{E_P(C_s y)}\): choose
+near-norming vectors for the finitely many forward edges, weight them
+proportionally to the dual edge norms, and use their negatives on the
+reverse edges. The zero-energy case is immediate. This proves
+\(\N(B^*)\le \M(B)\); if \(\M(B)=+\infty\) the assertion is automatic.
+Apply this first with \(B=X\) and then with \(B=X^*\), restricting the
+second estimate to the isometric copy of \(X\) in \(X^{**}\).
+
+For a Hilbert space the quadratic energies diagonalize with the
+self-adjoint matrix \(I-P\) on \(L_2(\pi)\). An eigenvalue \(\lambda\ge0\)
+of \(I-P\) contributes the factors \(1\), \(1/(1+s\lambda)\) and
+\(1/(1+s\lambda)^2\), respectively, to the components of
+\(sE_P(u), E_{C_s}(u), sE_P(C_s u)\) after dividing by their common
+factor \(2s\lambda\). This proves both bounds with constant \(1\).
+Conversely, on the two-state symmetric chain with a nonconstant
+map, \(C_s=I-s(I-P)+O(s^2)\) as \(s\downarrow0\), giving lower bound
+\(1\) for both constants in any nonzero normed space. This proves
+sharpness in Theorem \ref{dual}.
+
+\section{Finite network traces and extension}
+Let \(c_{ij}=c_{ji}\ge0\) be loopless conductances on a finite connected
+graph, \(L\) its Laplacian, \(A\) a nonempty boundary and \(B\) its
+complement. Put \(L_A=L_{AA}-L_{AB}L_{BB}^{-1}L_{BA}\) when \(B\ne
+\varnothing\), and \(L_A=L\) otherwise. The off-diagonal entries of
+\(L_A\) are minus nonnegative conductances \(c^A_{ab}\) and its row sums
+vanish. These facts follow from the discrete maximum principle for
+\(L_{BB}\) and \(L\mathbf 1=0\). For boundary data \(y\), define its harmonic
+extension \(Hy\) by \((Hy)_A=y\) and
+\((Hy)_B=-L_{BB}^{-1}L_{BA}y\). The latter matrix is stochastic by the
+same argument, so the extension stays in the convex hull of the
+boundary data. Write \(\D_c(u)=\sum_{i,j}c_{ij}d(u_i,u_j)^2\), with the
+same convention for \(c^A\).
+
+\begin{lemma}\label{trace}
+For metric-valued \(u\) in \(S\) and Banach-valued boundary data \(y\) in
+\(Y\), if the respective constants are finite then
+\[
+ \D_{c^A}(u|_A)\le \M(S)^2\D_c(u),\qquad
+ \D_c(Hy)\le \N(Y)^2\D_{c^A}(y).
+\]
+\end{lemma}
+\begin{proof}
+For a positive diagonal \(D\), choose \(h>0\) sufficiently large that
+\(I-h^{-1}D^{-1}L\) is stochastic. It is reversible for the diagonal
+masses of \(D\), normalized by their sum. At \(s=h\) its Abel kernel is
+\(K=(D+L)^{-1}D\). Set \(W=DK\), a symmetric nonnegative matrix of row
+sums \(D_{ii}\). Formula (1), after cancellation of the normalization,
+gives
+\[
+ \D_W(u)\le\M(S)^2\D_c(u),\qquad
+ \D_c(Kv)\le \N(Y)^2\D_W(v).
+\]
+Take \(D=bI\) on \(A\) and \(D=\varepsilon I\) on \(B\).
+At fixed \(b>0\), as \(\varepsilon\downarrow0\), the total weight of
+entries touching \(B\) vanishes by the row sums and symmetry.
+The \(AA\) block of \(W\) tends to \(b^2(bI+L_A)^{-1}\) by block
+elimination. As \(b\to\infty\) its off-diagonal entries tend to \(c^A\),
+by the expansion \(b^2(bI+L_A)^{-1}=bI-L_A+O(b^{-1})\).
+For a fixed \(v\) extending \(y\), the equation
+\((D+L)Kv=Dv\) shows that the first limit of \(Kv\) is the harmonic
+extension of \(b(bI+L_A)^{-1}y\); the second limit is \(Hy\).
+The same formulas hold without an interior block. Pass through the
+finite energy sums to obtain both inequalities.
+\end{proof}
+
+To prove Theorem \ref{ext}, take a finite set \(V\subseteq S\) and
+a nonempty \(A\subseteq V\) on which \(f\) is \(1\)-Lipschitz.
+Let \(K_0=\M(S)\N(Y)\). For any nonnegative weights on unordered pairs,
+regard them as symmetric conductances, extending harmonically on
+components meeting \(A\) and constantly elsewhere. Lemma \ref{trace}
+gives some extension \(z\) with
+\[
+ \sum_{i<j}c_{ij}\|z_i-z_j\|^2
+ \le K_0^2\sum_{i<j}c_{ij}d_S(i,j)^2 .
+\]
+Every such extension can be chosen in the compact convex hull \(Q\)
+of \(f(A)\). The set of vectors \(u\) for which there exists an
+extension \(z\in Q^V\) with \(u_{ij}\ge\|z_i-z_j\|^2\) is closed by
+compactness and convex by convexity of the squared norm. It is closed
+under coordinatewise increase. If the vector
+\((K_0^2d_S(i,j)^2)_{i<j}\) were outside this set, strict separation
+would give a separating functional with nonnegative coordinates.
+Those coordinates as conductances contradict the weighted inequality.
+Thus there is one extension controlling all pairs simultaneously.
+
+For an arbitrary nonempty domain \(A\subset S\), fix \(a_0\in A\).
+Take the product, indexed by \(x\in S\), of the closed balls about
+\(f(a_0)\) with radius \(K_0d_S(x,a_0)\). Each is compact for the weak
+topology in the reflexive case, and for the weak-star topology in the
+dual case. Boundary equalities and all Lipschitz inequalities are
+closed in the product. The finite assertion, including \(a_0\) in
+each finite test, gives the finite intersection property. This
+produces an extension with the exact asserted constant. The empty
+domain or a constant map needs only a constant extension; arbitrary
+other Lipschitz constants follow by rescaling. A two-point subset of
+the real line with distinct real images already requires the
+original Lipschitz constant, and both constants for real lines are
+one. This proves optimality of the universal prefactor.
+
+\paragraph{Acknowledgment.}
+ChatGPT assisted with the development and drafting of this note.
+The edge lift is credited to \cite{OAI}; no priority claim is made
+beyond the precise comparisons with the cited statements.
+
+\begin{thebibliography}{9}
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and
+Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172.
+\href{https://doi.org/10.1007/BF01896971}{doi:10.1007/BF01896971}.
+\bibitem{MN} M. Mendel and A. Naor, \emph{Spectral calculus and Lipschitz
+extension for barycentric metric spaces}, Anal. Geom. Metr. Spaces
+\textbf{1} (2013), 163--199.
+\href{https://web.math.princeton.edu/~naor/homepage%20files/cat0-extension.pdf}{Author manuscript}.
+\bibitem{OAI} OpenAI, \emph{Nontrivial Markov Type Forces Superreflexivity},
+September 23, 2026, result family 327.
+\href{https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}
+

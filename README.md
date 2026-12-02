@@ -6,6 +6,7 @@ Archive of public Zenodo manuscripts curated by `mycotto`. Titles are shown in E
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-02 | [A Sharp Markov Type–Cotype Dual Estimate and Lipschitz Extension](https://doi.org/10.5281/zenodo.24750963) | [PDF](24750963-ball-markov-duality.pdf) · [LaTeX](24750963-ball-markov-duality.tex) |
 | 2026-12-02 | [A counterexample to a uniform product inequality for Kolmogorov widths](https://doi.org/10.5281/zenodo.24740568) | [PDF](24740568-kolmogorov-width-product-counterexample.pdf) · [LaTeX](24740568-kolmogorov-width-product-counterexample.tex) |
 | 2026-12-02 | [Reductive, Non-Self-Adjoint Commutants with an Atomless Invariant-Subspace Lattice](https://doi.org/10.5281/zenodo.24740511) | [PDF](24740511-reductive-non-self-adjoint-commutants.pdf) · [LaTeX](24740511-reductive-non-self-adjoint-commutants.tex) |
 | 2026-12-02 | [Group von Neumann Algebras of Orbifold Spheres with Three Cone Points of Order Two](https://doi.org/10.5281/zenodo.24740127) | [PDF](24740127-group-von-neumann-algebras-of-orbifold-spheres.pdf) |
