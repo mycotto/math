@@ -27,3 +27,6 @@ The results below were independently compiled and kernel-checked with Lean 4.33.
 | An Explicit Limit for Amleh–Camouzis–Ladas Open Problem 6.2 | Amleh–Camouzis–Ladas (2008), Part 2, Open Problem 6.2 | [Source archive](ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip) |
 | Divergence Threshold and First-Order Critical Behavior for a Second-Order Rational Recurrence | Amleh–Camouzis–Ladas (2008), Part 2, Open Problem 17.2 | [Source archive](RecurrenceThreshold_Lean4_33_1.zip) |
 | A Reversible Linear Automorphism over F₃ That Is Not a Product of Two Involutions | de Seguins Pazzis, Conjecture 2 | [Source archive](pazzis_f3_lean4331_source.zip) |
+
+| Global Asymptotic Stability for a Second-Order Rational Recurrence | Amleh–Camouzis–Ladas (2008), Part 1, Conjecture 12.1 | [Source archive](ACL12_Conjecture_12_1_Lean4331.zip) |
+| An Open Projection of an Embedded Closed Four-Ball onto the Two-Sphere | Petrunin, Problem 14; MathOverflow 54568 | [Source archive](FourBall_OpenProjection_Lean4331.zip) |
