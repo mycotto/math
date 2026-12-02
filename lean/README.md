@@ -23,3 +23,4 @@ The results below were independently compiled and kernel-checked with Lean 4.33.
 | A Reversible Linear Automorphism over F₃ That Is Not a Product of Two Involutions | de Seguins Pazzis, Conjecture 2 | [Source archive](pazzis_f3_lean4331_source.zip) |
 | Global Asymptotic Stability for a Second-Order Rational Recurrence | Amleh–Camouzis–Ladas (2008), Part 1, Conjecture 12.1 | [Source archive](ACL12_Conjecture_12_1_Lean4331.zip) |
 | An Open Projection of an Embedded Closed Four-Ball onto the Two-Sphere | Petrunin, Problem 14; MathOverflow 54568 | [Source archive](FourBall_OpenProjection_Lean4331.zip) |
+| A Nonzero Power Moment for Every Nonzero Complex Polynomial of Total Degree at Most Three | Gasull, Problem 26 (cubic case, arbitrary finite dimension) | [Source archive](CubicCubeMoments-Lean-4.33.1.zip) |
