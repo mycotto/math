@@ -4,6 +4,7 @@ Archive of public Zenodo manuscripts under the account’s author-name variants.
 
 | Date | Title and DOI | Archived PDFs |
 | --- | --- | --- |
+| 2026-12-02 | [Group von Neumann Algebras of Orbifold Spheres with Three Cone Points of Order Two](https://doi.org/10.5281/zenodo.24740127) | [1](24740127-group-von-neumann-algebras-of-orbifold-spheres.pdf) |
 | 2026-12-02 | [Planar Graphs Require Unboundedly Many Convex Curves to Cover Their Vertices](https://doi.org/10.5281/zenodo.24737569) | [1](24737569-planar-graphs-require-unboundedly-many-convex-curves-to-cover-their-vertices.pdf) |
 | 2026-12-02 | [An explicit series for the mean exit time of correlated Brownian motion from a square](https://doi.org/10.5281/zenodo.24735884) | [1](24735884-an-explicit-series-for-the-mean-exit-time-of-correlated-brownian-motion-from-a-square.pdf) |
 | 2026-12-01 | [A counterexample to Hilliard's stopping-time conjecture](https://doi.org/10.5281/zenodo.24730569) | [1](24730569-a-counterexample-to-hilliard-s-stopping-time-conjecture.pdf) |

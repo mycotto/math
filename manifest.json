@@ -1,6 +1,26 @@
 {
   "records": [
     {
+      "record": "24740127",
+      "doi": "10.5281/zenodo.24740127",
+      "title": "Group von Neumann Algebras of Orbifold Spheres with Three Cone Points of Order Two",
+      "publication_date": "2026-12-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "YicenMa"
+      ],
+      "files": [
+        {
+          "source_filename": "Fuchsian_Three_Order_Two_Cone_Points.pdf",
+          "path": "24740127-group-von-neumann-algebras-of-orbifold-spheres.pdf",
+          "bytes": 363697,
+          "sha256": "b9ee10ebfe491901df5ad01aae7445312bd282662458b154756aaf3299c798e7"
+        }
+      ]
+    },
+    {
       "record": "24737569",
       "doi": "10.5281/zenodo.24737569",
       "title": "Planar Graphs Require Unboundedly Many Convex Curves to Cover Their Vertices",
