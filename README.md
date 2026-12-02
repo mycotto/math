@@ -50,36 +50,36 @@ Archive of public Zenodo manuscripts curated by `mycotto`. Titles are shown in E
 | 2026-12-01 | [Three Rational Difference Equation Problems from 2008](https://doi.org/10.5281/zenodo.24724995) | [PDF](24724995-2008.pdf) |
 | 2026-12-01 | [Stability Probabilities for Gaussian Random Difference Equations](https://doi.org/10.5281/zenodo.24724965) | [PDF](24724965.pdf) |
 | 2026-12-01 | [A closed four-ball with open projection onto the two-sphere](https://doi.org/10.5281/zenodo.24724915) | [PDF](24724915-a-closed-four-ball-with-open-projection-onto-the-two-sphere.pdf) |
-| 2026-11-23 | [YM2](https://doi.org/10.5281/zenodo.24468943) | [PDF](24468943-ym2.pdf) |
-| 2026-11-21 | [YM proof](https://doi.org/10.5281/zenodo.24424455) | [PDF](24424455-ym-proof.pdf) |
-| 2026-11-20 | [wild2](https://doi.org/10.5281/zenodo.24392623) | [PDF](24392623-wild2.pdf) |
-| 2026-11-20 | [wild conjecture](https://doi.org/10.5281/zenodo.24389402) | [PDF](24389402-wild-conjecture.pdf) |
-| 2026-11-19 | [froberg](https://doi.org/10.5281/zenodo.24375612) | [PDF](24375612-froberg.pdf) |
-| 2026-11-19 | [Riesz](https://doi.org/10.5281/zenodo.24368685) | [PDF](24368685-riesz.pdf) |
-| 2026-11-19 | [Invariant Subspaces: Diagonal Plus Rank-One Operators and Cauchy Transforms](https://doi.org/10.5281/zenodo.24362728) | [PDF](24362728-isp-diagonal-rank-one-and-cauchy-transforms.pdf) |
-| 2026-11-19 | [The Pearcy Invariant Subspace Problem and Analytic Capacity](https://doi.org/10.5281/zenodo.24362714) | [PDF](24362714-isp-pearcy-analytic-capacity.pdf) |
+| 2026-11-23 | [Conditional Resampling and Predictable Gradients for the Yang–Mills Shear Spectrum](https://doi.org/10.5281/zenodo.24468943) | [PDF](24468943-ym2.pdf) |
+| 2026-11-21 | [From the Neutral-Event Escape Lemma to the 2+1-Dimensional SU(2) Yang–Mills Mass Gap: A Conditional Proof and a Review of the Remaining Steps](https://doi.org/10.5281/zenodo.24424455) | [PDF](24424455-ym-proof.pdf) |
+| 2026-11-20 | [Three-Dimensional Wild Automorphisms and the Relative Diagonal: From Periodic Points after Reduction over Finite Fields to Pointwise-Fixed Surfaces](https://doi.org/10.5281/zenodo.24392623) | [PDF](24392623-wild2.pdf) |
+| 2026-11-20 | [Periodic Multipliers and Higher Derivatives of Wild Automorphisms: Return Matrices over Finite Fields and Volume-Preserving Coordinate Frames over the Complex Numbers](https://doi.org/10.5281/zenodo.24389402) | [PDF](24389402-wild-conjecture.pdf) |
+| 2026-11-19 | [Mixed-Degree and Equal-Degree Bounds for Fröberg’s Conjecture](https://doi.org/10.5281/zenodo.24375612) | [PDF](24375612-froberg.pdf) |
+| 2026-11-19 | [Riesz Separation and Compact Moduli for Operators between Banach Lattices](https://doi.org/10.5281/zenodo.24368685) | [PDF](24368685-riesz.pdf) |
+| 2026-11-19 | [Rank-One Perturbations of Arbitrary Bounded Diagonal Operators: Cauchy Transforms on the Essential Spectrum and Hyperinvariant Subspaces](https://doi.org/10.5281/zenodo.24362728) | [PDF](24362728-isp-diagonal-rank-one-and-cauchy-transforms.pdf) |
+| 2026-11-19 | [Rank-One Perturbations on a Dense Disk: Analytic Capacity and Hyperinvariant Half-Spaces](https://doi.org/10.5281/zenodo.24362714) | [PDF](24362714-isp-pearcy-analytic-capacity.pdf) |
 | 2026-11-19 | [Failure of the Local Lifting Property for the Product of Two Free Groups](https://doi.org/10.5281/zenodo.24357973) | [PDF](24357973-failure-of-the-local-lifting-property-for-the-product-of-two-free-groups.pdf) |
 | 2026-11-18 | [A counterexample to the Nehari extension conjecture on \(\ell^p\)](https://doi.org/10.5281/zenodo.24343080) | [PDF](24343080-a-counterexample-to-the-nehari-extension-conjecture-on-ell-p.pdf) |
-| 2026-11-18 | [A Counterexample to Popa’s Classical Flip](https://doi.org/10.5281/zenodo.24343021) | [PDF](24343021-popa-classic-flip-counterexample.pdf) |
-| 2026-11-07 | [Compactly Dominated Products](https://doi.org/10.5281/zenodo.24038583) | [PDF](24038583-compactly-dominated-products.pdf) |
-| 2026-11-02 | [OpenAI_AP_BAP_Functional_Analysis_Complete_](https://doi.org/10.5281/zenodo.23889700) | [PDF](23889700-openai-ap-bap-functional-analysis-complete.pdf) |
-| 2026-11-02 | [Positive Sublattice Localization](https://doi.org/10.5281/zenodo.23888639) | [PDF](23888639-positive-sublattice-localization.pdf) |
-| 2026-10-31 | [Addendum on Density for Simple Villadsen Algebras](https://doi.org/10.5281/zenodo.23840176) | [PDF](23840176-simple-villadsen-addendum.pdf) |
-| 2026-10-31 | [Addendum on Density for Simple Villadsen Algebras](https://doi.org/10.5281/zenodo.23826972) | [PDF](23826972-simple-villadsen-addendum.pdf) |
-| 2026-10-30 | [Global Glimm Research Report](https://doi.org/10.5281/zenodo.23810316) | [PDF](23810316-global-glimm-research-report.pdf) |
+| 2026-11-18 | [A Counterexample to Popa’s Classical Flip Problem: Constructing a Non-Hyperfinite Factor with Step Functions on an Interval](https://doi.org/10.5281/zenodo.24343021) | [PDF](24343021-popa-classic-flip-counterexample.pdf) |
+| 2026-11-07 | [A Rank-One Criterion for Compactly Dominated Products on Banach Lattices](https://doi.org/10.5281/zenodo.24038583) | [PDF](24038583-compactly-dominated-products.pdf) |
+| 2026-11-02 | [Studies Related to Research Results Released by OpenAI: The AP–BAP Problem as a Case Study](https://doi.org/10.5281/zenodo.23889700) | [PDF](23889700-openai-ap-bap-functional-analysis-complete.pdf) |
+| 2026-11-02 | [Positive Sublattice Localization and Domination of Lattice Strictly Singular Operators](https://doi.org/10.5281/zenodo.23888639) | [PDF](23888639-positive-sublattice-localization.pdf) |
+| 2026-10-31 | [Failure of Dimension Function Density in a Simple Villadsen Algebra](https://doi.org/10.5281/zenodo.23840176) | [PDF](23840176-simple-villadsen-addendum.pdf) |
+| 2026-10-31 | [Failure of Dimension Function Density in a Simple Villadsen Algebra](https://doi.org/10.5281/zenodo.23826972) | [PDF](23826972-simple-villadsen-addendum.pdf) |
+| 2026-10-30 | [Square-Zero Conversion and Ideal Coverage in the Global Glimm Problem: Conditional Constructions and Limits of the Method](https://doi.org/10.5281/zenodo.23810316) | [PDF](23810316-global-glimm-research-report.pdf) |
 | 2026-10-30 | [Common factors and simultaneous nuclear restrictions](https://doi.org/10.5281/zenodo.23809936) | [PDF](23809936-common-factors-and-simultaneous-nuclear-restrictions.pdf) |
 | 2026-10-30 | [A Conditional Counterexample to the Dual AP–BAP Problem: Transferring the Quantitative Renorming Result of OpenAI Family 330](https://doi.org/10.5281/zenodo.23809685) | [PDF](23809685-apbap-openai-family-330.pdf) |
-| 2026-10-29 | [LSS–DSS Alternating Chains](https://doi.org/10.5281/zenodo.23751333) | [PDF](23751333-lss-dss-alternating-chains.pdf) |
+| 2026-10-29 | [Alternating Chains and Lattice Strict Singularity](https://doi.org/10.5281/zenodo.23751333) | [PDF](23751333-lss-dss-alternating-chains.pdf) |
 | 2026-10-28 | [Positive-cone obstructions and stability for lattice strict singularity](https://doi.org/10.5281/zenodo.23724980) | [PDF](23724980-positive-cone-obstructions-and-stability-for-lattice-strict-singularity.pdf) |
-| 2026-10-28 | [Independent Copies and Strong Generation](https://doi.org/10.5281/zenodo.23721305) | [PDF](23721305-independent-copies-and-strong-generation.pdf) |
-| 2026-10-28 | [The Strongly Weakly Compactly Generated (SWCG) Space Problem](https://doi.org/10.5281/zenodo.23720388) | [PDF](23720388-s-wcg-problem.pdf) |
-| 2026-10-23 | [Haagerup Flows](https://doi.org/10.5281/zenodo.23599418) | [PDF](23599418-haagerup-flows-english-paper.pdf) |
+| 2026-10-28 | [Independent Copies and Failure of Strong Generation in Bochner L¹ Spaces](https://doi.org/10.5281/zenodo.23721305) | [PDF](23721305-independent-copies-and-strong-generation.pdf) |
+| 2026-10-28 | [SWCG under Bochner L¹: Literature Map and a Candidate Counterexample](https://doi.org/10.5281/zenodo.23720388) | [PDF](23720388-s-wcg-problem.pdf) |
+| 2026-10-23 | [Spectral-Radius and Resolvent Asymptotics for Quadratic Haagerup-Type Operator Flows](https://doi.org/10.5281/zenodo.23599418) | [PDF](23599418-haagerup-flows-english-paper.pdf) |
 | 2026-10-06 | [A Proof of the Extremal Conjecture for the First Robin Eigenvalue of Triangles](https://doi.org/10.5281/zenodo.23191831) | [PDF](23191831-a-proof-of-the-extremal-conjecture-for-the-first-robin-eigenvalue-of-triangles.pdf) |
 | 2026-10-06 | [Sharp Low-Degree Cesàro Subordination: Results Arising from the Koumandos–Ruscheweyh Conjecture](https://doi.org/10.5281/zenodo.23189858) | [PDF](23189858-sharp-low-degree-cesaro-subordination-results-arising-from-the-koumandosruscheweyh-co.pdf) |
 | 2026-10-02 | [A Proof of Tingley's Conjecture for Finite-Dimensional Real Strictly Convex Spaces with a Nonsmooth Point](https://doi.org/10.5281/zenodo.23094991) | [PDF](23094991-a-proof-of-tingley-s-conjecture-for-finite-dimensional-real-strictly-convex-spaces-wi.pdf) |
 | 2026-09-29 | [Majority Three-Colourings at Out-Degree Five: Small-Order Hypergraph Theorems](https://doi.org/10.5281/zenodo.23038995) | [PDF](23038995-majority-three-colourings-at-out-degree-five-small-order-hypergraph-theorems.pdf) |
 | 2026-09-26 | [Topological Classification of Steady-State Parameter Regions in Single-Species Mass-Action Systems](https://doi.org/10.5281/zenodo.22975437) | [PDF](22975437.pdf) |
-| 2026-08-30 | [Generalized Hilbert Operators](https://doi.org/10.5281/zenodo.22177887) | [PDF](22177887-generalized-hilbert-operators.pdf) |
-| 2026-08-30 | [Numerical Index](https://doi.org/10.5281/zenodo.22177389) | [PDF](22177389-numericalindex.pdf) |
-| 2026-08-26 | [Rational Bishop Determinants and Explicit Cyclicity](https://doi.org/10.5281/zenodo.22113108) | [PDF](22113108-rational-bishop-determinants-and-explicit-cyclicity-pdf.pdf) |
+| 2026-08-30 | [Generalized Hilbert Operators on Hᵖ, p > 2: Dyadic Synthesis, Fixed-Weak-Unit Power Orbits, and Gram Linearization](https://doi.org/10.5281/zenodo.22177887) | [PDF](22177887-generalized-hilbert-operators.pdf) |
+| 2026-08-30 | [The Rank-One Numerical Index of a Complex Lᵖ-Space Is Strictly Below Its Absolute Numerical Index](https://doi.org/10.5281/zenodo.22177389) | [PDF](22177389-numericalindex.pdf) |
+| 2026-08-26 | [Rational Bishop Determinants and Explicit Cyclicity Criteria: Fourier Parity, Infinite Zero Families, and Quantitative Gap Functions](https://doi.org/10.5281/zenodo.22113108) | [PDF](22113108-rational-bishop-determinants-and-explicit-cyclicity-pdf.pdf) |
 | 2026-08-26 | [Explicit gap functions for polynomial cyclic vectors of Bishop operators](https://doi.org/10.5281/zenodo.22108694) | [PDF](22108694-explicit-gap-functions-for-polynomial-cyclic-vectors-of-bishop-operators.pdf) |
