@@ -1,6 +1,8 @@
 # Lean-Verified Mathematics
 
+
 The results below were independently compiled and kernel-checked with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. No proof obligations are left unfilled and no extra axioms are assumed. Only the result named in each row is claimed.
+
 
 | Verified result | Original problem | Lean source |
 | --- | --- | --- |
@@ -17,3 +19,4 @@ The results below were independently compiled and kernel-checked with Lean 4.33.
 | A Pell-Equation Proof of Three Corrected Identities of Dement | OEIS A007655, corrected indexing | [Source](Dement.lean) |
 | Infinitely Many Nonzero Terms in a Digit-Reversal Recurrence | OEIS A085928; whether an individual term vanishes is not addressed | [Source](A085928.lean) |
 | Ten Solutions to the Relabeling Problem for Square-Sided Dice | Fiore–Nasr–Stone, Problem 5.13 | [Source archive](Fiore_Nasr_Stone_5_13_Lean_verified.zip) |
+| First Return in Four Poncelet Steps for a Family of Cubic Ovals | Gasull, Problem 24 (cubic example) | [Source archive](Poncelet_Cubic_FourStep_Lean_4.33.1.zip) |
