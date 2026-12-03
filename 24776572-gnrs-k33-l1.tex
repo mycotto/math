@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Uniform \texorpdfstring{$L_1$}{L1} Embeddings of \texorpdfstring{$K_{3,3}$}{K(3,3)}-Minor-Free Graphs}
+\author{Ma Yicen}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C_{\rm pl}$ be a uniform $L_1$ distortion bound for planar shortest-path metrics with positive edge lengths. We obtain the bound $800(1+\max\{C_{\rm pl},5/2\})$ for all finite weighted $K_{3,3}$-minor-free graphs, giving the $K_{3,3}$ case of the Gupta--Newman--Rabinovich--Sinclair conjecture using the planar embedding theorem of OpenAI. The proof gives a quantitative edge-sum criterion: an embedding that preserves one prescribed edge distance exactly in each summand suffices for a global bound linear in the local distortion. The argument uses compatible cut measures and the four-state Markov-flow estimate of Chlamt\'a\v{c}, Krauthgamer and Raghavendra. It neither asserts priority for the qualitative corollary nor treats general clique sums.
+\end{abstract}
+
+\section{Statement and context}
+Write $c_1(V,d)$ for the least $C\ge1$ such that $d/C\le\rho\le d$ for an $L_1$ metric $\rho$ on $V$. Every graph in this note is finite and undirected. For a connected graph $G$ with positive edge lengths, $d_G$ is the shortest-path metric. For a graph family $\mathcal F$, $c_1(\mathcal F)$ is the supremum over its connected graphs and all positive edge lengths. Singletons have distortion one. The GNRS conjecture concerns the finiteness of this supremum for proper minor-closed classes \cite{gnrs}. We use the planar case as an input \cite{planar}.
+\begin{theorem}\label{thm:main}
+If $G$ is connected and has no $K_{3,3}$ minor, then
+\[
+ c_1(V(G),d_G)\le 800\bigl(1+\max\{C_{\rm pl},5/2\}\bigr).
+\]
+\end{theorem}
+
+Let $\oplus_2\mathcal F$ denote the connected outputs of iterated sums of connected members of $\mathcal F$ along a common vertex or edge; the shared edge may be deleted. In a weighted block $B$ with metric $d$, say an $L_1$ metric \emph{preserves} the prescribed edge $st$ if it satisfies $\rho(s,t)=d(s,t)$, which need not equal the original length assigned to $st$. Let $\sigma(\mathcal F)$ be the infimum of $D\ge1$ such that every weighted block has a nonexpansive $D$-distortion $L_1$ embedding preserving any one prescribed edge (the embedding can depend on that edge).
+\begin{theorem}\label{thm:criterion}
+For every such family, $\sigma(\mathcal F)\le c_1(\oplus_2\mathcal F)$. If $\sigma(\mathcal F)$ is finite, then
+\[
+ c_1(\oplus_2\mathcal F)\le800\bigl(1+\sigma(\mathcal F)\bigr).
+\]
+\end{theorem}
+Lee and Poore \cite{lp} previously characterized edge-sum distortion in terms of constrained embeddings of the summands and proved the finite-family case of the edge-sum conjecture. The aim here is a direct proof with an explicit constant and an application to an infinite family of planar blocks mixed with $K_5$. We do not claim novelty for the qualitative characterization. The general $2$-sum problem would follow from a bound on $\sigma(\mathcal F)$ depending only on $c_1(\mathcal F)$; we do not supply such a bound.
+
+\section{Prescribing an edge}
+For a finite vertex set $V$, every $L_1$ metric is a nonnegative combination of the cut semimetrics $|\omega(x)-\omega(y)|$, where $\omega\in\{0,1\}^{V}$. This follows by thresholding real coordinates and integrating. We write $\rho_\mu$ for the cut metric of a finite nonnegative cut measure $\mu$. Averaging $\mu$ with its image under bitwise complementation does not change $\rho_\mu$. The cut cone is closed since it is finitely generated. For fixed $d,D$, the intersection with $[d/D,d]$ is compact in the distance coordinates. In particular, optimal distortion and maximal preservation of a prescribed edge are attained whenever the feasible set is nonempty. This observation also applies to limits of metrics that become pseudometrics.
+
+\begin{lemma}\label{lem:replication}
+If all weighted graphs in $\oplus_2\{B\}$ have distortion at most $D$, then any weighted copy of $B$ admits a nonexpansive $D$-distortion embedding preserving a prescribed edge.
+\end{lemma}
+\begin{proof}
+Give each edge of $B$ the distance between its endpoints in the original metric $d$; shortest-path distances do not change. Write $L=d(s,t)>0$ and let $q$ be the largest possible ratio $\rho(s,t)/L$ for $d/D\le\rho\le d$. Thus $1/D\le q\le1$. Attach a fresh copy of $B$ along each edge $uv$ with its edge $st$ identified with $uv$ and lengths scaled by $d(u,v)/L$. Keep the common edge. For a two-block attachment with equal distance between the two common vertices, each block retains its original metric: an excursion into the other block can be replaced by the common edge without increasing its length. Apply this observation at each attachment, and iterate the construction to any depth $h$, attaching copies to every edge in each copy of the preceding level, including its parent edge.
+
+Restrict a nonexpansive $D$-distortion cut metric on the resulting graph to each leaf copy. Its prescribed edge has ratio at most $q$. If the prescribed edges of all children of a block have ratio at most $q^k$, then every edge of that block has this upper bound. Shortest paths yield $\rho\le q^k d$ within the block. Dividing the restricted (and scale-normalized) metric by $q^k$ makes it admissible for the maximization defining $q$: its lower bound only improves. The prescribed edge of this block therefore has ratio at most $q^{k+1}$. At the root we obtain $D^{-1}\le q^{h+1}$ for all $h$, so $q=1$.
+\end{proof}
+
+Repeated edge attachments of planar graphs remain planar, by making the glued edge incident to the outer face in each drawing. Thus Lemma~\ref{lem:replication} and \cite{planar} give the local condition with $D=C_{\rm pl}$ for planar blocks. For an $m$-point metric, let $h(x)=d(s,x)$ and $k_z(x)=d(z,x)$. The two-coordinate map
+\[
+ F_z(x)=\tfrac12\big(h(x)+k_z(x),\ h(x)-k_z(x)\big)
+\]
+has pair distance $\max\{|\Delta h|,|\Delta k_z|\}$ in $\ell_1^2$. It is nonexpansive and preserves $st$. Take the direct sum of $F_z/m$ over all $z$. The terms $z=x$ and $z=y$ each contribute $d(x,y)/m$ for distinct $x,y$, so this map has distortion at most $m/2$. In particular $D=5/2$ works for $K_5$.
+
+\section{Local cut measures and transport}
+Assume the local condition holds at $D$ and set $\alpha=1/(D+1)$. For a nonnegative function $h$ on a block let $\nu_h$ be the cut measure obtained by thresholding it for $0\le \theta\le\max h$, then symmetrizing. Thus $\rho_{\nu_h}(x,y)=|h(x)-h(y)|$. For an interface $E$ with one or two vertices, define
+\[
+ \lambda_E=|E|^{-1}\sum_{s\in E}\nu_{d(s,\cdot)},\qquad
+ \rho_E=\rho_{\lambda_E}.
+\]
+We have $\rho_E\le d$; if $E=\{s,t\}$, then $\rho_E(s,t)=d(s,t)$.
+
+\begin{lemma}\label{lem:interp}
+For an edge interface $E=\{s,t\}$ and any $r\in[\alpha,1]$, there is a symmetric cut measure $\mu$ with
+\[
+ \alpha d\le\rho_\mu\le d,\qquad \mu\ge\alpha\lambda_E,\qquad
+ \rho_\mu(s,t)=r d(s,t).
+\]
+For a singleton interface the first two inequalities hold.
+\end{lemma}
+\begin{proof}
+For $r=1$, mix a symmetric measure of a prescribed-edge embedding with $\lambda_E$, in proportions $1-\alpha$ and $\alpha$. For the other endpoint, decrease the length of $st$ to zero. The limiting pseudometric is
+\[
+ d'(x,y)=\min\{d(x,y),d(x,E)+d(y,E)\}.
+\]
+To see this, regard the limiting metric as the original metric with an additional free passage between $s$ and $t$. A shortest path in the quotient uses the identified vertex at most once; equivalently, the distances are the minimum of $d(x,y)$ and the two routes using this passage. The same formula with the minimum over both endpoint choices also allows equal endpoints, which cannot improve on $d(x,y)$. By closedness of the cut cone, the usual $D$-distortion bound for the reweighted block passes to the quotient. Rescaling gives a symmetric measure $\mu_Q$ with $d'\le\rho_{\mu_Q}\le Dd'$ and with identical labels at $s,t$ on its support.
+
+We claim that $d\le d'+\rho_E$. If $d'<d$, nearest endpoints for $x,y$ must be distinct; rename them $s,t$. Put $u=d(x,s)$, $v=d(y,t)$, $a=d(x,t)-u$ and $b=d(y,s)-v$. Then $d'=u+v$ and $d\le u+v+\min(a,b)$. Also $2\rho_E=|u-v-b|+|u+a-v|\ge a+b$. This proves the claim. Hence $\alpha(\mu_Q+\lambda_E)$ works at $r=\alpha$. Taking convex combinations covers the interval. For a singleton use the first mixture with an ordinary embedding, with no edge condition.
+\end{proof}
+
+For a distribution $P$ on a block put $m_P(\omega)=\sum_xP(x)\omega(x)$. Write $W_1(P,Q)$ for transportation distance with cost $d$. We will use only point masses and equally weighted pairs, allowing repeated points.
+\begin{lemma}\label{lem:transport}
+If one such distribution $P$ is supported on $E$, and $Q$ is any such distribution in the block, then
+\[
+ \int |m_P-m_Q|\,d\lambda_E\ \ge\ \tfrac13 W_1(P,Q).
+\]
+The coefficient $1/3$ is sharp for this choice of $\lambda_E$.
+\end{lemma}
+\begin{proof}
+For each distance-to-vertex coordinate $h$, its contribution is the transportation cost between the pushes of $P,Q$ to the line, by the integral of the absolute difference of their tails. For a point mass at $s\in E$, the $d(s,\cdot)$ coordinate alone recovers the entire cost before averaging. In the remaining case write $P=(\delta_s+\delta_t)/2$, $Q=(\delta_x+\delta_y)/2$, and set
+\[
+ (a,b,c,e)=(d(s,x),d(s,y),d(t,x),d(t,y)),\qquad L=d(s,t).
+\]
+The full cost is $W=\min(a+e,b+c)/2$. The two line costs are
+\[
+ w_s=\tfrac12(\min(a,b)+|\max(a,b)-L|),\quad
+ w_t=\tfrac12(\min(c,e)+|\max(c,e)-L|).
+\]
+If the row minima can be attained at different points, then $w_s+w_t\ge W$. Otherwise relabel so $a\le b$ and $c\le e$; put $p=a+c\ge L$ and $U=|b-L|+|e-L|$. Now $w_s+w_t=(p+U)/2$ and
+\[
+ W\le (a+b+c+e)/4\le (p+2L+U)/4\le 3(p+U)/4.
+\]
+The desired lower bound is for $(w_s+w_t)/2$. Equality holds in the unit three-leaf star with center $x$ and leaves $s,t,y$: $W=3/2$ and $w_s=w_t=1/2$. Adding an edge $st$ of length two leaves its metric unchanged.
+\end{proof}
+
+\section{Global gluing and the four-state estimate}
+Choose a tree of blocks for an iterated sum $G$. Such a tree follows inductively: when joining two previously constructed graphs, link a block on each side containing the common vertex or the endpoints of the surviving edge used for the sum. Each vertex occurs in a connected subtree. Restore deleted shared edges in the affected blocks and assign to every block edge $uv$ the length $d_G(u,v)$. The distance in the restored graph equals $d_G$ by the triangle inequality and the original shortest paths. The modified metric on each block equals the restriction of $d_G$: any excursion from a block goes into one component of the remaining block tree before returning, so its ends are in one interface and it may be replaced by a virtual edge or a stationary step. In particular all later transportation distances use the same ground metric.
+
+Root the tree and choose an ordinary symmetric cut measure at the root at distortion at most $D$. Go down the tree. On a two-point interface the parent measure separates its two vertices with mass $r d_G(s,t)$ for some $r\in[\alpha,1]$; use Lemma~\ref{lem:interp} to match it exactly at the child. Treat singleton interfaces using the same lemma. If $G$ has more than one vertex, add equal masses to the all-zero and all-one assignments in each block so that every measure has total mass
+\[
+ M=\max_B\mu_B(\{0,1\}^{V(B)})+4\diam(G).
+\]
+Each constant assignment gains at least $2\diam(G)$. Symmetry and the matched separation mass imply matching marginals on every interface: if the separation mass is $z$, the two mixed assignments have masses $z/2$ each and the two constant assignments $(M-z)/2$ each. At a singleton the masses are $M/2$ each.
+
+Normalize each measure by $M$. Sample a root assignment and then child assignments conditional on the labels of each parent interface, independently across branches. The connected-subtree property yields one global assignment $\omega$ with every block marginal as given and with a law invariant under complement. On interfaces, a zero-probability conditioning event can be defined arbitrarily. The resulting metric
+\[
+ \rho_G(x,y)=M\Pp[\omega(x)\ne\omega(y)]
+\]
+is nonexpansive: it is bounded above by $d_G$ on each original edge, and hence on all pairs via shortest paths.
+
+Fix distinct $x,y$ and the block-tree path $B_1,\ldots,B_m$ between chosen blocks containing them. Set $S_0=\{x\}$, $S_m=\{y\}$ and $S_i=V(B_i)\cap V(B_{i+1})$ for $0<i<m$. On the path the restrictions $X_i=\omega|_{S_i}$ form a Markov chain. Indeed, removing one interface separates the two sides conditionally on its labels. This follows either by rerooting the sampling law, or from its joint density on compatible assignments, which is the product of the block probabilities divided by the product of the interface probabilities on their support.
+
+Use the layered directed network with consecutive-state capacities $M\Pp[X_{i-1}=a,X_i=b]$. Each layer has at most four states. By complementation the network is symmetric in the sense of \cite[Theorem~4.4]{ckr}. With unit normalization, its maximum flow from initial state zero to final state one is at most $200\Pp[X_0=0,X_m=1]$. Indeed, writing this probability as $p$, Section~5.1 and Lemma~5.4 of \cite{ckr} bound the minimum cut for $p<1/4$ by $100[1/4-(2p-1/2)^2]\le200p$; for $p\ge1/4$ the source capacity $1/2$ alone suffices. Absent states may be omitted in complementary pairs.
+
+We bound every source-to-sink cut below. Write $\phi_i$ for the binary indicator of the sink side of the cut on layer $i$. If a constant-zero state is sent to the sink side or a constant-one state to the source side, some step along the corresponding constant-state sequence crosses from source to sink. It has capacity at least $2\diam(G)$. Otherwise every $\phi_i$ preserves constants, and at the endpoints $\phi_0,\phi_m$ are the identity. Put
+\[
+ p_i=\int|\phi_{i-1}(\omega|_{S_{i-1}})-\phi_i(\omega|_{S_i})|\,d\mu_{B_i}(\omega).
+\]
+Across one layer the forward crossing mass minus the backward crossing mass is the increase of the sink-side marginal mass. The endpoint masses are both $M/2$, so telescoping shows that the directed cut has capacity $\frac12\sum_i p_i$.
+
+For a binary function $\phi$ preserving constants on at most two bits, the function $(\phi(\omega)+1-\phi(1-\omega))/2$ is the selected bit for a projection and the mean of the two bits for either AND or OR. It is therefore $m_{P_i}$ for a point mass or equally weighted pair on $S_i$, with $P_0=\delta_x$ and $P_m=\delta_y$. Complement symmetry and the triangle inequality give
+\begin{equation}\label{eq:pi}
+ \int|m_{P_{i-1}}-m_{P_i}|\,d\mu_{B_i}\le p_i .
+\end{equation}
+Let $j$ be the index of the block on the path closest to the root. For each $i\ne j$, one of the two interfaces of $B_i$ on the path is its parent interface. Lemmas~\ref{lem:interp} and~\ref{lem:transport} and \eqref{eq:pi} then give $W_1(P_{i-1},P_i)\le3p_i/\alpha$.
+
+Write $U=\sum_{i<j}p_i$, $V=\sum_{i>j}p_i$, $P=P_{j-1}$ and $Q=P_j$. Choose $u\in\operatorname{supp}P$ nearest to $x$, and $v\in\operatorname{supp}Q$ nearest to $y$. Transportation and its triangle inequality give $d_G(x,u)\le3U/\alpha$ and $d_G(v,y)\le3V/\alpha$. Pointwise,
+\[
+ |\omega(u)-m_P(\omega)|\le|\omega(x)-m_P(\omega)|.
+\]
+Indeed, if the labels on the support of $P$ coincide the left side is zero, and otherwise both sides equal $1/2$. The analogous assertion holds for $Q,v,y$. Integrate against the global measure $M\operatorname{Law}(\omega)$; its block marginals are the padded $\mu_B$. By \eqref{eq:pi} along the two path segments these two errors have integrals at most $U,V$, respectively. The middle block and \eqref{eq:pi} give $\alpha d_G(u,v)\le\rho_{\mu_{B_j}}(u,v)\le U+p_j+V$. Thus
+\[
+ \alpha d_G(x,y)\le 4(U+V)+p_j\le4\sum_i p_i.
+\]
+The argument permits empty segments and $m=1$. Every directed cut has capacity at least $\alpha d_G(x,y)/8$. Max-flow min-cut, the four-state upper bound and complement symmetry now give
+\[
+ \alpha d_G(x,y)/8\le 200 M\Pp[X_0=0,X_m=1]=100\rho_G(x,y).
+\]
+The same global metric works for every pair, yielding distortion at most $800/\alpha$. Lemma~\ref{lem:replication} gives the reverse inequality of Theorem~\ref{thm:criterion}; if the local infimum is not taken initially, the upper bound follows by letting $D$ decrease to it.
+
+\section{Application}
+Wagner's decomposition, in the form recorded by Wood and Telle \cite[Lemma~9.1]{wt}, assembles the connected $K_{3,3}$-minor-free graphs from planar graphs and $K_5$ by clique sums of order at most two. The planar and five-point estimates above verify the local condition with $D=\max\{C_{\rm pl},5/2\}$, proving Theorem~\ref{thm:main}. In particular, if $B_n$ is the vertex sum of an $n\times n$ grid and a copy of $K_5$, then $c_1(\oplus_2\{B_n\})\le800(1+D)$ uniformly in $n$. The argument gives the stated excluded-minor case only; it does not prove the general clique-sum closure sought in \cite{ls,lp}.
+
+\begin{thebibliography}{9}
+\bibitem{gnrs} A. Gupta, I. Newman, Y. Rabinovich and A. Sinclair, Cuts, trees and $\ell_1$-embeddings of graphs, \emph{Combinatorica} 24 (2004), 233--269. \href{https://doi.org/10.1007/s00493-004-0015-x}{doi:10.1007/s00493-004-0015-x}.
+\bibitem{planar} OpenAI, Planar graph metrics embed into $L_1$ with constant distortion, preprint, September 23, 2026. \href{https://github.com/openai/math/tree/main/preprints/Planar-Graph-Metrics-Embed-into-L1-with-Constant-Distortion-September-23-2026}{Manuscript}; \href{https://github.com/openai/math/blob/main/lean/docs/089.md}{formalization scope}.
+\bibitem{ckr} E. Chlamt\'a\v{c}, R. Krauthgamer and P. Raghavendra, Approximating sparsest cut in graphs of bounded treewidth, \emph{APPROX/RANDOM} (2010), 124--137. \href{https://arxiv.org/abs/1006.3970v2}{arXiv:1006.3970v2}. The theorem and lemma numbers cited refer to this version.
+\bibitem{wt} D. R. Wood and J. A. Telle, Planar decompositions and the crossing number of graphs with an excluded minor, \emph{New York J. Math.} 13 (2007), 117--146. \href{https://arxiv.org/abs/math/0604467v5}{arXiv:math/0604467v5}.
+\bibitem{lp} J. R. Lee and D. E. Poore, On the 2-sum embedding conjecture, \emph{SoCG} (2013), 197--206. \href{https://doi.org/10.1145/2462356.2492436}{doi:10.1145/2462356.2492436}.
+\bibitem{ls} J. R. Lee and A. Sidiropoulos, On the geometry of graphs with a forbidden minor, \emph{STOC} (2009), 245--254. \href{https://doi.org/10.1145/1536414.1536450}{doi:10.1145/1536414.1536450}.
+\end{thebibliography}
+\end{document}
