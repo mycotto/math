@@ -25,3 +25,4 @@ The results below were independently compiled and kernel-checked with Lean 4.33.
 | An Open Projection of an Embedded Closed Four-Ball onto the Two-Sphere | Petrunin, Problem 14; MathOverflow 54568 | [Source archive](FourBall_OpenProjection_Lean4331.zip) |
 | A Nonzero Power Moment for Every Nonzero Complex Polynomial of Total Degree at Most Three | Gasull, Problem 26 (cubic case, arbitrary finite dimension) | [Source archive](CubicCubeMoments-Lean-4.33.1.zip) |
 | Nonzero Power Moments of a Univariate Complex Polynomial | Gasull, Problem 26 (one-dimensional unweighted case) · [Manuscript](https://doi.org/10.5281/zenodo.24725553) | [Source archive](univariate-complex-moments.zip) |
+| A Counterexample to the Levi Property despite Norm Convergence of Increasing Nets with a Supremum | Glück, Open Problem 2.5 (arXiv v1) · [Manuscript](https://doi.org/10.5281/zenodo.24725159) | [Source](Gluck25.lean) |
