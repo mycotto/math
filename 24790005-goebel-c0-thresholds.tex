@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\B}{B_{c_0}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Separation of Goebel's fixed-point and approximate fixed-point thresholds on \texorpdfstring{$c_0$}{c0}}
+\author{Ma Yicen}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the closed unit ball of real $c_0$, every self-map whose positive iterates have a common Lipschitz bound $k<\sqrt{2}$ has zero minimal displacement. Yet a classical affine isometry of that ball has no fixed point. Consequently $\gamma_0(c_0)=1<\sqrt{2}\leq\gamma_1(c_0)$, which answers Goebel's question of whether the two thresholds can differ. The proof uses coordinatewise projection onto intersections of intervals associated with a finite orbit segment.
+\end{abstract}
+
+\section{The two thresholds}
+Write $B_X$ for the closed unit ball of a real Banach space $X$. For a self-map $T$ of a nonempty bounded set $C$, set $d_C(T)=\inf_{x\in C}\|Tx-x\|$ and $L_u(T)=\sup_{n\geq1}\Lip(T^n)$. Goebel's unit-ball definitions \cite[Problem 5]{Goebel01} are
+\[
+\begin{aligned}
+\gamma_0^B(X)&=\sup\{k\geq0:\ \forall T:B_X\to B_X,\ L_u(T)\leq k
+                        \Longrightarrow \operatorname{Fix}(T)\ne\varnothing\},\\
+\gamma_1(X)&=\sup\{k\geq0:\ \forall T:B_X\to B_X,\ L_u(T)\leq k
+                        \Longrightarrow d_{B_X}(T)=0\}.
+\end{aligned}
+\]
+In \cite[\S 9, Problem 18]{GoebelWorkshop}, the fixed-point threshold $\gamma_0(X)$ instead ranges over all nonempty bounded closed convex subsets, while $\gamma_1(X)$ still refers to the unit ball. We show separation under either convention. The point is a statement about \emph{all} maps with the prescribed iterate bound, not just the existence of a fixed-point-free map of zero minimal displacement.
+
+\begin{theorem}
+Let $c_0$ be the real space of null sequences with the supremum norm. If $T:\B\to\B$ and $L_u(T)\le k<\sqrt{2}$, then $d_{\B}(T)=0$. In particular,
+\[
+\gamma_0(c_0)=\gamma_0^B(c_0)=1<\sqrt{2}\le\gamma_1(c_0).
+\]
+\end{theorem}
+
+\begin{proof}
+We may suppose $1\le k<\sqrt{2}$, since any smaller bound can be replaced by $1$. For $m\ge1$ let
+\[
+D_m=\inf_{x\in\B}\diam\{x,Tx,\ldots,T^m x\}.
+\]
+Fix $x\in\B$ and write $a_i=T^i x$ for $0\le i\le 3m$. Put $D=\diam\{a_i:0\le i\le3m\}$. If $D=0$, then $x=Tx$, so suppose $D>0$. Assign radii
+\[
+r_i=
+\begin{cases}
+D,&0\le i<m,\\
+3D/4,&m\le i<2m,\\
+D/2,&2m\le i\le3m.
+\end{cases}
+\]
+For every coordinate $j$, form $I_j=\bigcap_{i=0}^{3m}[a_i(j)-r_i,a_i(j)+r_i]$, and let $z(j)$ be the nearest point in $I_j$ to $a_{3m}(j)$. The midpoint of the maximum and minimum of the $a_i(j)$ lies in $I_j$, since their difference is at most $D$ and $r_i\ge D/2$. Thus $z(j)$ lies between $a_{3m}(j)$ and that midpoint, in particular between the minimum and maximum coordinate values. Since the orbit segment is finite and consists of null sequences in the unit ball, $z\in\B$. By construction $\|z-a_i\|_\infty\le r_i$ for every $i$.
+
+Fix $1\le h\le m$, set $y=T^h z$, and put $\rho=kD/2$. Since $3m-h\ge2m$, we have $\|y-a_{3m}\|_\infty\le k r_{3m-h}=\rho$. For $i\ge h$ we also have $\|y-a_i\|_\infty\le k r_{i-h}$. In particular,
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Index} & \text{Bound on } \|y-a_i\|_\infty & \text{Comparison}\\
+\midrule
+0\le i<m & D+\rho & =r_i+\rho\\
+m\le i<2m & kD & \le r_i+\rho \quad (k\le3/2)\\
+2m\le i\le3m & 3kD/4 & \le r_i+\rho \quad (k\le2).\\
+\bottomrule
+\end{array}
+\]
+The first bound uses the triangle inequality through $a_{3m}$. For the last bound, $i-h\ge m$. Both restrictions on $k$ follow from $k<\sqrt{2}$.
+
+For each $j$, the interval $J_j=[y(j)-\rho,y(j)+\rho]$ intersects every interval in the definition of $I_j$. A finite family of pairwise intersecting closed intervals has a common point, so $I_j\cap J_j\ne\varnothing$. As $a_{3m}(j)\in J_j$, projecting $a_{3m}(j)$ onto $I_j$ leaves the projection in $J_j$: the projection lies between $a_{3m}(j)$ and any point of $I_j\cap J_j$. Therefore $\|T^hz-z\|_\infty\le\rho$ for every $1\le h\le m$.
+
+For $0\le a<b\le m$, applying $T^a$ (including the identity when $a=0$) gives $\|T^bz-T^az\|_\infty\le k\rho$. Taking the infimum over the initial $x$ proves $D_m\le(k^2/2)D_{3m}$. Since $D_{3^q}\le2$, iteration gives $0\le D_1\le2(k^2/2)^q$ for each $q\ge1$. Hence $D_1=d_{\B}(T)=0$. The same iteration gives $D_m=0$ for every fixed $m$.
+
+Finally, the classical affine shift $A(x)=(1,x_1,x_2,\ldots)$ maps $\B$ into itself isometrically; see \cite[Example 1.1, $k=1$]{KapitanPiasecki}. Its only possible fixed sequence is the constant sequence of ones, which does not belong to $c_0$. All its positive iterates are isometries. On the other hand, strict contractions on nonempty closed subsets of $c_0$ have fixed points. These facts give $\gamma_0(c_0)=\gamma_0^B(c_0)=1$. The displacement estimate gives the asserted lower bound on $\gamma_1(c_0)$.
+\end{proof}
+
+For the unit-ball characteristic $\psi_{u,c_0}(k)=\sup_{L_u(T)\le k}d_{\B}(T)$, the theorem gives $\psi_{u,c_0}(k)=0$ on $1\le k<\sqrt{2}$. It does not determine whether this vanishing interval extends beyond $\sqrt{2}$.
+
+\begin{thebibliography}{9}
+\bibitem{Goebel01} K. Goebel, On minimal displacement problem and retractions of balls onto spheres, \emph{Taiwanese J. Math.} \textbf{5} (2001), 193--206. \href{https://doi.org/10.11650/twjm/1500574894}{doi:10.11650/twjm/1500574894}.
+\bibitem{GoebelWorkshop} K. Goebel, Remarks on some problems in metric fixed point theory, workshop notes, \S 9. \href{https://www.cs.ubbcluj.ro/~fptac/images/Workshop/Goebel.pdf}{Online manuscript}.
+\bibitem{KapitanPiasecki} D. Kapitan and \L. Piasecki, The Banach space $c_0$ and its role among extremal spaces, \emph{Fixed Point Theory} \textbf{25} (2024), 611--620. \href{https://doi.org/10.24193/fpt-ro.2024.2.11}{doi:10.24193/fpt-ro.2024.2.11}.
+\end{thebibliography}
+\end{document}
