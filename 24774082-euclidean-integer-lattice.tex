@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Sharp-order Lipschitz extension from the Euclidean integer lattice}
+\author{Yicen Ma}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E_n(S)$ be the worst-case Lipschitz extension constant from $S\subseteq\R^n$, with the Euclidean metric, to $\R^n$ for Banach-space-valued maps. For every $m,n\ge 1$ we prove
+\[
+ \tfrac13 n^{1/6}\le E_n(\{0,\ldots,m\}^n)
+ \le E_n(\Z^n)\le (4\pi+2\sqrt2)n^{1/6}.
+\]
+The upper bound uses a probability kernel that is independent of the target and the Lipschitz data. Its construction smooths randomized rounding at dyadic scales chosen according to distance from the grid, with the derivative estimate restricted to the coordinates on which the rounding probabilities vary. The lower bound is already forced by the vertices of a unit cube. For comparison, we also obtain an internal extension lower bound for maximal separated subsets of finite grids.
+\end{abstract}
+
+For metric spaces $A\subseteq M$, write $e(M,A)$ for the infimum of $L\ge1$ such that every $1$-Lipschitz map from $A$ to any Banach space has an $L$-Lipschitz extension to $M$. Write $E_n(A)=e(\R^n,A)$, where the norm on $\R^n$ is Euclidean. These are fixed-domain moduli: the general Euclidean problem takes the supremum over all $A\subseteq\R^n$. The bounds $n^{1/4}\lesssim \sup_A E_n(A)\lesssim n^{1/2}$ are recorded in \cite[Problem 16, (1.22)]{Naor}, with the lower bound arising from Euclidean nets \cite[Theorem 1.17]{MN}. We determine the order for complete integer grids, not the unrestricted problem. Results on free spaces over the integer grid in $\ell_1$ \cite{AM} concern a different metric. We make no claim of literature priority for the restricted estimate.
+
+\begin{theorem}\label{th:main}
+For $B_m=\{0,\ldots,m\}^n$ and integers $m,n\ge1$,
+\[
+ \tfrac13 n^{1/6}\le E_n(B_m)\le E_n(\Z^n)\le (4\pi+2\sqrt2)n^{1/6}.
+\]
+The same estimates with $B_m$ replaced by $B$ hold for every product $B$ of $n$ consecutive integer intervals, each containing at least two integers. An interval may be unbounded.
+\end{theorem}
+
+\section{Upper bound: rounding and smoothing}
+Fix a Banach space $Y$ and $f:\Z^n\to Y$ with $\Lip(f)\le1$. All expectations of $Y$-valued variables are Bochner integrals in the separable closed span of the countably many data values. Let $U_i$ be independent uniform variables on $[0,1)$, and put
+\[
+ q_U(z)_i=\lfloor z_i+U_i\rfloor,\qquad \Phi(z)=\E f(q_U(z)).
+\]
+This is multilinear interpolation within each lattice cell. Define
+\[
+ p(u)=
+ \begin{cases}
+ 0&0\le u\le1/4,\\
+ \sin^2(\pi(u-1/4))&1/4\le u\le3/4,\\
+ 1&3/4\le u\le1.
+ \end{cases}
+\]
+Set $\eta(j+u)=j+p(u)$ in each coordinate for $j\in\Z$, $0\le u\le1$, and let $P=\Phi\circ\eta$. Denote $d(x)=\dist(x,\Z^n)$ and let $a(x)$ count coordinates with $0<p(u)<1$. Such coordinates are at least $1/4$ from an integer, so $a(x)\le16d(x)^2$. The image of $D\eta(x)$ is supported there and $\|D\eta(x)\|\le\pi$.
+
+\paragraph{Local estimate.}
+Fix $x$ and a real norm-one functional on $Y$, and let $g$ be its value on $f(q_U(\eta(x)))$. The law is a product of $a=a(x)$ nondegenerate bits, with the other coordinates fixed. For a median $g_0$, put $D_+$ and $D_-$ equal to Hamming distance to $\{g\ge g_0\}$ and $\{g\le g_0\}$, respectively, in this cube. Each distance changes by at most one per bit. Revealing the bits in order gives a martingale whose increments have conditional variance at most $1/4$: the two conditional means at any step differ by at most one by coupling the remaining bits. Thus $\Var(D_\pm)\le a/4$. Since $\Pr(D_\pm>0)\le1/2$, Cauchy--Schwarz gives $(\E D_\pm)^2\le \Var(D_\pm)$. Moreover $(g-g_0)^2\le D_++D_-$ by $1$-Lipschitzness and the equality of squared Euclidean distance and Hamming distance on a unit cell. Hence $\sqrt{\Var(g)}\le a^{1/4}$.
+For an active coordinate $i$, let $\zeta_i$ be its upper-vertex indicator centered and normalized to have variance one. Differentiating the bit expectation and using $p'=2\pi\sqrt{p(1-p)}$ gives the derivative $2\pi\E[(g-\E g)\zeta_i]$. The $\zeta_i$ are orthonormal. Bessel's inequality, followed by real duality, gives
+\begin{equation}\label{eq:local}
+ P|_{\Z^n}=f,\qquad \|DP(x)\|\le 2\pi a(x)^{1/4}\le4\pi\sqrt{d(x)}.
+\end{equation}
+On the plateaux the corresponding derivatives vanish, and $p'$ vanishes at their endpoints. Thus $P$ is $C^1$ across cell boundaries.
+
+\paragraph{A directional estimate after smoothing.}
+For two inputs $z,w$, use the same $U$. The rounded coordinate difference has mean $z_i-w_i$ and variance $\{|z_i-w_i|\}(1-\{|z_i-w_i|\})\le |z_i-w_i|$, where braces denote fractional part. Consequently
+\begin{equation}\label{eq:shared}
+ \E |q_U(z)-q_U(w)|^2\le |z-w|^2+\|z-w\|_1.
+\end{equation}
+In particular, for a Euclidean unit vector $v$ supported on at most $a$ coordinates,
+\begin{equation}\label{eq:sparse}
+ \|\Phi(z+rv)-\Phi(z)\|\le |r|+a^{1/4}\sqrt{|r|}.
+\end{equation}
+Let $Z$ be a standard Gaussian vector, $G_\sigma(z)=\E\Phi(z+\sigma Z)$, and $H_\sigma=G_\sigma\circ\eta$; set $H_0=P$. For $\sigma>0$, differentiating the Gaussian density is justified by the at-most-linear growth of $\Phi$. Write $Z=W+Tv$ with $W$ perpendicular to $v$ and $T$ an independent standard Gaussian. Subtract $\Phi(z+\sigma W)$ inside the derivative integral, which does not change it since $\E T=0$. By \eqref{eq:sparse}, $\E T^2=1$ and $\E |T|^{3/2}\le1$,
+\[
+ \|D_vG_\sigma(z)\|\le 1+a^{1/4}/\sqrt{\sigma}.
+\]
+Apply this estimate along the normalized image under $D\eta(x)$ of each direction with nonzero image. The zero image contributes nothing. This yields
+\begin{equation}\label{eq:smooth}
+ \|DH_\sigma(x)\|\le\pi\bigl(1+2\sqrt{d(x)/\sigma}\bigr).
+\end{equation}
+Also, using the same $Z,U$ at scales $\sigma,\tau$, \eqref{eq:shared} gives
+\begin{equation}\label{eq:diff}
+ \|H_\sigma(x)-H_\tau(x)\|\le
+ \sqrt{n(\delta^2+\sqrt{2/\pi}\,\delta)}
+ \le \sqrt{2n}\,\delta\qquad(\delta=|\sigma-\tau|\ge1).
+\end{equation}
+
+\paragraph{Gluing the scales.}
+Take $D=n^{1/3}$. For $d\le D/2$, use $P$. On $[D/2,D]$, interpolate from $P$ to $H_1$ linearly in $d$. On $[2^jD,2^{j+1}D]$ for $j\ge0$, interpolate in $d$ from $H_{2^j}$ to $H_{2^{j+1}}$. These formulas agree at their shared endpoints. Since $d\le\sqrt n/2$, only finitely many layers can be nonempty.
+In the first transition layer the derivatives of the two maps have norm at most $4\pi\sqrt D$ by \eqref{eq:local}--\eqref{eq:smooth}. The weight has Lipschitz constant $2/D$, so its contribution to the derivative is at most $2\sqrt{2n}/D$ by \eqref{eq:diff}. In the $j$th outer layer the maximum map derivative is at most $\pi(1+2\sqrt{2D})\le4\pi\sqrt D$, and the weight contributes at most $\sqrt{2n}/D$. These estimates give a global Lipschitz bound: restrict to a line segment, write the map as a finite sum of the smooth maps times piecewise affine functions of the $1$-Lipschitz distance $d$, and integrate the a.e.\ derivative. On a layer endpoint level set the scalar weights have derivative zero a.e., so the same bound applies there. Substituting $D$ gives $(4\pi+2\sqrt2)n^{1/6}$.
+The extension is a convex combination of expectations of the data. At each point the associated law on the lattice has finite first moment, so the construction is linear in the data and works for unbounded Lipschitz maps.
+
+\section{Lower bound: cube vertices}
+Rescale the vertices of a lattice cell to $Q=\{-1,1\}^n$; simultaneous scaling of the domain and range leaves extension constants unchanged. Let $Y=\operatorname{Lip}_0(Q)^*$, with scalar Lipschitz functions based at some $v_0\in Q$. Evaluation $v\mapsto\delta_v$ is isometric, as is seen by testing a distance function minus its value at $v_0$. Suppose it has an $L$-Lipschitz extension $F$. It induces a linear operator on all scalar functions on $Q$,
+\[
+ Tu(x)=u(v_0)+\langle F(x),u-u(v_0)\rangle .
+\]
+Then $\Lip(Tu)\le L\Lip(u)$. Write $g_i=T(v\mapsto v_i)$ and $g=(g_i)_{i=1}^n$. Testing all unit scalar linear combinations shows $\Lip(g)\le L$, and $g(v)=v$ on $Q$.
+
+For $J\subseteq\{1,\ldots,n\}$ with $|J|=k$, take iid signs $\varepsilon_i$, $i\in J$. Put $S_k=\sum_{i\in J}\varepsilon_i$, $\mu_k=\E|S_k|^{3/2}$ and
+\[
+ u_\varepsilon(v)=\psi\!\left(\sum_{i\in J}\varepsilon_i v_i\right),
+ \qquad \psi(r)=\operatorname{sgn}(r)\sqrt{|r|}.
+\]
+As $|\psi(r)-\psi(s)|\le\sqrt{2|r-s|}$, and a vertex difference on $h$ coordinates has Euclidean length $2\sqrt h$, $u_\varepsilon$ is $1$-Lipschitz. Changing variables $\varepsilon_i\mapsto\varepsilon_i v_i$ and using exchangeability gives $\E_\varepsilon[\varepsilon_i u_\varepsilon(v)]=(\mu_k/k)v_i$ for $i\in J$. Apply $T$ and differentiate on each $J$-dimensional coordinate face. Scalar differentiability a.e.\ on that face and the bound on $\Lip(Tu_\varepsilon)$ give
+\[
+ \left|\sum_{i\in J}\partial_i g_i\right|\le Lk^{3/2}/\mu_k\quad\text{a.e. on the face.}
+\]
+
+We use the following flux identity for a Lipschitz vector function $g$ on $[a,b]^p$. For uniformly random $J$ of size $k$, choose a random $J$-face by taking endpoints independently off $J$ and then uniform continuous coordinates on $J$. The expected normalized divergence equals
+\begin{equation}\label{eq:flux}
+ \E\left[\frac1k\sum_{i\in J}\partial_i g_i\right]
+   =\frac{2}{b-a}\,\E[\xi_j g_j(X)].
+\end{equation}
+Here $I$ is uniform among $(k-1)$-subsets, $X$ has uniform coordinates on $I$ and independent uniform endpoints off $I$, $j$ is uniform off $I$, and $\xi_j=1$ at $b$ and $-1$ at $a$. This follows by selecting $j$ uniformly from $J$, integrating along the $j$th coordinate using the fundamental theorem for Lipschitz functions, and setting $I=J\setminus\{j\}$.
+
+Apply \eqref{eq:flux} with $a=-1,b=1$. Round the continuous coordinates of $X$ to their nearest endpoints to obtain $V\in Q$ at distance at most $\sqrt{k-1}$. Since $g(V)=V$, averaging the error over $j\notin I$ and using Cauchy--Schwarz gives
+\[
+ 1\le L\left(\frac{\sqrt k}{\mu_k}+\frac{\sqrt{k-1}}{\sqrt{n-k+1}}\right).
+\]
+Indeed $\xi_j V_j=1$ and the average absolute coordinate error is at most $\|g(X)-g(V)\|_2/\sqrt{n-k+1}$. Hölder with $\E S_k^2=k$ and $\E S_k^4\le3k^2$ gives $k\le\mu_k^{4/5}(3k^2)^{1/5}$, so $\mu_k\ge3^{-1/4}k^{3/4}$. If $n\ge8$, choose $k=\lfloor n^{2/3}\rfloor$, which lies between $n^{2/3}/2$ and $n/2$. It follows that $1\le(6^{1/4}+\sqrt2)Ln^{-1/6}<3Ln^{-1/6}$. For $n<8$ the claimed bound follows from $L\ge1$.
+
+Each complete product $B$ in Theorem~\ref{th:main} is a $1$-Lipschitz retract of $\Z^n$ by coordinate clamping, and a unit cell's vertices in $B$ are a $1$-Lipschitz retract of $B$ by the same operation. Precomposing with these retractions gives the two comparisons and completes the proof.
+
+\section{Deleting points from a finite grid}
+\begin{theorem}\label{th:delete}
+Let $W=m\sqrt n$, and let $A$ be an inclusion-maximal $s$-separated subset of $B_m$ for $s>0$, using separation $\ge s$. Then
+\[
+ e(B_m,A)\gtrsim\min\{n^{1/4},\,s^{1/3},\,W/s\}.
+\]
+For $s=W/t_0$ and $1\le t_0\le\min\{n^{1/4},W^{1/4}\}$, this gives $e(B_m,A)\asymp t_0$.
+\end{theorem}
+\begin{proof}
+Choose integers $1\le p\le n$ and $1\le b\le m$. The subgrid $B'=\{0,\ldots,b\}^p$ sits in $B_m$ with remaining coordinates zero. Let $\Pi$ take the first $p$ coordinates, clamp them to $[0,b]$, and subtract $(b/2)\mathbf1$. Set $t=b\sqrt p/s$. In $\R^{\{-1,1\}^p}$ let $Ty=\sqrt3\,\E_\varepsilon[\varepsilon y_\varepsilon]$ and give the target the norm $\max\{\|y\|_\infty,t|Ty|\}$. The image under $T$ of the $\ell_\infty$ unit ball contains the Euclidean unit ball: its support function at every unit $w$ is $\sqrt3\,\E|\langle w,\varepsilon\rangle|\ge1$, by interpolation between the second and fourth moments. Hence each $a\in A$ has a choice of data $f(a)$ with $\|f(a)\|_\infty\le s/2$ and $tTf(a)=\Pi a$. Separation and nonexpansiveness of $\Pi$ give $\Lip(f)\le1$. If $F:B_m\to Y$ is an $L$-Lipschitz extension, maximality gives
+\[
+ |tTF(z)-\Pi z|\le (L+1)s\qquad(z\in B').
+\]
+Let $r_b$ clamp coordinates to $[0,b]$. Smooth the clamped subgrid data by setting
+\[
+ H(x)=\E F(r_b(q_U(x+bZ))).
+\]
+The argument of $F$ is identified with its copy in $B'$. Because $r_b$ is affine between consecutive integers, $\E_U r_b(q_U(y))=r_b(y)$. Thus $g=tTH$ differs pointwise from $\beta(x)=\E r_b(x+bZ)-(b/2)\mathbf1$ by at most $(L+1)s$. Each scalar coordinate of $H$ has gradient along a $k$-coordinate subspace of norm at most $L(1+k^{1/4}/\sqrt b)$ by \eqref{eq:sparse} and Gaussian smoothing without $\eta$. Since the sum over target coordinates of $|\pi_JTe_\varepsilon|$ is $\sqrt{3k}$, where $\pi_J$ denotes coordinate projection,
+\[
+ \left|\sum_{i\in J}\partial_i g_i\right|
+ \le tL\sqrt{3k}\,(1+k^{1/4}/\sqrt b).
+\]
+The scalar function $v(u)=\E\min\{b,\max\{0,u+bZ_1\}\}$ satisfies $v(b)=b-v(0)$ and $v'(u)\ge c_0=\Pr(0<Z_1<1/2)>0$ for $0\le u\le b$. At either endpoint, the corresponding signed component of $\beta$ is therefore at least $c_0 b/2$. Apply \eqref{eq:flux} to $g$ on $[0,b]^p$, use Cauchy--Schwarz over $j\notin I$ to bound the average error from $\beta$, and choose $k=\max\{1,\lfloor p/2\rfloor\}$. This gives
+\[
+ c_0\le \frac{\sqrt3\,tL}{\sqrt k}(1+k^{1/4}/\sqrt b)
+          +\frac{2(L+1)s}{b\sqrt{p-k+1}},
+ \qquad
+ L\gtrsim\min\{t,\sqrt p/t,\sqrt b\,p^{1/4}/t\}.
+\]
+Set $\lambda=\min\{n^{1/4},s^{1/3},W/s\}$. For $\lambda\le2$ the result follows from $L\ge1$. Otherwise put $V=s\lambda\le W$. For $V\ge\sqrt n$, use $p=n$ and $b=\lfloor V/\sqrt n\rfloor$; otherwise use $b=1$ and $p=\lfloor V^2\rfloor$. Then $t\asymp\lambda$ and $\sqrt p\gtrsim\lambda^2$ (since $n\ge\lambda^4$ and $V\ge\lambda^4$). Also $\sqrt b\,p^{1/4}=(b\sqrt p)^{1/2}\asymp\sqrt V\ge\lambda^2$.
+For the upper bound in the stated regime, fix $y_0$ among the data values and put $F(x)=y_0+\sum_{a\in A}(1-2|x-a|/s)_+(f(a)-y_0)$. The open supports are disjoint and $\|f(a)-y_0\|\le W$ for $1$-Lipschitz data. If $x,y$ are in different support balls, $|x-y|$ is at least the sum of their distances to the respective boundaries, so the same $2W/s$ bound as within one ball holds globally. For $s=W/t_0$, the other two terms of the minimum are at least $t_0$, as required.
+\end{proof}
+
+\paragraph{Example.}
+Take $m=\lceil n^{1/4}\rceil$ and $s=\sqrt n$. Then Theorem~\ref{th:delete} gives $e(B_m,A)\gtrsim n^{1/6}$, while Theorem~\ref{th:main} gives $E_n(B_m)\asymp n^{1/6}$. In contrast, $E_n(A)\asymp n^{1/4}$. The upper bound is the disjoint-support construction. For the lower bound take $p=n,b=m,t=m$ in the preceding proof and let $F$ be a whole-space extension. The vector $g=tTF$ differs from $x-(m/2)\mathbf1$ on $[0,m]^n$ by at most $(L+1)(\sqrt n/2+s)$, using first a nearest grid point and then a nearby point of $A$. Apply \eqref{eq:flux} directly to $g$: its normalized divergence is bounded by $\sqrt3\,tL/\sqrt k$, with no smoothing loss. Take $k=\max\{1,\lfloor n/2\rfloor\}$ and bound the flux error by $2(L+1)(\sqrt n/2+s)/(m\sqrt{n-k+1})$. Thus $1\lesssim L n^{-1/4}$, as claimed. This does not give a matching upper bound for the internal loss $e(B_m,A)$ in this example.
+
+\paragraph{Acknowledgment.} AI assistance was used in proof exploration and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{AM}
+R.~J. Aliaga and R.~Medina, \emph{Lipschitz extension and Lipschitz-free spaces over nets in normed spaces}, \href{https://arxiv.org/abs/2601.03131}{arXiv:2601.03131}, 2026.
+\bibitem{MN}
+M.~Mendel and A.~Naor, \emph{Spectral calculus and Lipschitz extension for barycentric metric spaces}, Anal.\ Geom.\ Metr.\ Spaces \textbf{1} (2013), 163--199, \href{https://arxiv.org/abs/1301.3963}{arXiv:1301.3963}.
+\bibitem{Naor}
+A.~Naor, \emph{Extension, separation and isomorphic reverse isoperimetry}, Mem.\ Eur.\ Math.\ Soc.\ \textbf{11} (2024), \href{https://doi.org/10.4171/MEMS/11}{doi:10.4171/MEMS/11}.
+\end{thebibliography}
+\end{document}
