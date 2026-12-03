@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\normGamma}[1]{\lVert#1\rVert_\gamma}
+\newcommand{\normOne}[1]{\lVert#1\rVert_1}
+\title{A uniformly asymptotically regular map without fixed points on Lin's renormed \texorpdfstring{$\ell_1$}{l1} unit ball}
+\author{Ma Yicen}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question $\mathfrak Q_4$ of Barroso and Ferreira by constructing a uniformly asymptotically regular Lipschitz self-map of the entire unit ball of Lin's renormed $\ell_1$ with no fixed point. A Lipschitz retraction onto the probability simplex followed by a lazy right shift gives an exact formula for the maximum displacement between consecutive iterates. A tail construction separately makes the one-step Lipschitz constant arbitrarily close to one while keeping all iterate constants uniformly bounded by $2+\varepsilon$.
+\end{abstract}
+
+\section{Setting}
+For a nondecreasing sequence $0<\gamma_1\le\gamma_2\le\cdots\uparrow1$, set
+\[
+ \normGamma{x}=\sup_{m\ge1}\gamma_m\sum_{j\ge m}|x_j|,
+ \qquad B_\gamma=\{x\in\ell_1:\normGamma{x}\le1\}.
+\]
+Lin's choice is $\gamma_m=8^m/(1+8^m)$, for which the renormed real space has the fixed-point property for nonexpansive maps on nonempty bounded closed convex subsets \cite{Lin}. In \cite[Section 5, Question $\mathfrak Q_4$]{BF}, Barroso and Ferreira ask whether the whole unit ball nevertheless admits a fixed-point-free Lipschitz map $T$ with
+\[
+ \sup_{x\in B_\gamma}\normGamma{T^{n+1}x-T^nx}\longrightarrow0 .
+\]
+We give such a map for every sequence of weights above. The retraction strategy is already used in \cite[Propositions 4.8--4.9]{BF}; the essential choice here is to use an averaged shift on the simplex and to compute its successive differences in the renormed ball.
+
+\section{The simplex construction and its exact rate}
+Let $S(x_1,x_2,\ldots)=(0,x_1,x_2,\ldots)$ and denote the unit vectors by $e_j$.
+
+\begin{theorem}\label{thm:exact}
+There exists a fixed-point-free map $T:B_\gamma\to B_\gamma$ with $\Lip_\gamma(T^n)\le2/\gamma_1$ for every $n\ge1$, and
+\begin{equation}\label{eq:rate}
+ \sup_{x\in B_\gamma}\normGamma{T^{n+1}x-T^nx}
+ =2^{-n}\binom{n}{\lfloor n/2\rfloor}
+ \sim \sqrt{\frac{2}{\pi n}}\qquad(n\to\infty).
+\end{equation}
+The equality holds for every integer $n\ge1$.
+\end{theorem}
+
+\begin{proof}
+The simplex $K=\{u\in\ell_1:u\ge0,\ \normOne u=1\}$ lies in $B_\gamma$ because $\normGamma{x}\le\normOne{x}$. Put
+\[
+ u=|x|,\qquad s=\normOne{u},\qquad
+ R(x)=\frac{u}{\max\{1,s\}}+(1-s)_+e_1.
+\]
+Then $R$ maps $B_\gamma$ onto $K$ and fixes $K$ pointwise. It is $2$-Lipschitz for the ordinary $\ell_1$ norm. To see this, coordinatewise absolute value is nonexpansive in that norm, so it suffices to compare nonnegative $u,v$ with respective masses $s,t$. If $s,t\le1$, use
+$\normOne{u-v+(t-s)e_1}\le\normOne{u-v}+|t-s|$.
+If $s\ge t\ge1$, use
+\[
+ \left\|u/s-v/t\right\|_1
+ \le \frac{\normOne{u-v}+s-t}{s}
+ \le 2\normOne{u-v}.
+\]
+The case of masses on opposite sides of one follows by splitting the line segment at mass one; the two segment lengths add to $\normOne{u-v}$.
+
+Let $A=(I+S)/2$ and $T=A\circ R$. Then $A(K)\subset K$ and $T^n=A^nR$ for every $n\ge1$. The bound on the Lipschitz constants follows from $\gamma_1\normOne{x}\le\normGamma{x}\le\normOne{x}$ and the ordinary $\ell_1$ contraction bound for $A$. A fixed point would lie in $K$ and satisfy $Ax=x$, hence $Sx=x$. Starting with the first coordinate, the last identity forces all coordinates to vanish, contrary to $\normOne{x}=1$.
+
+To compute the rate, put $b_j=2^{-n}\binom{n}{j}$ for $0\le j\le n$ and $b_j=0$ otherwise. The coefficient of $S^j$ in $(A-I)A^n$ is $(b_{j-1}-b_j)/2$. The sequence $(b_j)$ is unimodal, so the sum of the absolute coefficients equals $M_n=\max_j b_j$. Thus for each $u\in K$,
+\[
+ \normGamma{(A-I)A^n u}\le\normOne{(A-I)A^n u}\le M_n.
+\]
+For $x=e_m$, we have $R(x)=e_m$; the shifted vectors in this expansion are distinct coordinate vectors, all supported at indices at least $m$. Hence the weighted tail at $m$ gives
+$\normGamma{(A-I)A^n R(e_m)}\ge\gamma_m M_n$.
+Letting $m\to\infty$ proves the exact equality. The final asymptotic follows from Stirling's formula.
+\end{proof}
+
+\section{A one-step bound arbitrarily close to one}
+
+\begin{theorem}\label{thm:small}
+For every $\varepsilon>0$, there exists a fixed-point-free, uniformly asymptotically regular self-map $T$ of $B_\gamma$ with
+\[
+ \Lip_\gamma(T)\le1+\varepsilon,\qquad
+ \sup_{n\ge1}\Lip_\gamma(T^n)\le2+\varepsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $N$ with $1/\gamma_N<1+\varepsilon$ and $2/\gamma_N\le2+\varepsilon$, then choose $0<\lambda<1$ with $(1+\lambda)/\gamma_N\le1+\varepsilon$. Put $r=1-\lambda$. Let $Qx$ be coordinatewise absolute value on indices $j\ge N$ and zero on indices $j<N$. It maps $B_\gamma$ into the subset $E$ of nonnegative tail vectors in that ball, and
+\[
+ \normOne{Qx-Qy}\le \sum_{j\ge N}|x_j-y_j|
+ \le\normGamma{x-y}/\gamma_N.
+\]
+For $u\in E$ with mass $s=\normOne{u}$, set
+\[
+ R_Nu=\frac{u}{\max\{1,s\}}+(1-s)_+e_N,\qquad
+ F(u)=ru+\lambda S R_Nu,\qquad T=FQ.
+\]
+The vector $SR_Nu$ is a nonnegative tail vector of mass one and belongs to $E$, so $F(E)\subset E$ by convexity. Since $Q$ fixes $E$, $T^n=F^nQ$ for $n\ge1$. Under $F$ the mass changes from $s$ to $rs+\lambda$. A fixed point of $T$ would lie in $E$ and would therefore have mass one; its fixed-point equation then implies $Su=u$, a contradiction.
+
+Write $A_\lambda=rI+\lambda S$. For $s\le1$, the mass after $j$ steps is $1+r^j(s-1)$ and the orbit recurrence gives
+\[
+ F^n u=A_\lambda^n u+(1-s)b_n,\qquad
+ b_n=\lambda\sum_{j=0}^{n-1}r^j A_\lambda^{n-1-j}Se_N,\quad
+ \normOne{b_n}=1-r^n.
+\]
+For two starting points with masses at most one this bounds the Lipschitz constant of $F^n$ by $2-r^n$ in $\ell_1$.
+
+For $s\ge t\ge1$, denote the orbits of $u,v$ by $u_j,v_j$ and their masses by $s_j,t_j$. Here $u_{j+1}=(rI+\lambda S/s_j)u_j$, and that linear operator has $\ell_1$ norm at most one. The analogous formula for $v_j$ gives
+\[
+ \normOne{u_{j+1}-v_{j+1}}
+ \le\normOne{u_j-v_j}+\lambda|1/s_j-1/t_j|t_j
+ \le\normOne{u_j-v_j}+\lambda r^j|s-t|.
+\]
+Summing yields the same bound $2-r^n$. For masses straddling one, split the line segment in $E$, as in the first proof. Consequently $\Lip_\gamma(T^n)\le (2-r^n)/\gamma_N$, which gives both requested bounds.
+
+To check uniform asymptotic regularity, write $u_0=Qx$ and $u_{j+1}=A_\lambda u_j+h_j$. On both sides of mass one the explicit formula for $R_N$ gives $\normOne{h_j}=\lambda r^j|s-1|$, where $s=\normOne{u_0}\le1/\gamma_N$. The coefficients of $A_\lambda^k$ are binomial probabilities. As in the first proof their unimodality gives
+\[
+ \|(A_\lambda-I)A_\lambda^k\|_{1\to1}
+ \le 2\lambda\max_{0\le i\le k}\binom{k}{i}\lambda^i r^{k-i}
+ =O_\lambda((k+1)^{-1/2}).
+\]
+The estimate follows from Stirling's formula at a binomial mode, which lies within one of $(k+1)\lambda$. Expand $u_n=A_\lambda^nu_0+\sum_{j<n}A_\lambda^{n-1-j}h_j$ and apply $A_\lambda-I$. The terms with $j\le n/2$ are $O_{\lambda,N}((n+1)^{-1/2})$ in total, by the geometric bound on $\normOne{h_j}$. The remaining terms are $O_{\lambda,N}(r^{n/2})$ by $\|A_\lambda-I\|_{1\to1}\le2\lambda$. Adding $h_n$ yields the same $O_{\lambda,N}((n+1)^{-1/2})$ bound for $\normGamma{u_{n+1}-u_n}$, uniformly over $x\in B_\gamma$.
+\end{proof}
+
+Both constructions have zero minimal displacement, since consecutive iterates give approximate fixed points. Thus the result answers $\mathfrak Q_4$ and does not supply a map of positive minimal displacement.
+
+\begin{thebibliography}{9}
+\bibitem{BF} C.~S. Barroso and V. Ferreira, Retraction methods and fixed point free maps on unit balls, \emph{J. Fixed Point Theory Appl.} \textbf{28} (2026), Article 51. \href{https://doi.org/10.1007/s11784-026-01310-x}{doi:10.1007/s11784-026-01310-x}.
+\bibitem{Lin} P.-K. Lin, There is an equivalent norm on $\ell_1$ that has the fixed point property, \emph{Nonlinear Anal.} \textbf{68} (2008), 2303--2308. \href{https://doi.org/10.1016/j.na.2007.01.050}{doi:10.1016/j.na.2007.01.050}.
+\end{thebibliography}
+\end{document}
