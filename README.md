@@ -28,6 +28,7 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-04 | [Optimal Bravais Lattices for Internal Landau Gaps at Flux p/3](https://doi.org/10.5281/zenodo.24837989) | [Full proof](Landau_Thirds_Classification.pdf) · [Completion report](Landau_Thirds_Completion_Report.pdf) · [Reproduction package](Landau_Thirds_Proof_and_Certificates.zip) |
 | 2026-12-04 | [Bernoulli Moments of Reduced Plane Curve Singularities: Actual Spectral Width and Sharp Fourth-Order Bounds](https://doi.org/10.5281/zenodo.24837387) | [PDF](Bernoulli_Moments_of_Reduced_Plane_Curves.pdf) · [Source and certificates](Plane_Curve_Bernoulli_Moments_Sources.zip) |
 | 2026-12-04 | [Bernoulli Moments of Newton Singularities with One Mixed Monomial](https://doi.org/10.5281/zenodo.24837416) | [PDF](Bernoulli_Moments_With_One_Mixed_Monomial.pdf) · [Source and certificates](Mixed_Monomial_Bernoulli_Moments_Sources.zip) |
 | 2026-12-04 | [Weak Bernoulli Moments of Yomdin–Lê Surface Singularities](https://doi.org/10.5281/zenodo.24837418) | [PDF](Weak_Bernoulli_Moments_of_Yomdin_Le_Surfaces.pdf) · [Source and certificates](Yomdin_Le_Bernoulli_Moments_Sources.zip) |

@@ -1,6 +1,38 @@
 {
   "records": [
     {
+      "record": "24837989",
+      "doi": "10.5281/zenodo.24837989",
+      "title": "Optimal Bravais Lattices for Internal Landau Gaps at Flux p/3",
+      "publication_date": "2026-12-04",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Landau_Thirds_Classification.pdf",
+          "path": "Landau_Thirds_Classification.pdf",
+          "bytes": 728490,
+          "sha256": "851fdf2d35cd3d9afb40a79fa7a0d33470ef0c4338699a974506c27a4717570e"
+        },
+        {
+          "source_filename": "Landau_Thirds_Completion_Report.pdf",
+          "path": "Landau_Thirds_Completion_Report.pdf",
+          "bytes": 251236,
+          "sha256": "3588f08ca4fe7816faf0b8647334c25f8639a7e5ac5e49670720552e587b031e"
+        },
+        {
+          "source_filename": "Landau_Thirds_Proof_and_Certificates.zip",
+          "path": "Landau_Thirds_Proof_and_Certificates.zip",
+          "bytes": 154027,
+          "sha256": "fe1e9f4886b78ea6acee12636390bc31adebb46991f8caf1f7c1e16e3d3ab44a"
+        }
+      ]
+    },
+    {
       "record": "24837387",
       "doi": "10.5281/zenodo.24837387",
       "title": "Bernoulli Moments of Reduced Plane Curve Singularities: Actual Spectral Width and Sharp Fourth-Order Bounds",
