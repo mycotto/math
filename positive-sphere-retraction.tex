@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The sharp Lipschitz retraction constant for the\\ nonnegative unit sphere of \(L^2[0,1]\)}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The nonnegative part of the closed unit ball of real \(L^2[0,1]\)
+retracts onto its nonnegative unit sphere with Lipschitz constant
+\(\pi/2\) in the ambient norm metric. We give an explicit retraction
+attaining this constant and a matching lower bound. This gives the
+exact answer to MathOverflow question 483401.
+\end{abstract}
+
+Let \(B_+=\{x\in L^2([0,1];\mathbb R):x\ge0\ \text{a.e.},\ \|x\|_2\le1\}\)
+and \(S_+=\{x\in B_+:\|x\|_2=1\}\). All Lipschitz constants
+below refer to the ambient \(L^2\) norm on both sets.
+Z\'apa\v{r}ka \cite{MO} asked for an improved upper bound on the
+Lipschitz retraction constant, giving a lower bound of \(\pi/2\)
+and an upper bound of \(2\sqrt 2\). We give a complete sharp estimate.
+
+\begin{theorem}
+The least Lipschitz constant among retractions \(B_+\to S_+\)
+is \(\pi/2\), and it is attained.
+\end{theorem}
+
+\begin{proof}
+Let \(a=\pi/2\) and \(e\) be the constant function \(1\), a unit vector.
+For \(x\in B_+\), let \(t=\langle x,e\rangle\), \(s=\|x-te\|_2\).
+If \(s>0\), put \(w=(x-te)/s\) and let \(\varphi\in(0,a]\) be the polar
+angle of \((t,s)\) in the first quadrant. Define
+\[
+ b(t,s)=\min\{\varphi,as\},\qquad
+ R(x)=\cos b(t,s)\,e+\sin b(t,s)\,w.
+\]
+For \(s=0\) set \(b(t,0)=0\) and \(R(x)=e\).
+The output is a unit vector since \(e\) and \(w\) are orthogonal unit
+vectors when \(s>0\). It is also nonnegative, since
+\[
+ R(x)=\frac{\sin b}{s}\,x+
+       \frac{\sin(\varphi-b)}{\sin\varphi}\,e
+ \qquad(s>0).
+\]
+Indeed \(t/s=\cot\varphi\) and \(0\le b\le\varphi\).
+For \(x\in S_+\) with \(s>0\), one has \(s=\sin\varphi\) and
+\(a\sin\varphi\ge\varphi\) by concavity of sine on \([0,a]\).
+Thus \(b=\varphi\) and \(R(x)=x\). On the axis \(s=0\), the only
+point of \(S_+\) is \(e\), which is fixed.
+
+\smallskip\noindent\textit{Upper bound.}
+The scalar function \(b\) is \(a\)-Lipschitz on the closed quadrant.
+For radius \(r=\sqrt{t^2+s^2}\le 1/a\), we have
+\(as=ar\sin\varphi\le\varphi\), so \(b=as\), including the origin.
+At radius \(r>1/a\) in the open quadrant, the polar angle
+has gradient of norm \(1/r<a\), and \(as\) has gradient of norm
+\(a\). The minimum of these functions is locally \(a\)-Lipschitz
+there. On any segment in the open quadrant split at its intersections
+with the circle \(r=1/a\) and add the bounds on the successive pieces;
+continuity extends them to all endpoints in the closed quadrant.
+
+For two inputs \(x,x'\) with corresponding parameters \(t,s,w,b\)
+and \(t',s',w',b'\), suppose first that \(s,s'>0\). Directly,
+\begin{align*}
+ \|R(x)-R(x')\|_2^2
+ &=4\sin^2\bigl((b-b')/2\bigr)+\sin b\sin b'\,\|w-w'\|_2^2\\
+ &\le a^2\bigl((t-t')^2+(s-s')^2+ss'\|w-w'\|_2^2\bigr)
+ =a^2\|x-x'\|_2^2.
+\end{align*}
+The inequalities use the scalar Lipschitz bound and \(0\le\sin b\le as\).
+If just one input is on the axis, say \(s'=0\), the angular term
+\(4\sin^2(b/2)\) is the full squared output distance. It is bounded
+by \(a^2((t-t')^2+s^2)\) from \(b(t',0)=0\). When both are on the
+axis the output distance is zero. Thus \(\operatorname{Lip}(R)\le a\).
+
+\smallskip\noindent\textit{Lower bound.}
+For any Lipschitz retraction \(Q:B_+\to S_+\), let \(u_j\) be
+normalized indicators of pairwise disjoint intervals of positive
+length in \([0,1]\). They are orthonormal, so
+\(\langle Q(0),u_j\rangle\to0\) by Bessel's inequality.
+The curve \(v\mapsto Q(vu_j)\), \(0\le v\le1\), lies on the unit sphere,
+joins \(Q(0)\) to \(u_j\), and has norm length at most
+\(\operatorname{Lip}(Q)\). On the unit sphere, the norm length of
+any rectifiable curve is at least the angle between its endpoints.
+Indeed, the angle metric satisfies the triangle inequality and
+for a chord of length \(\delta\) its angle is
+\(2\arcsin(\delta/2)=\delta(1+o(1))\) as \(\delta\to0\);
+apply this to sufficiently fine partitions of the curve.
+Consequently
+\(\operatorname{Lip}(Q)\ge \arccos\langle Q(0),u_j\rangle\) for every \(j\).
+Taking \(j\to\infty\) proves the lower bound \(a\).
+\end{proof}
+
+\paragraph{Relation to the full Hilbert sphere.}
+The upper bound also follows by restricting the hemispherical
+retraction from \cite[Section~3]{Ma} to \(B_+\) and composing with
+pointwise absolute value. This operation preserves the \(L^2\) norm,
+is nonexpansive, and fixes nonnegative functions. The formula above
+instead stays in the cone directly. The theorem concerns only
+\(B_+\) and \(S_+\); it makes no claim about the retraction constant
+from the full Hilbert ball onto the full sphere or the
+uniformly Lipschitz fixed-point threshold.
+
+\begin{thebibliography}{9}
+\bibitem{MO} J.~Z\'apa\v{r}ka,
+Lipschitz retraction constant of \(B^+\) into \(S^+\) in \(L^2([0,1])\),
+\href{https://mathoverflow.net/questions/483401/lipschitz-retraction-constant-of-b-into-s-in-l20-1}{MathOverflow question 483401}, 2024.
+\bibitem{Ma} Ma Yicen,
+A Lipschitz retraction onto the Hilbert sphere with constant below \(5.120785\),
+\href{https://doi.org/10.5281/zenodo.24810084}{Zenodo preprint}, 2026.
+\end{thebibliography}
+\end{document}
