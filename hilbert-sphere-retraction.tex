@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{A Lipschitz retraction onto the Hilbert sphere\\with constant below \texorpdfstring{$5.120785$}{5.120785}}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every infinite-dimensional real Hilbert space, we construct a retraction from the closed unit ball onto its sphere with Lipschitz constant at most $3277302201/640000000<5.120785$. The construction rotates the negative part of a function using its cumulative squared mass. A joint angular and radial estimate reduces the bound to a short rational computation with explicit rounding. Combining even the coarser, 63-cell certificate with Mahesh's lower bound for $\ell_1$ gives a negative answer to Goebel's Problem 9. The same construction also compares the two spaces' minimal-displacement functions for all real $k\ge100$.
+\end{abstract}
+
+\section{Statement}
+For an infinite-dimensional real Banach space $X$, write $B_X$ and $S_X$ for its closed unit ball and unit sphere, and let $k_0(X)$ be the infimum of the Lipschitz constants of retractions $B_X\to S_X$. Goebel \cite[Section 4, Problem 9]{Goebel} asked whether $k_0(X)\le k_0(H)$ for every such $X$, where $H$ is an infinite-dimensional Hilbert space. The Hilbert upper bound $28.99$ is recorded in \cite{Goebel, Mahesh}. We use the usual norm distances, not intrinsic distances on the sphere.
+
+\begin{theorem}\label{main}
+For every infinite-dimensional real Hilbert space $H$,
+\[
+ k_0(H)\le \frac{3277302201}{640000000}<5.120785<3+\sqrt5\le k_0(\ell_1).
+\]
+In particular, $\ell_1$ is a counterexample to Goebel's comparison.
+\end{theorem}
+The last bound is Mahesh's \cite[Theorem 2.2]{Mahesh}. The exact value of $k_0(H)$ is not determined here.
+
+\section{Rotation using cumulative mass}
+First work in $L^2([0,1];\mathbb R)$. For a unit vector $u$ write $u=u_+-f$, where $f=u_-\ge0$. If $f\ne0$, let
+\[
+ F_f(t)=\frac{\int_0^t f(s)^2\,ds}{\|f\|^2},\qquad
+ h(v)=\sqrt3(2v-1),\qquad m_\theta(v)=\cos\theta+\sin\theta\,h(v).
+\]
+The measure $dF_f=f^2,dt/\|f\|^2$ is pushed forward to Lebesgue measure on $[0,1]$ by $F_f$: for continuous $g$, integrate the derivative of an antiderivative of $g$ composed with $F_f$. Define
+\[
+ U_\theta(u)=u_++f m_\theta(F_f),\qquad 0\le\theta\le\pi ,
+\]
+with the second term zero when $f=0$. Since $\int h=0$, $\int h^2=1$ and the two supports are disjoint, $U_\theta(u)$ is a unit vector, $U_0(u)=|u|$, $U_\pi(u)=u$, and $\|\partial_\theta U_\theta(u)\|=\|f\|$. Also
+\begin{equation}\label{inner}
+ \ip{u}{U_\theta(u)}=\|u_+\|^2-\cos\theta\|f\|^2\ge-\cos\theta .
+\end{equation}
+The map is continuous: if $f_i\to f\ne0$ in $L^2$, then $f_i^2\to f^2$ in $L^1$ and $F_{f_i}\to F_f$ uniformly. At $f=0$, the relevant term has norm $\|f_i\|\to0$. The cumulative-mass device has a precursor in Komorowski and Wo\'sko \cite{KW}; here the multiplier gives a continuous rotation.
+
+\paragraph{Joint speed.} Let $u$ and $\theta$ vary along a piecewise smooth curve, initially with $u$ made of step functions from a common finite partition and away from changes in coordinate signs. Put $\rho=\|f\|$ and, if $\rho>0$, write $\dot f=\beta f+f q(F_f)$ on its support, where $\beta=\ip{f}{\dot f}/\rho^2$. The cumulative variable is strictly increasing on each positive step, so this defines $q$ a.e. Then $\int q=0$, $\rho^2\int q^2=\|\dot f-\beta f\|^2$ and, for $Q(v)=\int_0^v q(w)\,dw$, one has $\dot F_f(t)=2Q(F_f(t))$ by differentiating the quotient. Thus $Q(0)=Q(1)=0$. The nonradial part of the input derivative on the negative support is $f(mq+2m'Q)(F_f)$, with $m=m_\theta$ and prime denoting the cumulative-variable derivative. It is orthogonal to $fm(F_f)$ by integrating $(m^2Q)'$. Integration by parts using $m''=0$ gives
+\[
+ \int(mq+2m'Q)^2=\int m^2q^2+2(m')^2\int Q^2.
+\]
+The Dirichlet Poincar\'e inequality $\int Q^2\le\pi^{-2}\int q^2$ yields the squared fixed-angle derivative bound $C(\theta)\|\dot u\|^2$, where
+\[
+ C(\theta)=(|\cos\theta|+\sqrt3\sin\theta)^2+
+              \frac{24}{\pi^2}\sin^2\theta .
+\]
+Here $C(\theta)\ge1$, so it also bounds the contribution of the radial derivative on the negative support and of the positive support. For the mixed term,
+\[
+ \int (\partial_\theta m)(mq+2m'Q)
+ =\int((\partial_\theta m)m'-m(\partial_\theta m)')Q
+ =-\int h'Q=\int hq .
+\]
+The radial part contributes zero since $\int m\partial_\theta m=0$. By Cauchy--Schwarz, the absolute cross inner product before multiplication by $\dot\theta$ is at most $\rho^2\|q\|_2\le\|\dot u\|$. We obtain
+\begin{equation}\label{speed}
+ \left\|\frac{d}{dt}U_{\theta(t)}(u(t))\right\|^2
+ \le \dot\theta^2+2|\dot\theta|\,\|\dot u\|+C(\theta)\|\dot u\|^2 .
+\end{equation}
+Intervals with no negative part obey the same estimate. Every infinite-dimensional real $H$ is isometric to a Hilbert direct sum of copies of this $L^2$ space. Apply the formulas componentwise (the rotation is defined on vectors of arbitrary norm and is positively homogeneous). On a global unit vector the squared parameter speed is at most $\sum_i\rho_i^2\le1$, and the mixed terms are bounded by $\sum_i\rho_i\|\dot u_i\|\le\|\dot u\|$. Hence \eqref{inner} and \eqref{speed} hold on the dense finite-support step-function subspace, with absolute value taken componentwise.
+
+\section{Extending inward and joining the shell}
+Fix a nonnegative unit vector $e$ in the direct-sum model. Put $a=\pi/2$. For $v$ in the half-ball $\|v\|\le1$, $t=\ip{v}{e}\ge0$, write $s=\|v-te\|$ and
+\[
+ b(t,s)=\max\left(0,\sup_{0\le\phi\le a}
+       \left[\phi-a\sqrt{(t-\cos\phi)^2+(s-\sin\phi)^2}\right]\right).
+\]
+This function is $a$-Lipschitz. It equals the polar angle on the quarter unit arc because
+$|\phi-\psi|\le 2a\sin(|\phi-\psi|/2)$ there. It vanishes for $s=0$ because $\phi\le a\sin\phi$. In particular $0\le b\le as$. For $s>0$, let $w=(v-te)/s$ and put $E(v)=\cos b\,e+\sin b\,w$; on the axis set $E(te)=e$. It fixes the unit half-sphere and is $a$-Lipschitz. Indeed, for a second input denoted by primes, the squared output distance is $4\sin^2((b-b')/2)+\sin b\sin b'\|w-w'\|^2$. Bound the first term by $a^2((t-t')^2+(s-s')^2)$ and the second by $a^2ss'\|w-w'\|^2$. Their sum is $a^2\|v-v'\|^2$; continuity gives the same inequality on the axis.
+
+Set $z_0=1.5708>a$. Let $z:[0,\pi]\to[z_0,L]$ be a strictly increasing, piecewise affine function with $z(0)=z_0$ and $L=z(\pi)$. Define $P$ on the dense subspace by
+\[
+ P(x)=
+ \begin{cases}
+ E(|x|/z_0), &\|x\|\le z_0,\\
+ U_\theta(x/\|x\|), &\|x\|=z(\theta)\in[z_0,L],\\
+ x/\|x\|, &\|x\|\ge L.
+ \end{cases}
+\]
+The formulas agree at the joins. The inner piece is $1$-Lipschitz because absolute value is nonexpansive. In the shell, input speed squared is $z'^2\dot\theta^2+z^2\|\dot u\|^2$. Consequently \eqref{speed} is bounded by input speed squared whenever
+\begin{equation}\label{condition}
+ z^2>C(\theta),\qquad (z'^2-1)(z^2-C(\theta))\ge1.
+\end{equation}
+This is the positive-semidefiniteness test for a symmetric $2\times2$ matrix. Outside the shell the radial projection has derivative norm at most $1/L$. On a segment between finite-support step functions, the number of changes of coordinate signs or radial pieces is finite (identically zero coordinates can be discarded). Integrate the speed along each open piece and use continuity at joins. Thus $P$ is $1$-Lipschitz on the dense subspace and extends to $H$ into its closed sphere, with $P(Lu)=u$ for all unit $u$. The map $x\mapsto P(Lx)$ is the desired retraction.
+
+\section{A reproducible rational certificate}
+Let $d=1/M$, $t_j=jd$, $N=\lceil3.1416M\rceil$. At $t_j$ evaluate the degree-20 Taylor polynomials for sine and cosine (the sine polynomial has degree 19). The Taylor error there is bounded by $(22/7)^{21}/21!$; adding $d$ covers the entire cell by the $1$-Lipschitz bounds on sine and cosine. Round up to a multiple of $10^{-8}$ and cap absolute values at $1$. Write $s_j,c_j,p_j$ for these upper bounds on $|\sin\theta|,|\cos\theta|,(\cos\theta)_+$, respectively. Use
+\[
+ C_j=(c_j+1.732051s_j)^2+2.43171s_j^2,
+ \quad
+ b_j=10^{-7}\left\lceil10^7\sqrt{1+\frac1{z_j^2-C_j}}\right\rceil,
+ \quad
+ z_{j+1}=z_j+d b_j .
+\]
+Machin's formula with alternating arctangent bounds verifies $\pi<3.1416$ and $24/\pi^2<2.43171$; squaring verifies $\sqrt3<1.732051$. The attached standard-library Python certificate checks $z_j^2>C_j$ and $(b_j^2-1)(z_j^2-C_j)\ge1$ in every cell, using only rational arithmetic and integer square roots. With slope $b_j$, $z$ increases in the cell, so these two inequalities imply \eqref{condition} throughout its interior.
+
+For $M=32768$ the $102944$ cells give $L\le z_N=3277302201/640000000$. For $M=20$ the $63$ cells already give $z_N=5.21490461<3+\sqrt5$. Both bounds are rational certificates, not estimates from floating-point samples. This completes Theorem~\ref{main}.
+
+\section{A minimal-displacement comparison}
+For a self-map of $B_X$ put $d(T)=\inf_{x\in B_X}\|x-Tx\|$. Define $\psi_X(k)$ as the supremum of $d(T)$ over maps with $\lip(T)\le k$, and $\psi_{u,X}(k)$ by imposing $\lip(T^n)\le k$ for all $n\ge1$. For $k\ge5.120785$, take $T_kx=-P(kx)$. It maps into the sphere and equals $-I$ there, so each positive iterate has Lipschitz constant at most $k$. In the inner ball the displacement is at least $1-z_0/k$; in the external region it is at least $1$. In the shell at radius $z(\theta)/k$, taking the inner product with $U_\theta(u)$ gives a lower bound $1-z(\theta)(\cos\theta)_+/k$. Thus, for $D=\max(z_0,\max_{j<N} z_{j+1}p_j)$,
+\[
+ \psi_{u,H}(k)\ge1-D/k>1-1.947961/k .
+\]
+The fine certificate verifies this bound on $D$.
+
+For $k\ge100$, compare with Goebel's listed bound $\psi_{\ell_1}(k)\le(k+1)/(k+3)$ \cite[Section 3]{Goebel}. By \eqref{inner} the squared Hilbert displacement in a shell cell is at least $1-2w/k+v/k^2$, where $w=z_{j+1}p_j$ and $v=z_j^2$. After clearing denominators, superiority to the square of $(k+1)/(k+3)$ follows from
+\[
+ (4-2w)k^3+(8-12w+v)k^2+(6v-18w)k+9v>0 .
+\]
+The certificate checks positivity of all four coefficients after writing $k=100+s$, cell by cell. There are finitely many cells, so at each fixed $k$ the gap is uniform. For the inner ball the comparison follows from $2k>z_0(k+3)$, and the outside bound is immediate. Therefore $\psi_{\ell_1}(k)<\psi_{u,H}(k)\le\psi_H(k)$ for every real $k\ge100$. This rules out the Hilbert candidate in Problem 7 of \cite{Goebel}, but it does not decide whether some other space minimizes the characteristic simultaneously at all $k$.
+
+\begin{thebibliography}{9}
+\bibitem{Goebel} K. Goebel, \emph{Remarks on some problems in metric fixed point theory}, workshop notes (2012), Sections 3--4. \href{https://www.cs.ubbcluj.ro/~fptac/images/Workshop/Goebel.pdf}{PDF}.
+\bibitem{KW} T. Komorowski and J. Wo\'sko, \emph{A remark on the retracting of a ball onto a sphere in an infinite dimensional Hilbert space}, Math. Scand. \textbf{67} (1990), 223--226. \href{https://www.mscand.dk/article/download/12334/10350}{PDF}.
+\bibitem{Mahesh} S. Mahesh, \emph{Improved bounds for the Lipschitz retraction constant in classical Banach spaces}, \href{https://arxiv.org/abs/2609.13342}{arXiv:2609.13342} (2026), Theorem 2.2.
+\end{thebibliography}
+\end{document}
