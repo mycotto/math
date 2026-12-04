@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\J}{\mathcal J}
+\title{A fixed-point-free map on the James unit ball\protect\\with exact iterate bounds}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the real James space with its quadratic-variation norm, we construct a fixed-point-free self-map of the closed unit ball whose every positive iterate has Lipschitz constant exactly $\sqrt2$. The supremum of the displacement from step $n$ to step $n+1$ is exactly $\sqrt2 n^n/(n+1)^{n+1}$ for $n\ge1$. On a closed convex subset the same map is nonexpansive. The extension to the ball uses a tail-supremum retraction. A variant has one-step Lipschitz constant arbitrarily close to $1$ while retaining the uniform iterate bound $\sqrt2$.
+\end{abstract}
+
+\section{Setting and result}
+We use the real James space $\J=\{x\in c_0: \|x\|_J<\infty\}$ in the normalization of \cite[Section 1]{BJL}, where
+\[
+\|x\|_J=\sup_{m\ge2,\;i_1<\cdots<i_m}
+\left(\sum_{s=1}^{m-1}|x_{i_{s+1}}-x_{i_s}|^2\right)^{1/2}.
+\]
+Write $B$ for its closed unit ball. Since $x_j\to0$, $\|x\|_\infty\le\|x\|_J$. Let
+\[
+K=\{x\in\J:x_1=1,\ x_1\ge x_2\ge\cdots\ge0\}.
+\]
+Every nonnegative decreasing null sequence has James norm equal to its first coordinate: the Euclidean norm of any list of drops is bounded by their sum, while taking a far endpoint gives the reverse inequality. Thus $K\subset B$; it is nonempty, closed and convex.
+
+Question $\mathfrak Q_1$ of Barroso and Ferreira \cite[Section 5]{BF} concerns fixed-point-free uniformly asymptotically Lipschitz maps on such a subset of James space. A related nonexpansive construction in James space was already indicated by Llorens-Fuster and Sims \cite[Remark 4.7]{LS}. Our diagonal map uses the form in \cite[Theorem 4.4(i)]{BF}; the focus here is its extension to the entire ball and the exact constants for that extension. Throughout, uniform asymptotic regularity means $\sup_x\|T^{n+1}x-T^nx\|_J\to0$.
+
+\begin{theorem}\label{main}
+There is a fixed-point-free $T:B\to K\subset B$ such that, for every integer $n\ge1$,
+\[
+ \Lip(T^n)=\sqrt2,\qquad
+ \sup_{x\in B}\|T^{n+1}x-T^nx\|_J
+ =\sqrt2\,\frac{n^n}{(n+1)^{n+1}}
+ \sim \frac{\sqrt2}{en}.
+\]
+The restriction of $T$ to $K$ and all its iterates are nonexpansive, with the same displacement formula on $K$.
+\end{theorem}
+
+\section{The diagonal map}
+For $j\ge1$ set $a_j=1-1/j$ and, on $K$, put $(Fx)_j=1-a_j(1-x_j)$. The factors in the product $a_j(1-x_j)$ are nonnegative and nondecreasing, and the product tends to $1$. Hence $F(K)\subset K$. A fixed point would satisfy $x_j=1$ at every coordinate, which contradicts $x\in c_0$. Iteration gives
+\[
+ (F^nx)_j=1-a_j^n(1-x_j).
+\]
+Let $P_i$ keep coordinates $j\ge i$ and set earlier coordinates to zero. If $w_1=0$, then $\|P_iw\|_J\le\|w\|_J$: in a variation test, replace the initial zero block, if present, by the single original coordinate $w_1=0$. For $w=x-y$ with $x,y\in K$, the difference of the two iterates is the weighted sum
+\[
+ F^nx-F^ny=\sum_{i\ge2}(a_i^n-a_{i-1}^n)P_iw.
+\]
+The weights are nonnegative and sum to $1$, so the series converges absolutely in $\J$ and $F^n$ is nonexpansive.
+
+Put $g_j=(1-a_j)a_j^n$. This sequence starts at zero, tends to zero and rises to a single maximum before falling. Indeed $t\mapsto(1-t)t^n$ increases up to $t=n/(n+1)=a_{n+1}$ and decreases thereafter. Its maximum is $M_n=n^n/(n+1)^{n+1}$. For $x\in K$, the step $F^{n+1}x-F^nx$ is $(g_j(1-x_j))_j$, which is the weighted sum of $P_i g$ with weights $x_{i-1}-x_i$ for $i\ge2$. Each truncated sequence $P_i g$ is nonnegative and unimodal, with maximum at most $M_n$. Its norm is at most $\sqrt2 M_n$: on each side of the peak the sum of squares is bounded by the square of the total rise or drop. An interval crossing the peak can be split there, since $(u-v)^2\le u^2+v^2$ for $u,v\ge0$ measured down from the peak. At $x=e_1$ the step equals $g$; testing at $1,n+1$ and a coordinate tending to infinity attains the claimed supremum.
+
+\section{The retraction and sharpness}
+For a real null sequence $u$, put $(Mu)_i=\sup_{j\ge i}u_j$, allowing the value $u_\infty=0$.
+\begin{lemma}\label{max}
+For $u,v\in\J$, $\|Mu-Mv\|_J\le\|u-v\|_J$.
+\end{lemma}
+\begin{proof}
+Write $h=Mu-Mv$ and $w=u-v$. In a finite variation test for $h$, remove consecutive repetitions and any middle term between its two neighbors; the squared sum does not decrease. It suffices to consider $i_1<\cdots<i_m$ with strictly alternating rises and falls. If $h$ rises from $i_s$ to $i_{s+1}$, then $Mv$ strictly drops, so $v$ attains its tail supremum at some $j_s\in[i_s,i_{s+1})$. There $w_{j_s}\le h_{i_s}$. For a fall choose a tail maximizer for $u$ in the same interval, obtaining $w_{j_s}\ge h_{i_s}$. At the last index choose a maximizer for $u$ on a final rise and for $v$ on a final fall; if it is attained only at infinity, use $w_\infty=0$ and pass to the limit in the last index. The $j_s$ are strictly increasing. The alternating upper and lower bounds give
+$|w_{j_{s+1}}-w_{j_s}|\ge |h_{i_{s+1}}-h_{i_s}|$ for each $s$. Taking suprema proves the lemma.
+\end{proof}
+
+Define $R(x)_1=1$ and $R(x)_i=(Mx)_i$ for $i\ge2$. This is a retraction of $B$ onto $K$, since $Mx$ is nonnegative, nonincreasing, null and bounded above by $1$. Deleting the first coordinate does not increase variation; placing a zero in front of the remaining difference adds at most one squared increment bounded by $\|Mx-My\|_\infty^2$. Lemma~\ref{max} therefore gives
+\[
+ \|R(x)-R(y)\|_J\le\sqrt2\,\|x-y\|_J.
+\]
+Take $T=F\circ R$. Then $T^n=F^n\circ R$, and any fixed point would be a fixed point of $F$ in $K$. Surjectivity of $R$ transfers the exact displacement from $K$ to $B$. For sharpness of the iterate bound, let $s_m$ consist of $m$ initial ones followed by zeros. We have $\|s_m\|_J=1$, and
+\[
+ T^ns_m-T^n0=(0,a_2^n,\ldots,a_m^n,0,\ldots).
+\]
+Its variation norm is $\sqrt2 a_m^n$, by the rise and drop test used above. Letting $m\to\infty$ for each fixed $n$ gives $\Lip(T^n)=\sqrt2$ and finishes the proof of Theorem~\ref{main}.
+
+\section{One-step constants close to one}
+The map $M$ is a nonexpansive retraction of $B$ onto the nonnegative nonincreasing sequences in $B$, by Lemma~\ref{max}. On that set use the same diagonal formula with $b_j=1-\delta/j$ for $0<\delta<1$, and denote its composition with $M$ by $V_\delta$. It is fixed-point free for the same coordinatewise reason. For an arbitrary difference vector $w$, the tail projection satisfies $\|P_iw\|_J\le\sqrt2\|w\|_J$: restricting to the tail does not increase variation, and one extra initial jump has magnitude at most $\|w\|_\infty$. The diagonal multiplier with entries $b_j^n$ is the sum of $b_1^n I$ and a weighted combination of these projections with total weight $1-b_1^n$. Thus
+\[
+ \Lip(V_\delta^n)\le b_1^n+\sqrt2(1-b_1^n),\qquad
+ \Lip(V_\delta)\le1+(\sqrt2-1)\delta .
+\]
+Testing $s_m,0$ and the coordinates $1,m,m+1$ gives a lower bound tending to $\bigl((1-b_1^n)^2+1\bigr)^{1/2}$ as $m\to\infty$. Hence $\sup_{n\ge1}\Lip(V_\delta^n)=\sqrt2$. For the step estimate use the same decomposition into truncated unimodal sequences with $g_j=(1-b_j)b_j^n$; now the full sequence has coefficient $1-x_1$ and $P_i g$ has coefficient $x_{i-1}-x_i$ for $i\ge2$, where $x=M y$. Their weights sum to one and the peak is bounded by $M_n$. This gives uniform asymptotic regularity with the same upper estimate $\sqrt2 M_n$.
+
+Both constructions have zero minimal displacement, since their orbit steps tend to zero uniformly. The value $\sqrt2$ is exact for the maps described here in the specified norm; it is not asserted to be the least possible bound among all fixed-point-free maps of the ball. The set $K$ is not weakly compact: the sequence of plateaux $s_m$ has no weakly convergent subsequence, since its coordinatewise limit is the constant-one sequence. The nonexpansive example on $K$ therefore does not address the fixed point property on weakly compact convex sets \cite{Kha}. For comparison, the related question $\mathfrak Q_4$ on Lin's renormed $\ell_1$ ball has a separate construction with a different rate \cite{LinNote}.
+
+\begin{thebibliography}{9}
+\bibitem{BF} C. S. Barroso and V. Ferreira, \emph{Retraction methods and fixed point free maps on unit balls}, J. Fixed Point Theory Appl. \textbf{28} (2026), 51. \href{https://doi.org/10.1007/s11784-026-01310-x}{DOI}.
+\bibitem{BJL} A. Bird, G. Jameson and N. J. Laustsen, \emph{The Giesy--James theorem for general index $p$, with an application to operator ideals on the $p$th James space}, J. Operator Theory \textbf{70} (2013), 291--307. \href{https://jot.theta.ro/jot/archive/2013-070-001/2013-070-001-015.pdf}{Article}.
+\bibitem{Kha} M. A. Khamsi, \emph{James quasi reflexive space has the fixed point property}, Bull. Austral. Math. Soc. \textbf{39} (1989), 25--30. \href{https://doi.org/10.1017/S0004972700027957}{DOI}.
+\bibitem{LS} E. Llorens-Fuster and B. Sims, \emph{The fixed point property in $c_0$}, Canad. Math. Bull. \textbf{41} (1998), 413--422. \href{https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/fixed-point-property-in-c0/09088747AC35E71E76F8CC1F49560117}{Article}.
+\bibitem{LinNote} \emph{A uniformly asymptotically regular fixed-point-free map on Lin's renormed $\ell_1$ ball}, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24791222}{DOI}.
+\end{thebibliography}
+\end{document}
