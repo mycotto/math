@@ -1,6 +1,84 @@
 {
   "records": [
     {
+      "record": "24837387",
+      "doi": "10.5281/zenodo.24837387",
+      "title": "Bernoulli Moments of Reduced Plane Curve Singularities: Actual Spectral Width and Sharp Fourth-Order Bounds",
+      "publication_date": "2026-12-04",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Bernoulli_Moments_of_Reduced_Plane_Curves.pdf",
+          "path": "Bernoulli_Moments_of_Reduced_Plane_Curves.pdf",
+          "bytes": 318033,
+          "sha256": "3dc203c7c67831e213520b61eb4ee1465e2f048cc5e139a7e1022d44c00f56d8"
+        },
+        {
+          "source_filename": "Plane_Curve_Bernoulli_Moments_Sources.zip",
+          "path": "Plane_Curve_Bernoulli_Moments_Sources.zip",
+          "bytes": 15469,
+          "sha256": "c45bfecb6e35a0cd502dbb2fcb516496f9ca1599c73b36887e0f579606769cf1"
+        }
+      ]
+    },
+    {
+      "record": "24837416",
+      "doi": "10.5281/zenodo.24837416",
+      "title": "Bernoulli Moments of Newton Singularities with One Mixed Monomial",
+      "publication_date": "2026-12-04",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Bernoulli_Moments_With_One_Mixed_Monomial.pdf",
+          "path": "Bernoulli_Moments_With_One_Mixed_Monomial.pdf",
+          "bytes": 330729,
+          "sha256": "3f48d09caa2419ef3645346fbea9ecfe5968a8164a7ef79aa4abb5fac2a07e63"
+        },
+        {
+          "source_filename": "Mixed_Monomial_Bernoulli_Moments_Sources.zip",
+          "path": "Mixed_Monomial_Bernoulli_Moments_Sources.zip",
+          "bytes": 18964,
+          "sha256": "84aa83860ed2c8f5cac2d9e1c058877faa2779d113c0cae0f34bf10ec3242f2a"
+        }
+      ]
+    },
+    {
+      "record": "24837418",
+      "doi": "10.5281/zenodo.24837418",
+      "title": "Weak Bernoulli Moments of Yomdin–Lê Surface Singularities",
+      "publication_date": "2026-12-04",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Weak_Bernoulli_Moments_of_Yomdin_Le_Surfaces.pdf",
+          "path": "Weak_Bernoulli_Moments_of_Yomdin_Le_Surfaces.pdf",
+          "bytes": 261148,
+          "sha256": "4d0ec4b02bbad300e2be8a12a5c176bc22ba4d1d7b6799c637b1c77a317907c5"
+        },
+        {
+          "source_filename": "Yomdin_Le_Bernoulli_Moments_Sources.zip",
+          "path": "Yomdin_Le_Bernoulli_Moments_Sources.zip",
+          "bytes": 15180,
+          "sha256": "e8a187845bac10c7519395657c163121c7983b7e4ad61eff97cb12a6c43dd4b4"
+        }
+      ]
+    },
+    {
       "record": "24750963",
       "doi": "10.5281/zenodo.24750963",
       "title": "A Sharp Markov Type–Cotype Dual Estimate and Lipschitz Extension",

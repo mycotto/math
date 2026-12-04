@@ -28,6 +28,9 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-04 | [Bernoulli Moments of Reduced Plane Curve Singularities: Actual Spectral Width and Sharp Fourth-Order Bounds](https://doi.org/10.5281/zenodo.24837387) | [PDF](Bernoulli_Moments_of_Reduced_Plane_Curves.pdf) · [Source and certificates](Plane_Curve_Bernoulli_Moments_Sources.zip) |
+| 2026-12-04 | [Bernoulli Moments of Newton Singularities with One Mixed Monomial](https://doi.org/10.5281/zenodo.24837416) | [PDF](Bernoulli_Moments_With_One_Mixed_Monomial.pdf) · [Source and certificates](Mixed_Monomial_Bernoulli_Moments_Sources.zip) |
+| 2026-12-04 | [Weak Bernoulli Moments of Yomdin–Lê Surface Singularities](https://doi.org/10.5281/zenodo.24837418) | [PDF](Weak_Bernoulli_Moments_of_Yomdin_Le_Surfaces.pdf) · [Source and certificates](Yomdin_Le_Bernoulli_Moments_Sources.zip) |
 | 2026-12-02 | [A Sharp Markov Type–Cotype Dual Estimate and Lipschitz Extension](https://doi.org/10.5281/zenodo.24750963) | [PDF](24750963-ball-markov-duality.pdf) · [LaTeX](24750963-ball-markov-duality.tex) |
 | 2026-12-02 | [A counterexample to a uniform product inequality for Kolmogorov widths](https://doi.org/10.5281/zenodo.24740568) | [PDF](24740568-kolmogorov-width-product-counterexample.pdf) · [LaTeX](24740568-kolmogorov-width-product-counterexample.tex) |
 | 2026-12-02 | [Reductive, Non-Self-Adjoint Commutants with an Atomless Invariant-Subspace Lattice](https://doi.org/10.5281/zenodo.24740511) | [PDF](24740511-reductive-non-self-adjoint-commutants.pdf) · [LaTeX](24740511-reductive-non-self-adjoint-commutants.tex) |
