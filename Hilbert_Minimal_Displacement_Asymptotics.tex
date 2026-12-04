@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{A Common First-Order Asymptotic for Minimal Displacement on Hilbert Balls}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the unit ball of an infinite-dimensional real Hilbert space, we prove that the ordinary and uniformly iterated minimal-displacement characteristics have the same first-order deficit from \(1\), with an explicit \(O(k^{-2})\) bound on their difference. The common coefficient is the attained minimum of \(\sup_v\langle v,F(v)\rangle\) over all nonexpansive, sphere-valued maps on the whole space. The lower bound for the uniformly iterated characteristic is realized by maps whose restriction to the sphere is the antipodal map. This gives asymptotic estimates for the Hilbert-space case of Goebel's Problem 19.
+\end{abstract}
+
+Let \(H\) be an infinite-dimensional real Hilbert space with closed unit ball \(B_H\) and unit sphere \(S_H\). For \(T:B_H\to B_H\), write
+\[
+d(T)=\inf_{x\in B_H}\norm{T(x)-x},\qquad L_u(T)=\sup_{n\ge1}\Lip(T^n).
+\]
+The quantities \(\psi_H(k)\) and \(\psi_{u,H}(k)\) are the suprema of \(d(T)\) over \(\Lip(T)\le k\) and \(L_u(T)\le k\), respectively. The ordinary characteristic was introduced by Goebel \cite{goebel1973}; see also Casini \cite{casini04} for a lower estimate and Casini--Piasecki \cite{cp17} for a subsequent upper estimate in Hilbert space. Goebel \cite[\S9]{goebel} asks for estimates of the iterated characteristic in classical spaces. Its convergence to \(1\) was already known; the question addressed here is its deficit on the scale \(1/k\).
+
+\begin{theorem}\label{thm:main}
+The variational quantity
+\[
+ A=\min_{\substack{F:H\to S_H\\ \Lip(F)\le1}}\,\sup_{v\in H}\ip{v}{F(v)}
+\]
+exists, is the same for every infinite-dimensional real Hilbert space, and satisfies \(\pi/2\le A<\infty\). Put \(C=72+6A^2\). For every real \(k\ge \max\{12,6A\}\),
+\begin{equation}\label{eq:main}
+  1-\frac{A}{k}-\frac{AC}{k^3}
+ \ \le\ \psi_{u,H}(k)
+ \ \le\ \psi_H(k)
+ \ \le\ \left(1+\frac{2A}{k+1}\right)^{-1/2}
+ \ \le\ 1-\frac{A}{k}+\frac{A+\tfrac32 A^2}{k^2}.
+\end{equation}
+The first lower bound is witnessed by a sphere-valued \(T\) equal to \(-I\) on \(S_H\). In particular,
+\[
+ \lim_{k\to\infty} k(1-\psi_H(k))
+ =\lim_{k\to\infty} k(1-\psi_{u,H}(k))=A.
+\]
+\end{theorem}
+
+\section{The variational problem and the upper bound}
+Let \(M(F)=\sup_v\ip{v}{F(v)}\) and initially let \(A_H\) denote the infimum. This infimum is nonnegative. By the Lipschitz retraction theorem of Benyamini and Sternfeld \cite{bs}, there is a retraction \(Q:B_H\to S_H\) of finite Lipschitz constant \(D\ge1\). If \(\Pi\) is the metric projection onto \(B_H\), the map \(F(v)=-Q(\Pi(v/D))\) is nonexpansive. For \(\norm v\ge D\) it has \(\ip{v}{F(v)}=-\norm v\), so \(M(F)\le D\). In particular \(A_H<\infty\).
+
+To attain \(A_H\), choose nonexpansive \(F_j:H\to S_H\) with \(M(F_j)\to A_H\). For a free ultrafilter \(\mathcal U\) on \(\mathbb{N}\), use the Hilbert ultrapower of \(H\), with norm and inner product given by ultralimits of bounded sequences. The map \(\widehat F([v_j])=[F_j(v_j)]\) is well defined, nonexpansive and sphere-valued, and \(\ip{v}{\widehat F(v)}\le A_H\) at every point of the ultrapower. Let \(E_0\) be the diagonal copy of \(H\), recursively put \(E_{j+1}=\overline{\operatorname{span}}(E_j\cup\widehat F(E_j))\), and set \(E=\overline{\bigcup_j E_j}\). Continuity gives \(\widehat F(E)\subset E\). Each \(E_j\) has density at most that of \(H\): a continuous image of a dense set is dense in the image, and finite rational linear combinations give a dense set in the real closed span. This remains true for the countable union. Since \(E\) contains \(E_0\), it has the same infinite Hilbert dimension as \(H\). Transporting \(\widehat F|_E\) to \(H\) by an isometry gives a minimizer. Starting from any separable infinite-dimensional \(E_0\) gives \(A_{\ell_2}\le A_H\). Conversely, composing a field on a separable closed infinite-dimensional subspace with the orthogonal projection from \(H\) gives \(A_H\le A_{\ell_2}\), because the inner product with a vector in that subspace depends only on the projection. Write \(A\) for this common value.
+
+For \(T\) with \(\Lip(T)\le k\) and \(d=d(T)>0\), set
+\[
+V(x)=\frac{T(x)-x}{\norm{T(x)-x}},\qquad L=(k+1)/d.
+\]
+The identity \(\norm{p-q}^2=(\norm p-\norm q)^2+\norm p\norm q\,\norm{p/\norm p-q/\norm q}^2\) gives \(\Lip(V)\le L\). Thus \(F(v)=V(\Pi(v/L))\) is nonexpansive. If \(\norm v\le L\), let \(x=v/L\) and \(b=\norm{T(x)-x}\). Expanding \(\norm{x+bV(x)}^2\le1\) gives
+\[
+ \ip{v}{F(v)}\le \frac{L}{2b}(1-b^2-\norm{x}^2)
+ \le \frac{L}{2d}(1-d^2).
+\]
+If \(\norm v>L\), use the same expansion at \(u=v/\norm v\) to see \(\ip{u}{V(u)}\le-\norm{T(u)-u}/2\), so \(\ip{v}{F(v)}\le0\). Since \(d\le1\) (evaluate displacement at zero), we conclude
+\[
+ A\le \frac{(k+1)(1-d^2)}{2d^2}.
+\]
+This gives the square-root upper bound in \eqref{eq:main}, also trivially valid for \(d=0\). The last inequality there follows from \((1+s)^{-1/2}\le1-s/2+3s^2/8\) for \(s\ge0\), by Taylor's theorem, and \(1/k-1/(k+1)\le1/k^2\).
+
+\section{Changing the field to the antipodal map}
+Let \(F\) be a minimizing field and let \(R\ge2\) satisfy \(q=A/R\le1/2\). Define \(G_R(v)=F(v)\) for \(\norm v\le R\) and \(G_R(v)=-v/\norm v\) for \(\norm v\ge2R\). In the intervening annulus, write \(v=ru\), \(\norm u=1\), \(t=r/R-1\), \(f=F(Ru)\), and set
+\[
+ G_R(ru)=\frac{(1-t)f-tu}{D_t},\qquad D_t=\norm{(1-t)f-tu}.
+\]
+The formulas agree on the boundaries. Since \(c=\ip{u}{f}\le q\),
+\[
+ D_t^2=1-2(1+c)t(1-t)\ge (1-q)/2\ge1/4.
+\]
+We claim that \(\ip{v}{G_R(v)}\le A\) everywhere. In the annulus it suffices to consider a positive inner product; then \(t<1\) and \(b=t/(1-t)<c\le1/2\). Using \(\norm{f-bu}\ge1-bc>0\) gives
+\[
+ (1+t)\ip{u}{G_R(ru)}\le (1+t)\frac{c-b}{1-bc}\le c.
+\]
+The last inequality is equivalent to \(tc\le b(1+t-c^2)\) and follows from \(b\ge t\), \(c+c^2\le1\). Hence \(\ip{ru}{G_R(ru)}\le Rc\le A\).
+
+We now bound the Lipschitz constant by
+\begin{equation}\label{eq:L}
+ L_R=\left(\frac{1}{1-q^2}+\frac{12}{R^2}\right)^{1/2}.
+\end{equation}
+Along a line segment in the annulus, \(r,u,f\) are absolutely continuous and \(\norm{f'}\le R\norm{u'}\) almost everywhere. Hilbert-valued Lipschitz paths have norm derivatives and the fundamental theorem of calculus; differentiating unit normalization bounds its speed by the input speed divided by the input norm. For \(t<1\),
+\[
+ \frac{1-t}{D_t}\le(1-q^2)^{-1/2},
+ \qquad \frac{R(1-t)+t}{D_t}
+ \le \frac{R}{\sqrt{1-q^2}}+2t \le\frac{r}{\sqrt{1-q^2}}.
+\]
+The first estimate uses \(1-2bc+b^2\ge1-q^2\) for \(b\ge0\). The coefficient of \(|r'|\) is at most \(\norm{f+u}/(RD_t)\le2\sqrt{3}/R\), since \(\norm{f+u}^2=2+2c\le3\). The squared speed of the input is \((r')^2+r^2\norm{u'}^2\), so Cauchy--Schwarz gives \eqref{eq:L} on annular pieces. On the inner ball the Lipschitz bound is \(1\), and along outer pieces the speed bound for radial normalization is at most \(1/(2R)\). Integrating along the finitely many pieces of each line segment gives the global bound, including across the two boundaries.
+
+For \(k\ge\max\{12,6A\}\), use \(R=k/3\) and \(T(x)=G_R(kx/L_R)\). Indeed \(R\ge4\), \(q\le1/2\), and \(L_R^2\le4/3+12/16<9/4\), giving \(k/L_R\ge2R\). Thus \(T|_{S_H}=-I\), and \(T^n=(-1)^{n-1}T\) for every positive integer \(n\), so \(L_u(T)\le k\). Taking the inner product of \(T(x)-x\) with \(T(x)\) gives \(d(T)\ge1-AL_R/k\). By \eqref{eq:L}, \((1-q^2)^{-1}\le1+4q^2/3\) and \(\sqrt{1+s}\le1+s/2\) give \(L_R\le1+(72+6A^2)/k^2\). This proves the lower bound of \eqref{eq:main}.
+
+\section{A geometric lower bound for the coefficient}
+If \(F:H\to S_H\) is nonexpansive, let \(a(r)=\inf_{\norm u=1}\angle(u,F(ru))\), where the angle is the intrinsic distance on the unit sphere. The image of a line segment under \(F\) has length at most that of the segment, so \(\angle(F(x),F(y))\le\norm{x-y}\). It follows that \(a\) is Lipschitz. For \(0<r<1\), the map \(x\mapsto rF(x)\) is a contraction of the closed ball of radius \(r\) into itself. Its fixed point has norm \(r\), so \(a(r)=0\); continuity gives \(a(1)=0\).
+
+Fix a point \(r>1\) where \(a\) is differentiable. If \(a(r)>0\), choose a unit \(u\) with \(\angle(u,F(ru))\le a(r)+h^2\) and move \(u\) a spherical distance \(wh\) toward \(F(ru)\) along a shortest great-circle arc, calling the resulting unit vector \(u_h\). This is possible for each fixed \(w\ge0\) and sufficiently small \(h>0\), including at antipodal endpoints. The spherical triangle inequality and the segment bound above yield
+\[
+ a(r+h)-a(r)\le h^2-wh+
+ \sqrt{h^2+2r(r+h)(1-\cos(wh))}.
+\]
+Divide by \(h\) and take \(h\downarrow0\). Minimizing \(-w+\sqrt{1+r^2w^2}\) over \(w\ge0\) gives \(a'(r)\le\sqrt{1-r^{-2}}\). At differentiability points where \(a(r)=0\) the derivative vanishes, so integration from \(1\) gives \(a(r)\le\sqrt{r^2-1}-\arccos(1/r)\). Put \(b=\pi/2\) and \(r=\sqrt{1+b^2}\). The latter bound is \(b-\arctan b\), hence
+\[
+ M(F)\ge r\cos a(r)\ge r\cos(b-\arctan b)=b.
+\]
+This proves \(A\ge\pi/2\) and completes Theorem~\ref{thm:main}.
+
+Subtracting the two bounds in \eqref{eq:main} gives an explicit pointwise \(O(k^{-2})\) gap. For an entirely numerical version not requiring a value for \(A\), the bound \(k_0(H)\le 28.99\) for the sphere retraction constant is due to Komorowski and Wo\'{s}ko \cite{kw}; see also Goebel \cite[\S4]{goebel}. Taking such a retraction in the construction above gives \(A<29\), and thus
+\[
+ 0\le\psi_H(k)-\psi_{u,H}(k)\le \frac{1291}{k^2}+\frac{148422}{k^3}
+ \qquad(k\ge174).
+\]
+The result does not determine the exact value of \(A\), nor does it settle the separate equality \(\gamma_1(H)=\pi/2\) in Goebel's Problem 20, where \(\gamma_1(H)=\sup\{k:\psi_{u,H}(k)=0\}\).
+
+\begin{thebibliography}{9}
+\bibitem{bs} Y. Benyamini and Y. Sternfeld, Spheres in infinite-dimensional normed spaces are Lipschitz contractible, \emph{Proc. Amer. Math. Soc.} \textbf{88} (1983), 439--445, \href{https://doi.org/10.1090/S0002-9939-1983-0699410-7}{doi:10.1090/S0002-9939-1983-0699410-7}.
+\bibitem{goebel} K. Goebel, \emph{Remarks on some problems in metric fixed point theory}, workshop notes (2012), \href{https://www.cs.ubbcluj.ro/~fptac/images/Workshop/Goebel.pdf}{author's text}.
+\bibitem{goebel1973} K. Goebel, On the minimal displacement of points under Lipschitzian mappings, \emph{Pacific J. Math.} \textbf{45} (1973), 151--163, \href{https://msp.org/pjm/1973/45-1/pjm-v45-n1-p14-p.pdf}{publisher's text}.
+\bibitem{casini04} E. Casini, Minimal displacement in Hilbert spaces, \emph{Studia Math.} \textbf{165} (2004), 215--219, \href{https://doi.org/10.4064/sm165-3-2}{doi:10.4064/sm165-3-2}.
+\bibitem{cp17} E. Casini and \L. Piasecki, The minimal displacement and optimal retraction problems in some Banach spaces, \emph{J. Nonlinear Convex Anal.} (2017), \href{https://hdl.handle.net/11383/2062946}{institutional record}.
+\bibitem{kw} T. Komorowski and J. Wo\'{s}ko, A remark on the retracting of a ball onto a sphere in an infinite dimensional Hilbert space, \emph{Math. Scand.} \textbf{67} (1990), 223--226, \href{https://doi.org/10.7146/math.scand.a-12334}{doi:10.7146/math.scand.a-12334}.
+\end{thebibliography}
+\end{document}
+

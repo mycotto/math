@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Schatten norm compression for two rows of diagonal blocks}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the two-row Schatten norm compression inequalities of Audenaert for compatible complex rectangular blocks that are diagonal in common row and column bases. The bounds have constant one, in both directions, for arbitrarily many block columns and the full range $1\le p\le\infty$. The main step proves that $B\mapsto\|B^{\circ 1/p}\|_p^p$ on the nonnegative $2\times N$ matrices is convex for $1\le p\le2$ and concave for $2\le p<\infty$. This addresses the diagonal-block case, not the general block conjecture.
+\end{abstract}
+
+For a matrix $T$, write $\|T\|_p$ for its Schatten $p$ norm and $\|T\|_\infty$ for its operator norm. Write $B^{\circ t}$ for entrywise powers on nonnegative matrices. We prove the arbitrary-column extension of the convexity/concavity lemma discussed in \cite[Section 5]{Aud}. In the two-column diagonal case, see \cite{KN} and \cite[Section 5]{Aud}.
+
+\begin{theorem}
+Let $T=[T_{ij}]_{i=1,2;\,1\le j\le N}$, where $T_{ij}:\mathbb C^{n_j}\to\mathbb C^{m_i}$. Suppose there are orthonormal bases, one for each row space and one for each column space, in which every $T_{ij}$ is rectangular diagonal. Put $C_p(T)=(\|T_{ij}\|_p)_{ij}$. Then
+\[
+\begin{cases}
+\|T\|_p\ge\|C_p(T)\|_p,& 1\le p\le2,\\
+\|T\|_p\le\|C_p(T)\|_p,& 2\le p\le\infty .
+\end{cases}
+\]
+In each range the constant one cannot be improved.
+\end{theorem}
+
+\begin{lemma}
+For $1\le p<\infty$, the function $g_p(B)=\|B^{\circ 1/p}\|_p^p$ on $\mathbb R_+^{2\times N}$ is convex when $1\le p\le2$ and concave when $2\le p<\infty$.
+\end{lemma}
+\begin{proof}
+It suffices to consider $1<p<\infty$, $p\ne2$, since $g_1$ is the trace norm and $g_2(B)=\sum_{ij}B_{ij}$. Let $B(t)$ lie on an affine line in the strictly positive cone, with $C=B^{\circ1/p}$ and $A=CC^\top>0$ at the point of evaluation. Write $c_j=(x_j,y_j)^\top$, $v_j=\dot c_j$, $V=\dot C$, and $X=VC^\top$. Set
+\[
+ q=p/2,\quad s=q-1,\quad \epsilon=\operatorname{sgn}(s),\quad r=|p-2|,\quad
+ m=p-1,\quad H=A^s.
+\]
+Since $\ddot C_{ij}=-m\dot C_{ij}^2/C_{ij}$ and $\dot A=X+X^\top$, differentiating $g_p(B)=\tr A^q$ twice gives
+\[
+ -\epsilon g_p''/p=\sum_j v_j^\top M_jv_j
+ -\tfrac12\langle X+X^\top,\epsilon DH[X+X^\top]\rangle,
+ \qquad
+ M_j=\epsilon\bigl[m\operatorname{diag}((Hc_j)_i/(c_j)_i)-H\bigr],
+ \tag{1}
+\]
+where $DH$ is the derivative of $A\mapsto A^s$ and the pairing is the Frobenius inner product. Indeed $g_p'/p=\sum_j v_j^\top Hc_j$; the symmetric derivative $DH[\dot A]$ pairs with the symmetric part of $X$.
+
+The eigenvalues $\lambda>\mu>0$ of $A$ are distinct because $A_{12}>0$. Let
+\[
+ h=\frac{|\lambda^s-\mu^s|}{\lambda-\mu},\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+The two-point spectral formula gives $\epsilon H_{12}=hA_{12}$, so inspection of the entries yields
+\[
+ M_j=rH+mhA_{12}\frac{(Jc_j)(Jc_j)^\top}{x_jy_j}.
+\]
+The matrix $C^\top A^{-1}C$ is an orthogonal projection, so $VV^\top\succeq XA^{-1}X^\top$. Also $\sum_jx_jy_j=A_{12}$ and $\sum_jv_j^\top Jc_j=X_{21}-X_{12}$. Cauchy--Schwarz therefore gives
+\[
+ \sum_jv_j^\top M_jv_j\ge r\tr(HXA^{-1}X^\top)+mh(X_{21}-X_{12})^2.
+ \tag{2}
+\]
+Both terms on the right can be computed in an orthonormal eigenbasis; the second uses the orthogonal invariance of the squared norm of the skew part.
+
+In that eigenbasis let $u=X_{12}$ and $v=X_{21}$. For symmetric $E$, the diagonal entries of $\epsilon DH[E]$ are $|s|\lambda_i^{s-1}E_{ii}$, and its off-diagonal entry is $hE_{12}$. The first assertion follows by commuting perturbations. The second follows by differentiating orthogonal conjugation: $DH[[K,A]]=[K,H]$ for skew $K$. Substituting (2) into (1), the terms involving $X_{ii}^2$ cancel because $r=2|s|$. For $D_q=(\lambda^q-\mu^q)/(\lambda-\mu)$ this leaves
+\begin{align*}
+ -\epsilon g_p''/p
+ &\ge r\left(\frac{\lambda^s}{\mu}u^2+\frac{\mu^s}{\lambda}v^2\right)
+      +mh(u-v)^2-h(u+v)^2\\
+ &=rD_q\left(\frac{u^2}{\mu}+\frac{v^2}{\lambda}\right)-2phuv.
+\end{align*}
+Here $m-1=\epsilon r$, $m+1=p$, and the coefficient identity follows from
+$\lambda^s+\epsilon h\mu=\mu^s+\epsilon h\lambda=D_q$.
+The last quadratic form is nonnegative as soon as $rD_q/\sqrt{\lambda\mu}\ge ph$. Write $\lambda=\tau e^t$, $\mu=\tau e^{-t}$ with $t>0$, and put $a=|q-1|$. Substitution and cancellation reduce this inequality to
+\[
+ \frac{\sinh(qt)}{q}\ge\frac{\sinh(at)}{a}.
+\]
+It holds because $q\ge a$ for $p\ge1$, and $\sinh(zt)/z=\int_0^t\cosh(zu)\,du$ is increasing on $z\ge0$, interpreted by continuity at zero. This proves the required sign wherever $A>0$ and $B$ has positive entries.
+
+For arbitrary endpoints, add $\delta>0$ to all their entries and append the same two columns $\delta\bigl(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\bigr)$ at both endpoints. The entire enlarged line segment satisfies the positivity and rank assumptions. Its Jensen inequality passes to the limit $\delta\downarrow0$ by continuity, since the two added columns converge to zero and hence do not affect the limiting Schatten norm.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+In the common orthonormal bases, grouping basis vectors by their coordinate index expresses $T$ as an orthogonal direct sum of scalar two-row matrices $Z_k$. If a row or column space has no vector at a given coordinate, insert zeros in the corresponding row or column of $Z_k$; this adds only zero singular values. Let $D_k=|(Z_k)_{ij}|$ entrywise. The two Gram matrices $Z_kZ_k^*$ and $D_kD_k^\top$ have the same diagonal, and the off-diagonal entry of the first has absolute value at most the off-diagonal entry of the second. Thus the eigenvalue pair of the second has the same sum and a weakly larger spread. Concavity of $t^{p/2}$ gives $\|D_k\|_p^p\le\|Z_k\|_p^p$ for $p\le2$, with the inequality reversed for $p\ge2$.
+
+Positive homogeneity of degree one and the lemma make $g_p$ subadditive for $p\le2$, superadditive for $p\ge2$. Since the blocks are diagonal,
+\[
+ \|C_p(T)\|_p^p=g_p\Bigl(\sum_k D_k^{\circ p}\Bigr)
+ \le \sum_k\|D_k\|_p^p
+ \le \sum_k\|Z_k\|_p^p=\|T\|_p^p
+\]
+for $p\le2$, and both inequalities reverse for $p\ge2$. For $p=\infty$, take the limit of the finite-$p$ result. Indeed $C_p(T)$ converges entrywise to $C_\infty(T)$, and $\|C_p(T)\|_\infty\le\|C_p(T)\|_p\le 2^{1/p}\|C_p(T)\|_\infty$. Scalar nonnegative blocks give equality with nonzero norms, proving sharpness.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Aud} K. M. R. Audenaert, On a norm compression inequality for $2\times N$ partitioned block matrices, \emph{Linear Algebra Appl.} \textbf{428} (2008), 781--795. \href{https://arxiv.org/abs/math/0702186}{arXiv:math/0702186}.
+\bibitem{KN} C. King and M. Nathanson, New trace norm inequalities for $2\times2$ blocks of diagonal matrices, \emph{Linear Algebra Appl.} \textbf{389} (2004), 77--93. \href{https://doi.org/10.1016/j.laa.2004.03.006}{doi:10.1016/j.laa.2004.03.006}.
+\end{thebibliography}
+\end{document}

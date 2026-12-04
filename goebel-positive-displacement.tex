@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm}
+\usepackage[margin=0.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\id}{\mathrm{id}}
+\title{Lipschitz Involutions with Positive Minimal Displacement\\ on the Unit Ball of \(C[0,1]\)}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a Lipschitz involution of the entire closed unit ball of
+real \(C[0,1]\), with its usual supremum norm, whose displacement is
+bounded away from zero. This answers the existence question in Goebel's
+Problem~11 and gives a negative answer to the zero-minimal-displacement
+question of Goebel and Takahashi. The obstruction comes from a loop
+that cannot be filled within the fixed set of a smooth disk action.
+The construction also gives free actions of every finite cyclic group
+on the unit ball of \(C_0(\R^2,\R^5)\), with generator Lipschitz constants
+at most \(1+O(1/n)\) at order \(n\).
+\end{abstract}
+
+\section{Introduction}
+For a self-map \(T\) of a nonempty set \(C\) in a Banach space, put
+\(d_C(T)=\inf_{x\in C}\|Tx-x\|\).
+Goebel and Takahashi asked whether every Lipschitz involution on a
+bounded closed convex set has zero minimal displacement
+\cite[Section~4]{GT}. Goebel's Problem~11 asks for a uniformly
+continuous fixed-point-free involution on such a set
+\cite[Section~6]{G}. The following result excludes even approximate
+fixed points on a whole unit ball.
+
+\begin{theorem}\label{main}
+Let \(K\) be an uncountable compact metrizable space and \(B\) the
+closed unit ball of real \(C(K)\) in the supremum norm. There is
+a Lipschitz \(T:B\to B\) with \(T^2=\id_B\) and \(d_B(T)>0\).
+In particular this holds for \(K=[0,1]\).
+\end{theorem}
+We do not determine whether such an involution can have Lipschitz constant \(2\).
+
+\section{A disk action and a filling obstruction}
+Let \(D^m\) be the closed Euclidean unit ball and
+\(S^{m-1}=\partial D^m\). Write \(\T=\R/(2\pi\mathbb Z)\).
+\begin{lemma}\label{disk}
+There is a smooth action of \(\T\) on \(D^5\), free outside its
+common fixed set \(F\). The set \(F\) is a compact neat submanifold
+with nontrivial fundamental group and is a retract of a relative
+open neighborhood \(U\subset D^5\).
+\end{lemma}
+\begin{proof}
+Choose Mazur's smooth compact contractible four-manifold \(W\)
+with connected nonsimply connected boundary \(\Sigma\) \cite{M}.
+Rotate the disk factor in \(W\times D^2\) and round the corner
+\(\Sigma\times S^1\) in the product collar, independently of the
+angle and away from \(W\times\{0\}\). The resulting six-manifold
+\(M\) is contractible. Its boundary \(P\) has fixed set
+\(\Sigma\times\{0\}\) and the action is free at every other point
+\cite{E}.
+
+Before rounding, the two pieces of \(P\) are \(W\times S^1\) and
+\(\Sigma\times D^2\), joined along \(\Sigma\times S^1\). On the
+fundamental group of the intersection the inclusion maps are the
+projections of \(\pi_1(\Sigma)\times\mathbb Z\) onto the two
+factors, in reverse order. Van Kampen gives \(\pi_1(P)=1\);
+Poincar\'e--Lefschetz duality for \(M\) gives that \(P\) has the
+integral homology of \(S^5\). Removing a small open ball from the
+interior of \(M\) gives a simply connected cobordism \(V\) from
+\(S^5\) to \(P\). Excision for \((M,V)\) shows the inner boundary
+inclusion is a homology isomorphism. The outer boundary inclusion
+has the same property: in degree five the two boundary classes
+agree up to sign in \(V\) by the relative fundamental class, and
+all other degrees follow from the homology groups just computed.
+By the simply connected homology form of Whitehead's theorem, the
+inclusions are homotopy equivalences. The smooth \(h\)-cobordism
+theorem \cite{S}, applied in dimension six, gives \(P\cong S^5\)
+diffeomorphically.
+
+At a point of \(\Sigma\times\{0\}\), an invariant Riemannian metric
+provides a small equivariant exponential ball in \(P\), whose
+tangent fixed subspace is three dimensional. Remove its interior.
+The complement in the standard \(S^5\) is a standard \(D^5\):
+in a chart centered at the ball's image the parametrization
+\(\varphi\) can be isotoped to its differential through
+\(u\mapsto t^{-1}\varphi(tu)\), extending smoothly at \(t=0\),
+and the linear image isotoped to a round ball. The whole isotopy
+stays in the chart for a sufficiently small ball, and extends to
+the ambient sphere. The remaining fixed set is \(\Sigma\) with
+an open three-ball removed. Its fundamental group is
+\(\pi_1(\Sigma)\), by van Kampen along \(S^2\). The local linear
+model shows neatness at the new boundary, and hence a tubular
+neighborhood gives the required relative retraction.
+\end{proof}
+
+Let \(\sigma_\theta\) denote this disk action. By pushing off the
+boundary along a collar in \(F\), choose a loop
+\(g:S^1\to F\cap\operatorname{int}(D^5)\) that is not null-homotopic
+in \(F\). The space of fillings
+\[
+ \mathcal C_g=\{f\in C(D^2,\R^5): f(D^2)\subset D^5,\ f|_{S^1}=g\}
+\]
+is bounded, closed, and convex in the supremum norm. It is nonempty
+since \(a(t\zeta)=t g(\zeta)\), \(a(0)=0\), is a filling with
+\(r=\|a\|_\infty<1\). Composition \(P_\theta f=\sigma_\theta\circ f\)
+defines a Lipschitz action on \(\mathcal C_g\). Every filling must
+meet \(E=D^5\setminus U\), or else composing with the retraction
+would fill \(g\) within \(F\). Since \(E\) is compact and disjoint
+from the fixed set, for \(\theta\ne0\) in \(\T\) we get the uniform bound
+\begin{equation}\label{gap}
+ \|P_\theta f-f\|_\infty\ge \min_{y\in E}|\sigma_\theta(y)-y|>0 .
+\end{equation}
+
+\section{Conjugacy to the full unit ball}
+Identify \(X=C_0(\R^2,\R^5)\) isometrically with the continuous
+functions on \(D^2\) vanishing on \(S^1\), using
+\(\operatorname{int}(D^2)\cong\R^2\) and the Euclidean norm in the range.
+For \(|c|\le r\) put
+\[
+ s=\sqrt{1-|c|^2},\qquad B_c=sI+\frac{cc^{\mathsf T}}{1+s},
+ \qquad h_c(v)=\frac{c+B_cv}{1+\langle c,v\rangle}.
+\]
+Using \(B_c c=c\) and \(B_c^2=s^2I+cc^{\mathsf T}\), substitution gives
+\[
+ 1-|h_c(v)|^2=\frac{s^2(1-|v|^2)}{(1+\langle c,v\rangle)^2},
+ \qquad h_{-c}\circ h_c(v)=v .
+\]
+Thus \(h_c:D^5\to D^5\) is a diffeomorphism and \(h_c(0)=c\).
+Both \(h_c\) and \(h_{-c}\) have Lipschitz constants at most some
+\(M_0<\infty\), uniformly in \(c\), by smoothness and compactness
+(the denominator is at least \(1-r\)).
+Then \(Ju(z)=h_{a(z)}(u(z))\) is a bi-Lipschitz bijection
+from \(B_X\) onto \(\mathcal C_g\), with inverse
+\(f\mapsto[z\mapsto h_{-a(z)}(f(z))]\). The boundary conditions for
+both maps follow from \(a|_{S^1}=g\) and \(h_c(0)=c\).
+By \eqref{gap}, \(T_\theta=J^{-1}P_\theta J\) is an action on \(B_X\)
+with
+\begin{equation}\label{xgap}
+ d_{B_X}(T_\theta)\ge M_0^{-1}\min_{y\in E}|\sigma_\theta(y)-y|.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In \(Y=X\oplus_\infty\R^5\) the unit ball is a product, so extending
+\(T_\pi\) on \(B_X\) by the identity on the second factor preserves
+positive minimal displacement. The space \(Y\) is linearly isomorphic
+to \(C(K_0)\), where \(K_0\) is the disjoint union of five copies
+of \(S^2\). On the \(i\)-th one-point compactification of \(\R^2\),
+the function associated to \((x,w)\) is \(x_i+w_i\), with value
+\(w_i\) at infinity. Evaluating at these points gives the inverse
+construction. Both maps are bounded by equivalence of finite-dimensional
+norms. Milutin's theorem \cite[Section~2]{R} gives a bounded linear
+isomorphism \(L:Y\to C(K)\).
+
+For unit balls use the radial bijection
+\(R(0)=0,\ R(y)=\|y\|Ly/\|Ly\|\) for \(y\ne0\), with inverse given
+by the same formula for \(L^{-1}\). For nonzero \(u,v\),
+\[
+ \left\|\frac{u}{\|u\|}-\frac{v}{\|v\|}\right\|
+ \le \frac{2\|u-v\|}{\max(\|u\|,\|v\|)} .
+\]
+Splitting off the radial difference and using the smaller radius
+for the angular term gives
+\[\Lip R,\Lip R^{-1}\le 1+2\|L\|\|L^{-1}\|.\]
+Conjugating the extended half-turn by \(R\) yields the desired
+Lipschitz involution of the entire scalar unit ball, with positive
+minimal displacement by \eqref{xgap} and the inverse Lipschitz bound.
+\end{proof}
+
+\section{Finite periods}
+\begin{corollary}
+There are constants \(b>0\) and \(A<\infty\) such that for \(0<|\theta|\le\pi\)
+the above action on \(B_X\) satisfies
+\(d_{B_X}(T_\theta)\ge b|\theta|\) and \(\Lip(T_\theta)\le1+A|\theta|\).
+Thus \(T_{2\pi/n}\) has exact period \(n\) at every point of \(B_X\)
+for each \(n\ge2\).
+\end{corollary}
+\begin{proof}
+The infinitesimal generator \(V(y)=\partial_\theta\sigma_\theta(y)|_{\theta=0}\)
+cannot vanish on \(E\), since uniqueness of its flow would make a
+zero a fixed point. The quotients
+\((\sigma_\theta(y)-y)/\theta\) converge uniformly to \(V(y)\) on
+\(E\). This and compactness give a positive linear lower bound
+near zero; away from zero up to \(|\theta|=\pi\), the same bound
+follows from freeness and compactness. Apply \eqref{xgap}.
+For the upper bound, write
+\(\Phi(\theta,c,v)=h_{-c}(\sigma_\theta(h_c(v)))\).
+Since \(D_v\Phi(0,c,v)=I\) and the mixed derivative
+\(\partial_\theta D_v\Phi\) is uniformly bounded on the compact
+parameter domain, integration in \(\theta\) gives
+\(\|D_v\Phi-I\|\le A|\theta|\). Integration on line segments in
+\(D^5\) and then the supremum over \(z\) give the claimed Lipschitz
+bound for \(T_\theta\). All nonidentity powers through \(n-1\)
+have positive minimal displacement. Therefore each orbit of the generator has length \(n\).
+\end{proof}
+
+In Goebel's notation, Theorem~7 of \cite{G} and the preceding
+corollary give
+\(1<\gamma_n(0)\le1+2\pi A/n\), answering the finiteness part of
+Problem~12 and giving \(\gamma_n(0)\to1\). The near-isometric
+bound here is on the \(X\)-ball, not on the scalar \(C[0,1]\)-ball
+after radial conjugacy.
+
+\begin{thebibliography}{9}
+\bibitem{GT} K.~Goebel and W.~Takahashi, A note on mappings with
+nonexpansive square, \emph{Ann. Univ. Mariae Curie-Sk{\l}odowska Sect.~A}
+\textbf{58} (2004), 59--67.
+\href{https://bc.umcs.pl/Content/22083/PDF/czas4050_58_2004_6.pdf}{Article}.
+\bibitem{G} K.~Goebel, Remarks on some problems in metric fixed point
+theory, workshop manuscript, 2012.
+\href{https://www.cs.ubbcluj.ro/~fptac/images/Workshop/Goebel.pdf}{Manuscript}.
+\bibitem{M} B.~Mazur, A note on some contractible 4-manifolds,
+\emph{Ann. of Math.} (2) \textbf{73} (1961), 221--228.
+\href{https://doi.org/10.2307/1970288}{DOI}.
+\bibitem{E} A.~Edmonds, Fixed component of an \(S^1\) action on
+\(S^n\), MathOverflow answer, 2013.
+\href{https://mathoverflow.net/a/140692}{Answer}.
+\bibitem{S} S.~Smale, On the structure of manifolds,
+\emph{Amer. J. Math.} \textbf{84} (1962), 387--399.
+\bibitem{R} H.~P.~Rosenthal, The Banach spaces \(C(K)\), in
+\emph{Handbook of the Geometry of Banach Spaces}, Vol.~2,
+North-Holland, 2003, pp.~1547--1602.
+\href{https://web.ma.utexas.edu/users/rosenthl/pdf-papers/92.pdf}{Chapter}.
+\end{thebibliography}
+\end{document}
