@@ -1,0 +1,17 @@
+# Related Conjectures and Scope Notes
+
+This index separates special cases, reductions and neighboring questions from complete statements. “Not established here” describes the linked work, not the literature as a whole.
+
+| Topic | Repository evidence | Scope note |
+| --- | --- | --- |
+| Gaussian Gabor optimization | [Double-endpoint preprint](../Gaussian_Gabor_Hexagonal_Optimality.pdf) · [density 3](../Gaussian_Gabor_Density_Three.pdf) · [density 4/3](../Gabor_Density_Four_Thirds.pdf) · [Lean shell count](../lean/HexagonalShell.lean) | Optimizing the ratio and separately optimizing both endpoints are different claims. The separate Landau problem on schlicht disks is not resolved by this Gabor preprint. |
+| Audenaert norm compression | [Trace norm p = 1](../24771247-audenaert-trace-norm-endpoint.pdf) · [Lean project](../lean/Audenaert_TraceNorm_Endpoint_Lean4331.zip) · [diagonal-block manuscript](../AudenaertDiagonalBlockCompression.pdf) | An endpoint or a diagonal-block family is not the unrestricted all-p statement for arbitrary blocks. |
+| Goebel–Kirk and fixed points | [Hilbert threshold](../24769992-sharp-hilbert-space-fixed-point-threshold.pdf) · [c₀ two thresholds](../24790005-goebel-c0-thresholds.pdf) · [positive displacement](../goebel-positive-displacement.pdf) | Distinguish the underlying space, the uniform bound on iterates and the endpoint examples. The c₀ case is not a threshold for all Banach spaces. |
+| Gasull 12, 24 and 26 | [Period convexity](../24725134.pdf) · [four-step Poncelet family](../lean/Poncelet_Cubic_FourStep_Lean_4.33.1.zip) · [cubic cube moments](../lean/CubicCubeMoments-Lean-4.33.1.zip) · [univariate moments](../24725553.pdf) | Missing-degree range, a cubic example family, degree at most three and a one-dimensional unweighted variant, respectively. |
+| Gaussian polynomial stability | [Continuous time](../24725055.pdf) · [discrete time](../24724965.pdf) | The distributions and conclusions differ. A monotonicity or asymptotic result in one regime does not transfer automatically. |
+| Graph metrics and Banach–Mazur distance | [GNRS for K₃,₃](../24776572-gnrs-k33-l1.pdf) · [five-dimensional Banach–Mazur estimate](../24772358-five-dimensional-banach-mazur-distance.pdf) · [Lean project](../lean/Banach_Mazur_5_Lean4331.zip) | A particular graph, not general GNRS; an upper bound, not the exact distance. |
+| Yang–Mills in 2+1 dimensions | [Conditional proof and remaining steps](../24424455-ym-proof.pdf) · [conditional resampling](../24468943-ym2.pdf) | These are not completed continuum mass-gap proofs. |
+| Fröberg and Tingley | [Degree bounds](../24375612-froberg.pdf) · [strictly convex spaces with a nonsmooth point](../23094991-a-proof-of-tingley-s-conjecture-for-finite-dimensional-real-strictly-convex-spaces-wi.pdf) | Keep the degree and norm hypotheses; no unrestricted statement follows from these records. |
+| Plane-branch Bernoulli moments | [Manuscript](../Bernoulli_Moments_of_Plane_Branches.pdf) · [centered sine sum in Lean](../lean/CenteredRectangle.lean) | The Lean file checks the finite-sum identity, not the full spectral-moment theorem. |
+
+See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
