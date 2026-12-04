@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\G}{\Gamma}
+\newcommand{\R}{\mathcal R}
+\title{Bernoulli Moments at the Actual Spectral Width of a Plane Branch}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the strong Br\'elivet--Hertling Bernoulli-moment inequalities for
+every irreducible complex plane curve singularity. A rectangular-lattice
+decomposition of the Puiseux spectrum yields a coefficientwise proof at
+the actual spectral width. All signed moments of positive order are strictly
+positive if there are at least two Puiseux pairs. For one Puiseux pair only
+the variance correction vanishes. We also give an explicit positive
+decomposition of the fourth moment for two Puiseux pairs.
+\end{abstract}
+
+\section{Statement}
+Let \(f\) define a reduced, singular complex plane branch. Write \(\mu\)
+for its Milnor number, \(\alpha_1\le\cdots\le\alpha_\mu\) for its spectral
+numbers in the convention \(\alpha_{\mu+1-j}=-\alpha_j\), and
+\(w=\alpha_\mu-\alpha_1\). For \(k\ge0\) put
+\(V_{2k}=\sum_j\alpha_j^{2k}\), with \(V_0=\mu\). The Bernoulli moments
+\(\G_{2k}(f;v)\) are defined by
+\begin{equation}\label{def}
+ \left(\frac{t/2}{\sinh(t/2)}\right)^v\sum_{j=1}^\mu e^{t\alpha_j}
+   =\sum_{k\ge0}\G_{2k}(f;v)\frac{t^{2k}}{(2k)!}.
+\end{equation}
+The power is defined by the formal logarithm at constant term one.
+Br\'elivet and Hertling's strong conjecture asks for
+\((-1)^k\G_{2k}(f;w)\ge0\) for isolated hypersurface singularities
+\cite[Conjecture~1.3(S)]{BH}. They proved their weak variant at \(v=2\)
+for all plane branches, and their strong one for quasihomogeneous
+singularities \cite[Theorems~6.1 and 1.4(a)]{BH}. The variance inequality for
+plane branches was proved by Saito \cite{Saito}. The strong spectral-genus
+inequality in \cite[Theorem~5.3]{EF} is a different inequality: it concerns
+a sum of small exponents, rather than the coefficients in \eqref{def}.
+
+\begin{theorem}\label{thm:main}
+Let \(g\ge1\) be the number of Puiseux pairs of a singular plane branch
+\(f\). For every integer \(k\ge1\),
+\[
+ (-1)^k\G_{2k}(f;w)\ge0.
+\]
+If \(g\ge2\) every inequality is strict; if \(g=1\) equality occurs
+exactly at \(k=1\).
+\end{theorem}
+
+\section{The spectrum as a difference of rectangular sums}
+Use Saito's incremental Puiseux notation \((k_i,n_i)\)
+\cite[(1.4), (1.5.2) and (2.1)]{Saito}. Thus \(k_1>n_1\ge2\),
+\(k_i>0\), \(n_i\ge2\) and \(\gcd(k_i,n_i)=1\). Set
+\[
+ b_1=k_1,\qquad b_{i+1}=n_i n_{i+1}b_i+k_{i+1},\qquad
+ e_i=\prod_{j=i+1}^g n_j\quad(0\le i\le g).
+\]
+In particular \(e_g=1\), \(e_{i-1}=n_i e_i\), and
+\(\gcd(n_i,b_i)=1\). Set \(\beta_j=\alpha_j+1\). For integers
+\(a,b\ge1\) write
+\[
+ G_{a,b}(T)=\sum_{u=1}^{a-1}\sum_{v=1}^{b-1}T^{u/a+v/b}.
+\]
+For the \(i\)-th pair put \((a,b,c)=(n_i,b_i,e_i)\). Saito's formula
+gives its exponents below one as the multiset
+\begin{equation}\label{eq:saito}
+ \left\{\frac{u/a+v/b+r}{c}:
+ u,v\in\mathbb Z_{>0},\ u/a+v/b<1,\quad r=0,\ldots,c-1\right\}.
+\end{equation}
+The remaining exponents are their reflections about one; exponent one
+does not occur for a plane branch \cite[\S4.3]{Saito}.
+
+\begin{lemma}\label{lem:rectangle}
+The contribution of \eqref{eq:saito} and its reflection is
+\(G_{ac,bc}-G_{c,abc}\).
+\end{lemma}
+\begin{proof}
+For \(1\le m\le abc\), write \(m=rab+s\) with \(1\le s\le ab\), and
+let \(N(m)\) count positive integer solutions of \(bu+av=m\).
+One has \(N(m+ab)=N(m)+1\): translation by \(a\) in the first
+coordinate accounts for all solutions with that coordinate greater
+than \(a\), and there is one other solution because \(b\) is invertible
+modulo \(a\) and the resulting second coordinate is positive.
+Hence \(N(m)=r+N(s)\). At exponent \(m/(abc)\) the coefficient of
+\(G_{ac,bc}\) is \(N(m)\), since \(m\le abc\) forces the two upper
+bounds on the coordinates. The second rectangle counts positive
+solutions of \(abj+\ell=m\) with \(j<c,\ell<abc\); these correspond
+to \(j=1,\ldots,r\). Subtracting gives \(N(s)\), exactly the
+multiplicity in \eqref{eq:saito}. If \(s=ab\) the multiplicity is zero
+by coprimality. Both rectangles are symmetric about exponent one,
+so the equality holds also above one.
+\end{proof}
+
+Put \(P=e_0\), \(Q=b_1e_1\), and for \(i<g\) put
+\(A_i=n_i b_i e_i\), \(B_i=b_{i+1}e_{i+1}\). By regrouping the
+preceding lemma,
+\begin{equation}\label{eq:decomp}
+ \sum_j T^{\beta_j} =
+ G_{P,Q}(T)+\sum_{i=1}^{g-1}\bigl(G_{e_i,B_i}(T)-G_{e_i,A_i}(T)\bigr),
+ \qquad B_i-A_i=k_{i+1}e_{i+1}>0.
+\end{equation}
+The rectangular expression is consistent with the spectrum formula
+in \cite[\S6]{BH}. The least exponent in the first pair is
+\(s_0=P^{-1}+Q^{-1}<e_1^{-1}\); for \(i\ge2\) one has
+\(b_i>n_{i-1}n_i b_{i-1}\) and the least exponent is
+\(1/(n_i e_i)+1/(b_i e_i)>1/e_{i-1}\ge1/e_1\).
+Consequently \(w=2-2s_0\).
+
+\section{Coefficientwise positivity at the actual width}
+Let \(\R(x)=x/\sin x\) and
+\[
+ S_m(x)=\sum_{u=1}^{m-1}e^{2ix(u/m-1/2)}
+       =\frac{\sin((1-1/m)x)}{\sin(x/m)}\quad(m\ge2),\qquad S_1=0.
+\]
+Putting \(t=2ix\) in \eqref{def}, a centered rectangle contributes a
+product \(S_a S_b\); the signed moment is \((2k)!/4^k\) times the
+coefficient of \(x^{2k}\). Euler's sine product \cite[(4.22.1)]{DLMF}
+gives \(\log\R(x)=\sum_{j\ge1}c_jx^{2j}\), with
+\(c_j=\zeta(2j)/(j\pi^{2j})>0\).
+For \(m\ge2\) put \(a=1-1/m\) and \(b=1/m\). Then
+\begin{equation}\label{eq:log}
+ \log\frac{S_m(x)\R(x)^v}{m-1}
+   =\sum_{j\ge1}c_j(v-a^{2j}+b^{2j})x^{2j}.
+\end{equation}
+Indeed, the sine quotient divided by \(m-1=a/b\) is
+\(\R(bx)/\R(ax)\). As \(a+b=1\),
+\((a^l-b^l)-(a^{l+1}-b^{l+1})=ab(a^{l-1}-b^{l-1})\)
+for \(l\ge1\). Thus \(a^{2j}-b^{2j}\le 1-2/m\).
+If \(v\ge1-2/m\), exponentiating \eqref{eq:log} gives
+nonnegative even coefficients and positive constant term. At
+equality the quadratic coefficient vanishes, and when \(m>2\)
+all coefficients of even degree at least four are positive.
+
+For \(B>A\) the identity \(S_m=\sin x\cot(x/m)-\cos x\) yields
+\begin{align}
+ \R^w S_d(S_B-S_A)&=(S_d\R^{w-1})D_{A,B}(x),\\
+ D_{A,B}(x)&=x\bigl(\cot(x/B)-\cot(x/A)\bigr)\notag\\
+ &=B-A+\sum_{j\ge1}2jc_j(A^{1-2j}-B^{1-2j})x^{2j}.\label{eq:D}
+\end{align}
+All coefficients displayed in \eqref{eq:D} are positive. For a
+difference term in \eqref{eq:decomp}, \(d=e_i\ge2\) and
+\(s_0<1/e_1\le1/d\), so \(w-1>1-2/d\). The first factor therefore
+has nonnegative coefficients and positive constant term. Each
+difference term contributes strictly positively to every even degree.
+
+The first rectangle factors as
+\((S_P\R^{1-2/P})(S_Q\R^{1-2/Q})\). By \eqref{eq:log} it has
+zero quadratic coefficient and positive even coefficients of
+degree at least four, since \(Q>2\). This proves Theorem~\ref{thm:main}.
+Keeping only the constant term of \(S_{e_i}\R^{w-1}\) in each
+difference gives the explicit lower bound
+\begin{equation}\label{eq:bound}
+ (-1)^k\G_{2k}(f;w)\ge
+ \frac{(2k)!}{4^k}\,2kc_k\sum_{i=1}^{g-1}(e_i-1)
+                    (A_i^{1-2k}-B_i^{1-2k}) .
+\end{equation}
+
+\section{Fourth moment for two Puiseux pairs}
+Write the pairs as \((q,p),(h,n)\) in the same convention. Then
+\(P=pn\), \(Q=qn\), \(A=pqn\), \(B=A+h\). Put
+\[
+ H(u)=2u(1-u)(1-2u),\quad \delta=w-2+2/n>0,\qquad
+ C=\frac{\delta^2}{48}+\frac{\delta+H(1/n)}{120}.
+\]
+Expanding \eqref{def} and extracting degree four from
+\eqref{eq:log}--\eqref{eq:D} gives
+\begin{align}
+ \G_4(f;w)
+ &=V_4-\frac w2 V_2+\mu\left(\frac w{120}+\frac{w^2}{48}\right)\notag\\
+ &=\frac{(P-1)(Q-1)}{120}\bigl(H(1/P)+H(1/Q)\bigr)\notag\\
+ &\quad+(n-1)\left[
+  (B-A)C+\frac\delta{12}(A^{-1}-B^{-1})
+       +\frac{A^{-3}-B^{-3}}{30}\right].\label{eq:four}
+\end{align}
+For the computation use \(c_1=1/6\), \(c_2=1/180\) and
+\(H(u)=1-2u-(1-u)^4+u^4\). The quadratic and quartic coefficients
+of \(S_n\R^{w-1}/(n-1)\) are \(\delta/6\) and
+\(\delta^2/72+(\delta+H(1/n))/180\), respectively. Multiplication
+by \eqref{eq:D} and conversion by \(4!/4^2=3/2\) gives
+\eqref{eq:four}. In particular
+\(\G_4(f;w)\ge(n-1)(A^{-3}-B^{-3})/30>0\).
+
+For example, \((q,p)=(3,2)\) and \((h,n)=(1,2)\) have
+\((P,Q,A,B)=(4,6,12,13)\). The exponents below one are
+\(5/12,11/12\) and \((13+2j)/26\) for \(1\le j\le6\), with
+the remaining exponents obtained by reflection. The resulting
+values are \(\mu=16\), \(w=7/6\), \(V_2=721/468\),
+\(V_4=3850357/11389248\) and \(\G_4=2770229/56946240\).
+
+\begin{thebibliography}{9}
+\bibitem{BH} T. Br\'elivet and C. Hertling. Bernoulli moments of spectral
+numbers and Hodge numbers. \emph{J. Singul.} 20 (2020), 205--231.
+\href{https://doi.org/10.5427/jsing.2020.20i}{doi:10.5427/jsing.2020.20i}.
+\bibitem{Saito} M. Saito. Exponents of an irreducible plane curve singularity
+(2000). \href{https://arxiv.org/abs/math/0009133v2}{arXiv:math/0009133v2}.
+\bibitem{EF} D. Eriksson and G. Freixas i Montplet. The spectral genus of
+an isolated hypersurface singularity and its relation to the Milnor number
+and analytic torsion. \emph{Doc. Math.}
+\href{https://doi.org/10.4171/DM/1013}{doi:10.4171/DM/1013}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/4.22.E1}{\S4.22, Eq. (4.22.1)}.
+\end{thebibliography}
+\end{document}
