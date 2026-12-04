@@ -46,6 +46,8 @@ Follow the pinned toolchain and instructions in each archive. Recent standalone 
 
 ### Harmonic analysis and plane branches
 
+- [`GaborIndexThree.lean`](GaborIndexThree.lean) — index-three lattice parametrization and exact quadratic-form scaling.
+- [`BernoulliPowerDifference.lean`](BernoulliPowerDifference.lean) — real power-difference bound and strict form.
 - [`HexagonalShell.lean`](HexagonalShell.lean)
 - [`CenteredRectangle.lean`](CenteredRectangle.lean)
 
