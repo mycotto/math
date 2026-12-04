@@ -1,6 +1,100 @@
-# Lean-Verified Mathematics
+# Lean Formalization Index
 
-The results below were independently compiled and kernel-checked with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. No proof obligations are left unfilled and no extra axioms are assumed. Only the result named in each row is claimed.
+The formal statement in each file defines its scope. A formalized lemma or endpoint does not verify a whole manuscript. Existing file paths are unchanged, including local imports and links.
+
+[Complete conjectures](../solved-conjectures/) · [Related problems](../related-problems/) · [James theorem index](JamesLeanIndex.md) · [Brownian exit time](mo-91179/)
+
+## Reproducing a check
+
+Follow the pinned toolchain and instructions in each archive. Recent standalone proofs use Lean `4.33.1` with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. In the corresponding project, use `lake env lean /path/to/File.lean`; build local imports first when needed. Audit the exact declaration with `#print axioms`.
+
+## Files by topic
+
+### Dynamics and recurrences
+
+- [`A085928.lean`](A085928.lean)
+- [`ACL12_Conjecture_12_1_Lean4331.zip`](ACL12_Conjecture_12_1_Lean4331.zip)
+- [`ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip`](ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip)
+- [`DKK_Conjecture_1_4_Lean4331.zip`](DKK_Conjecture_1_4_Lean4331.zip)
+- [`Dement.lean`](Dement.lean)
+- [`RecurrenceThreshold_Lean4_33_1.zip`](RecurrenceThreshold_Lean4_33_1.zip)
+- [`mycotto_acl_11_1.lean`](mycotto_acl_11_1.lean)
+- [`mycotto_acl_16_1.lean`](mycotto_acl_16_1.lean)
+- [`mycotto_acl_2_3.lean`](mycotto_acl_2_3.lean)
+- [`mycotto_acl_4_3_14_1.lean`](mycotto_acl_4_3_14_1.lean)
+
+### Functional analysis and operator theory
+
+- [`Audenaert_TraceNorm_Endpoint_Lean4331.zip`](Audenaert_TraceNorm_Endpoint_Lean4331.zip)
+- [`Ball_Markov_Duality_Lean4331.zip`](Ball_Markov_Duality_Lean4331.zip)
+- [`Banach_Mazur_5_Lean4331.zip`](Banach_Mazur_5_Lean4331.zip)
+- [`BinomialTV.lean`](BinomialTV.lean)
+- [`Gluck25.lean`](Gluck25.lean)
+- [`GoebelBallInverse.lean`](GoebelBallInverse.lean)
+- [`GoebelBallNorm.lean`](GoebelBallNorm.lean)
+- [`GoebelC0_ThresholdSeparation_Lean4331.zip`](GoebelC0_ThresholdSeparation_Lean4331.zip)
+- [`GoebelKirk_Theorem1_Lean4331.zip`](GoebelKirk_Theorem1_Lean4331.zip)
+- [`GoebelScalarUpperBound.lean`](GoebelScalarUpperBound.lean)
+- [`GramEntryBound.lean`](GramEntryBound.lean)
+- [`HilbertAffineMultiplierMoments.lean`](HilbertAffineMultiplierMoments.lean)
+- [`Hilbert_Hemisphere_Retraction_Lean4331.zip`](Hilbert_Hemisphere_Retraction_Lean4331.zip)
+- [`InvolutionMidpointDisplacement.lean`](InvolutionMidpointDisplacement.lean)
+- [`Nehari_Theorem1_Lean4331.zip`](Nehari_Theorem1_Lean4331.zip)
+- [`QuasinilpotentEnvelope.lean`](QuasinilpotentEnvelope.lean)
+- [`SinhRatioMonotone.lean`](SinhRatioMonotone.lean)
+- [`TwoPointConcavity.lean`](TwoPointConcavity.lean)
+
+### Harmonic analysis and plane branches
+
+- [`HexagonalShell.lean`](HexagonalShell.lean)
+- [`CenteredRectangle.lean`](CenteredRectangle.lean)
+
+### Geometry, probability and graph theory
+
+- [`Finch_Ellipse_2to1_Lean4331.zip`](Finch_Ellipse_2to1_Lean4331.zip)
+- [`Finch_Square_Distance_Energy_Lean4331.zip`](Finch_Square_Distance_Energy_Lean4331.zip)
+- [`FourBall_OpenProjection_Lean4331.zip`](FourBall_OpenProjection_Lean4331.zip)
+- [`GNRSCore.lean`](GNRSCore.lean)
+- [`Poncelet_Cubic_FourStep_Lean_4.33.1.zip`](Poncelet_Cubic_FourStep_Lean_4.33.1.zip)
+- [`SharedRounding.lean`](SharedRounding.lean)
+- [`SphereAngle.lean`](SphereAngle.lean)
+- [`Tree_Hitting_Time_Lean4331_verified.zip`](Tree_Hitting_Time_Lean4331_verified.zip)
+
+### Algebra, combinatorics and polynomial problems
+
+- [`ConeRetractionCoefficient.lean`](ConeRetractionCoefficient.lean)
+- [`CubicCubeMoments-Lean-4.33.1.zip`](CubicCubeMoments-Lean-4.33.1.zip)
+- [`Fiore_Nasr_Stone_5_13_Lean_verified.zip`](Fiore_Nasr_Stone_5_13_Lean_verified.zip)
+- [`Gasull12_Period_Convexity_Lean4331.zip`](Gasull12_Period_Convexity_Lean4331.zip)
+- [`Gasull29_Lean4.33.1_verified.zip`](Gasull29_Lean4.33.1_verified.zip)
+- [`mycotto_dice_6_8.lean`](mycotto_dice_6_8.lean)
+- [`mycotto_f2_reversibility.lean`](mycotto_f2_reversibility.lean)
+- [`pazzis_f3_lean4331_source.zip`](pazzis_f3_lean4331_source.zip)
+- [`univariate-complex-moments.zip`](univariate-complex-moments.zip)
+
+### James space lemmas
+
+- [`JamesDiagonalFixedCoordinate.lean`](JamesDiagonalFixedCoordinate.lean)
+- [`JamesDiagonalIterate.lean`](JamesDiagonalIterate.lean)
+- [`JamesDiagonalOrderInterval.lean`](JamesDiagonalOrderInterval.lean)
+- [`JamesDiagonalTendstoZero.lean`](JamesDiagonalTendstoZero.lean)
+- [`JamesMonotoneVariation.lean`](JamesMonotoneVariation.lean)
+- [`JamesRemoveMiddle.lean`](JamesRemoveMiddle.lean)
+- [`JamesTailSupAntitone.lean`](JamesTailSupAntitone.lean)
+- [`JamesTailSupDrop.lean`](JamesTailSupDrop.lean)
+- [`JamesTailSupPosAttained.lean`](JamesTailSupPosAttained.lean)
+- [`JamesTailSupRetraction.lean`](JamesTailSupRetraction.lean)
+- [`JamesTailSupStability.lean`](JamesTailSupStability.lean)
+- [`JamesTelescopingWeights.lean`](JamesTelescopingWeights.lean)
+
+### Dedicated project and cross-reference
+
+- [Brownian square exit time: scope and source](mo-91179/)
+- [Kolmogorov-width counterexample (MO 233102)](../mo-233102.lean)
+
+## Original problem-to-proof index
+
+`0df444a360eaa60ab8c11dca51a86af692955474`. No proof obligations are left unfilled and no extra axioms are assumed. Only the result named in each row is claimed.
 
 | Verified result | Original problem | Lean source |
 | --- | --- | --- |
