@@ -1,6 +1,28 @@
 # Mathematics Research Archive
 
-Archive of public Zenodo manuscripts curated by `mycotto`. Titles are shown in English for browsing; follow each DOI for the original title, citation, and license. Archived files are copied verbatim, and listing a manuscript does not change its publication or proof status.
+A research archive curated by `mycotto`, with manuscripts, reproducibility materials and Lean formalizations. Read each entry for the exact statement and its verification status.
+
+## Start here
+
+| Section | What you will find |
+| --- | --- |
+| [Complete conjectures and counterexamples](solved-conjectures/) | Original problems, exact scope and evidence; complete preprint claims are labeled separately. |
+| [Related problems and scope notes](related-problems/) | Special cases, reductions, nearby questions and limitations. |
+| [Lean formalizations](lean/) | Proof files by subject, build instructions and the original problem-to-proof table. |
+| [Preliminary work](preliminary/) | Partial and exploratory results. |
+| [Archive manifest](manifest.json) | Machine-readable DOI and file metadata. |
+
+## Recent highlights
+
+- [Hexagonal optimality of both Gaussian Gabor frame bounds at every density](Gaussian_Gabor_Hexagonal_Optimality.pdf) · [LaTeX and certificates](Gaussian_Gabor_Hexagonal_Optimality_Sources.zip): public computer-assisted preprint.
+- [Sharp Hilbert-space fixed-point threshold](24769992-sharp-hilbert-space-fixed-point-threshold.pdf) · [Lean project for Theorem 1](lean/GoebelKirk_Theorem1_Lean4331.zip).
+- [Mean exit time of correlated Brownian motion from a square](24735884-an-explicit-series-for-the-mean-exit-time-of-correlated-brownian-motion-from-a-square.pdf) · [formalization scope and source](lean/mo-91179/).
+
+## DOI archive
+
+Titles are shown in English for browsing. Follow each DOI for the original citation, version and license. Existing paper and Lean paths are retained. An index entry does not imply external peer review or priority.
+
+original title, citation, and license. Archived files are copied verbatim, and listing a manuscript does not change its publication or proof status.
 
 [Browse Lean formalizations](lean/)
 
