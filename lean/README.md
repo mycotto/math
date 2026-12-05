@@ -191,3 +191,5 @@ These modules passed the pinned Lean compiler and standard-only axiom audit with
 - [Interval variance deficit and nearest-endpoint distance](HertlingIntervalEndpointDistance.lean), for finite real lists in a nondegenerate interval; not a proof of a spectral conjecture.
 
 These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, after the dependencies listed in [the previous build notes](VerifiedFollowup-2026-12-05.md). All targeted declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. Any source header noting a pending build refers to the original draft, not this independent check.
+
+- [Sharp Audenaert p=4 mixed-product control](AudenaertP4GramExcessSharp.lean): improves the previous coefficient from 1/2 to 1/3 for each of the three individual Frobenius-square bounds. Includes the real-linear completed-square identity and exact 1-by-1 sharpness witnesses. Compiled with Lean 4.33.1 and the pinned Mathlib revision above; all nine audited declarations use only standard axioms. Build after `AudenaertP4GramExcessControl`.
