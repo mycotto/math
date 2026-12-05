@@ -154,3 +154,12 @@ These standalone files passed compilation and an axiom audit with the pinned ver
 - [`YomdinCubeBound.lean`](YomdinCubeBound.lean) — Actual real power-series cube coefficient lower bound from the positive-degree hypotheses.
 - [`YomdinFiniteCertificate.lean`](YomdinFiniteCertificate.lean) — Explicit truncation threshold and finite positivity test conditional on the known coefficient error bound.
 - [`YomdinTransferBounds.lean`](YomdinTransferBounds.lean) — Two error estimates and eight exact rational certificates for the transfer arithmetic.
+
+## Verified additions: 2026-12-05
+
+These standalone sources passed Lean 4.33.1 with the Mathlib revision above. Their exact declarations were checked with `#print axioms` (standard axioms only; no `sorryAx`). Original authoring-environment notes in some source headers predate this independent build.
+
+- [Audenaert p=3 PSD diagonal compression](AudenaertP3DiagonalCompression.lean), including the cubic block trace formula and nonnegativity of the mixed traces. This is not a general Schatten norm compression theorem.
+- [Brélivet–Hertling fourth coefficient](BrelivetHertlingFourthCoeff.lean) and [sixth coefficient at width 3](BrelivetHertlingW3SixthMoment.lean), polynomial identities only.
+- [Negative sum implies a negative coefficient](BrelivetHertlingNegativeCoefficient.lean), an analytic implication, not a verified spectral counterexample.
+- [Goebel midpoint squared bound](GoebelInvolutionMidpointSquared.lean) and [iteration convergence](GoebelMidpointIteration.lean); the convergence statement takes the residual contraction as a hypothesis.
