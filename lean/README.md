@@ -8,6 +8,15 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 
 Follow the pinned toolchain and instructions in each archive. Recent standalone proofs use Lean `4.33.1` with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. In the corresponding project, use `lake env lean /path/to/File.lean`; build local imports first when needed. Audit the exact declaration with `#print axioms`.
 
+## Verified follow-up lemmas (2026-12-05)
+
+- **Audenaert, p = 4:** [general Hermitian diagonal-block equality](AudenaertP4GeneralDiagonalGramEquality.lean) with smaller-dimension bound, the Gram scalar condition, and both mixed products vanishing. See also the [zero-diagonal case](AudenaertP4ZeroDiagonalGramEquality.lean). This is not the full Schatten compression conjecture.
+- **Goebel midpoint iteration:** [strong cluster convergence](GoebelMidpointCluster.lean), [residual little-o](GoebelMidpointResidualLittleO.lean), and [step displacement little-o](GoebelMidpointStepLittleO.lean).
+- **Interval population variance:** [quantitative stability](HertlingIntervalQuantitativeStabilityCheck.lean) and [balanced-endpoint equality](HertlingIntervalEqualityClassification.lean). These are results for real lists, not the local Hertling conjecture.
+- **Douai/Sylvester arithmetic, §25 of [Newton Spectra v4](https://doi.org/10.5281/zenodo.24862767):** [prefix reciprocal sum, recurrence, strict decrease, and exact values in dimensions 4–6](DouaiSylvesterArithmetic.lean). This checks the model formula, not the geometric minimization theorem.
+
+[Build order and verification scope](VerifiedFollowup-2026-12-05.md).
+
 ## Files by topic
 
 ### Dynamics and recurrences
