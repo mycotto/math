@@ -183,3 +183,11 @@ These standalone sources passed Lean 4.33.1 with the Mathlib revision above. The
 - [Goebel iteration-to-retraction integration](GoebelMidpointIterationRetraction.lean) with its [limit-data helper](GoebelMidpointLimitData.lean), and [invariance under iteration](GoebelMidpointLimitInvariance.lean). These use the hypotheses of the stated midpoint iteration theorems, not the general Goebel–Kirk threshold.
 
 These modules passed the pinned Lean compiler and standard-only axiom audit with their local imports. Build the prerequisite local modules first.
+
+### Next-round small lemmas
+
+- [Audenaert p=4 mixed-product control](AudenaertP4GramExcessControl.lean), bounding three squared Frobenius norms by half the fourth-trace Gram excess.
+- [Goebel finite-dimensional midpoint convergence](GoebelMidpointFiniteDimensionalConvergence.lean), for a nonexpansive map with a fixed point, using compactness and the earlier strong cluster result.
+- [Interval variance deficit and nearest-endpoint distance](HertlingIntervalEndpointDistance.lean), for finite real lists in a nondegenerate interval; not a proof of a spectral conjecture.
+
+These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, after the dependencies listed in [the previous build notes](VerifiedFollowup-2026-12-05.md). All targeted declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. Any source header noting a pending build refers to the original draft, not this independent check.
