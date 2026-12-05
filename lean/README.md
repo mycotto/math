@@ -126,3 +126,31 @@ Follow the pinned toolchain and instructions in each archive. Recent standalone 
 | Sharp Markov Type–Cotype Duality with Optimal Constant One | [Ball duality, Theorem 1 of the manuscript](https://doi.org/10.5281/zenodo.24750963) | [Source archive](Ball_Markov_Duality_Lean4331.zip) |
 | Global Convergence of the Ladas Product-Type Recurrence at Every Order | Drymonis–Kostrov–Kudlak (2012), Conjecture 1.4 · [Manuscript](https://doi.org/10.5281/zenodo.24725301) | [Source archive](DKK_Conjecture_1_4_Lean4331.zip) |
 | A Uniform Strict Signed Distance-Energy Gap for the Filled Unit Square | Finch, Problem 8 (square counterexample) · [Manuscript](https://doi.org/10.5281/zenodo.24725412) | [Source archive](Finch_Square_Distance_Energy_Lean4331.zip) |
+
+### Additional verified lemmas (2026-12-04)
+
+These standalone files passed compilation and an axiom audit with the pinned versions above. Each entry describes its scope; the files do not formalize entire papers.
+
+- [`BernoulliSawtooth.lean`](BernoulliSawtooth.lean) — Sawtooth endpoint, reflection including almost everywhere, and Taylor path bounds.
+- [`BernoulliWeakEvenBound.lean`](BernoulliWeakEvenBound.lean) — Sharp two-parameter normalized fourth-order lower bound for mixed-monomial Bernoulli moments.
+- [`HilbertAntipodalIteration.lean`](HilbertAntipodalIteration.lean) — Antipodal iteration formula and Lipschitz bound on the Hilbert unit ball.
+- [`L1SimplexRetraction.lean`](L1SimplexRetraction.lean) — Retraction onto the infinite real ℓ₁ probability simplex.
+- [`LandauAxialScalar.lean`](LandauAxialScalar.lean) — Axial-model scalar bound and its unique maximizing argument.
+- [`LandauExceptionalAngle.lean`](LandauExceptionalAngle.lean) — Exceptional Landau angular polynomial and the explicit two-angle squared bound 54, with the periodic representative actually selected.
+- [`LandauFourWeightGap.lean`](LandauFourWeightGap.lean) — Four-weight scalar rationalization and exact lower adjacent spacing of the three relative values.
+- [`LandauGapParity.lean`](LandauGapParity.lean) — Scalar parity and remainder inference, conditional on the two expansion bounds.
+- [`LandauGeometricTail.lean`](LandauGeometricTail.lean) — Summability and explicit geometric majorant for the weighted Landau coefficient tail D_a(j).
+- [`LandauNoCrossing.lean`](LandauNoCrossing.lean) — The comparison with a fixed energy remains unchanged for three continuous branches on a preconnected parameter set with nonzero product.
+- [`LandauThreeCycleProjection.lean`](LandauThreeCycleProjection.lean) — Landau §2: 3×3 complex cubic average, idempotence, Hermitian symmetry and trace one; trace of projection product is 1/3 under the stated mixed-trace vanishings. No rank or full theorem.
+- [`LandauWeylThree.lean`](LandauWeylThree.lean) — Explicit three-dimensional Weyl matrix relation, cubes, and traces for a primitive complex cube root.
+- [`QuasinilpotentApproxKernel.lean`](QuasinilpotentApproxKernel.lean) — Unit approximate kernel vectors for an operator whose unshifted power-root norms tend to zero.
+- [`QuasinilpotentExpBound.lean`](QuasinilpotentExpBound.lean) — Norm bound for the actual Banach-algebra exponential from a geometric power envelope.
+- [`QuasinilpotentExpIntertwining.lean`](QuasinilpotentExpIntertwining.lean) — Exponential sandwich identity and its quantitative consequence that the intertwined block vanishes under an exponential gap.
+- [`QuasinilpotentNeumann.lean`](QuasinilpotentNeumann.lean) — The actual Neumann sum is a two-sided inverse, with quantitative norm bound, under a power envelope.
+- [`QuasinilpotentNonNormal.lean`](QuasinilpotentNonNormal.lean) — A nonzero quasinilpotent element of a complex unital C-star algebra does not commute with its adjoint.
+- [`RieszCompactContractions.lean`](RieszCompactContractions.lean) — Pointwise convergence on a closed principal ideal and the compact-uniform contraction consequence, along an arbitrary filter.
+- [`RieszPositiveGenerator.lean`](RieszPositiveGenerator.lean) — A single positive generator for a positive sequence and for a nonempty compact positive set, using actual metric density.
+- [`YomdinCoefficientLowerBound.lean`](YomdinCoefficientLowerBound.lean) — Power inequality and scalar implication for the high-order coefficient bound.
+- [`YomdinCubeBound.lean`](YomdinCubeBound.lean) — Actual real power-series cube coefficient lower bound from the positive-degree hypotheses.
+- [`YomdinFiniteCertificate.lean`](YomdinFiniteCertificate.lean) — Explicit truncation threshold and finite positivity test conditional on the known coefficient error bound.
+- [`YomdinTransferBounds.lean`](YomdinTransferBounds.lean) — Two error estimates and eight exact rational certificates for the transfer arithmetic.
