@@ -166,3 +166,11 @@ These standalone sources passed Lean 4.33.1 with the Mathlib revision above. The
 - [Goebel continuous retraction](GoebelMidpointRetraction.lean), from the fixed-point property and geometric error bound; not a proof of the general Goebel–Kirk threshold.
 - [Audenaert p=4 Hermitian diagonal blocks](AudenaertP4DiagonalBlocks.lean), the exact fourth-trace expansion and inequality, not the general Schatten conjecture.
 - [Brélivet–Hertling weighted union](BreLivetHertlingWeightedUnion.lean), the normalized coefficient identity for a common correction polynomial, not for differing spectrum widths.
+
+### Additional verified extensions
+
+- [Audenaert p=4 equality iff the off-diagonal block is zero](AudenaertP4DiagonalEquality.lean) and [quantitative gap bound](AudenaertP4QuantitativeGap.lean), for complex Hermitian blocks, not the general Schatten conjecture.
+- [Brélivet–Hertling truncation stability](BrelivetHertlingTruncationStability.lean) and [spectral translation coefficient law](BreLivetHertlingTranslation.lean), using the same list and polynomial definitions as the weighted-union module.
+- [Goebel iteration-to-retraction integration](GoebelMidpointIterationRetraction.lean) with its [limit-data helper](GoebelMidpointLimitData.lean), and [invariance under iteration](GoebelMidpointLimitInvariance.lean). These use the hypotheses of the stated midpoint iteration theorems, not the general Goebel–Kirk threshold.
+
+These modules passed the pinned Lean compiler and standard-only axiom audit with their local imports. Build the prerequisite local modules first.
