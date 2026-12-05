@@ -163,3 +163,6 @@ These standalone sources passed Lean 4.33.1 with the Mathlib revision above. The
 - [Brélivet–Hertling fourth coefficient](BrelivetHertlingFourthCoeff.lean) and [sixth coefficient at width 3](BrelivetHertlingW3SixthMoment.lean), polynomial identities only.
 - [Negative sum implies a negative coefficient](BrelivetHertlingNegativeCoefficient.lean), an analytic implication, not a verified spectral counterexample.
 - [Goebel midpoint squared bound](GoebelInvolutionMidpointSquared.lean) and [iteration convergence](GoebelMidpointIteration.lean); the convergence statement takes the residual contraction as a hypothesis.
+- [Goebel continuous retraction](GoebelMidpointRetraction.lean), from the fixed-point property and geometric error bound; not a proof of the general Goebel–Kirk threshold.
+- [Audenaert p=4 Hermitian diagonal blocks](AudenaertP4DiagonalBlocks.lean), the exact fourth-trace expansion and inequality, not the general Schatten conjecture.
+- [Brélivet–Hertling weighted union](BreLivetHertlingWeightedUnion.lean), the normalized coefficient identity for a common correction polynomial, not for differing spectrum widths.
