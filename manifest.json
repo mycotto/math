@@ -1,6 +1,233 @@
 {
   "records": [
     {
+      "record": "24860267",
+      "doi": "10.5281/zenodo.24860267",
+      "title": "Plane Models, Automorphisms, Negativity and Rigidity of Homology Planes",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Homology_Planes_Boundaries_and_Elliptic_Pencils.pdf",
+          "path": "Homology_Planes_Boundaries_and_Elliptic_Pencils.pdf",
+          "bytes": 524898,
+          "sha256": "1abd71a4c2a1441268ecc4149f8ff79cf1da84566424969475e36c73f6092bd0"
+        },
+        {
+          "source_filename": "Homology_Planes_Boundaries_and_Elliptic_Pencils_Source.zip",
+          "path": "Homology_Planes_Boundaries_and_Elliptic_Pencils_Source.zip",
+          "bytes": 113296,
+          "sha256": "eab4846d5592ef6bceb9c31ac40570bad24376237afc0ced8cd52ce63135cfed"
+        }
+      ]
+    },
+    {
+      "record": "24859169",
+      "doi": "10.5281/zenodo.24859169",
+      "title": "The Exact Boundary Coefficient for Hexagonal Omitted Sets",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Landau_Hexagonal_Boundary_Coefficient.pdf",
+          "path": "Landau_Hexagonal_Boundary_Coefficient.pdf",
+          "bytes": 286252,
+          "sha256": "4c9a8d759909df0cc25d835d213cb7fe24bd77f9950e5333e3c04337e5eef807"
+        },
+        {
+          "source_filename": "Landau_Hexagonal_Boundary_Source.zip",
+          "path": "Landau_Hexagonal_Boundary_Source.zip",
+          "bytes": 1167944,
+          "sha256": "561d6e02fa80c0cf193a9d0382e8a54cc5268893c7e246416db0077ba3408dc0"
+        }
+      ]
+    },
+    {
+      "record": "24859135",
+      "doi": "10.5281/zenodo.24859135",
+      "title": "Sharp Two-Row Schatten Norm Compression on a Restricted Exponent Interval and a Two-Column Reduction",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Audenaert_two_rows.pdf",
+          "path": "Audenaert_two_rows.pdf",
+          "bytes": 443726,
+          "sha256": "fed86495cebeed176a5302be1892fbaba7474b4b93981d12ec396aa7a6db7ec0"
+        },
+        {
+          "source_filename": "Audenaert_two_rows_source.zip",
+          "path": "Audenaert_two_rows_source.zip",
+          "bytes": 456747,
+          "sha256": "c8cb26aa02832a331a812dfc792eda5aeea13e3ff273c0b9f74aa6178889e027"
+        }
+      ]
+    },
+    {
+      "record": "24859056",
+      "doi": "10.5281/zenodo.24859056",
+      "title": "Newton Spectra and Counterexamples to the Hertling and Dimca Variance Conjectures",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Newton-Spectra-Ma-Yicen.pdf",
+          "path": "Newton-Spectra-Ma-Yicen.pdf",
+          "bytes": 970575,
+          "sha256": "c6ff66bc87822b46148ee5673cfa367ae687cc2e1181b9ef699ac7cff96fb658"
+        },
+        {
+          "source_filename": "Newton-Spectra-Source-and-Checks.zip",
+          "path": "Newton-Spectra-Source-and-Checks.zip",
+          "bytes": 243914,
+          "sha256": "1c553f0676d82731afb416523347fc969ab1407eb915d386af74b2f73aa291a1"
+        }
+      ]
+    },
+    {
+      "record": "24859011",
+      "doi": "10.5281/zenodo.24859011",
+      "title": "Plane Models, Automorphisms, Negativity and Rigidity of Homology Planes",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Homology_Planes_Septic_Boundaries.pdf",
+          "path": "Homology_Planes_Septic_Boundaries.pdf",
+          "bytes": 467805,
+          "sha256": "ef619e7fc52d9566ffce4e8e96ed8bc0a349a40bc14fcfdb2ba5497b34a10b80"
+        },
+        {
+          "source_filename": "Homology_Planes_Septic_Boundaries_Source.zip",
+          "path": "Homology_Planes_Septic_Boundaries_Source.zip",
+          "bytes": 80373,
+          "sha256": "1640f15bb7582e7e136e2d36c04d59dc162f2a3223d93a8876b8cc219238d2a5"
+        }
+      ]
+    },
+    {
+      "record": "24859002",
+      "doi": "10.5281/zenodo.24859002",
+      "title": "Two-Row Schatten Norm Compression: Diagonal Blocks and Paired Row Gram Matrices",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Audenaert_diagonal_and_Gram.pdf",
+          "path": "Audenaert_diagonal_and_Gram.pdf",
+          "bytes": 253943,
+          "sha256": "afb8ec555bc5622d8eacb337a233a264d4971d0d90fb34e3f483d20db9c14cb9"
+        },
+        {
+          "source_filename": "Audenaert_diagonal_and_Gram_Source.zip",
+          "path": "Audenaert_diagonal_and_Gram_Source.zip",
+          "bytes": 230707,
+          "sha256": "899d35cde7e6e5c86c49bb387615f03aeb1438e33d1f3facc51ed26a577fde17"
+        }
+      ]
+    },
+    {
+      "record": "24858988",
+      "doi": "10.5281/zenodo.24858988",
+      "title": "The Classical Landau Constant and Finite Perturbations of the Hexagonal Lattice",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Landau_global_defects.pdf",
+          "path": "Landau_global_defects.pdf",
+          "bytes": 317673,
+          "sha256": "1a8307fd384a5a2aec6490e8554dd7253a93390206239e887aad24e853b0038f"
+        },
+        {
+          "source_filename": "Landau_global_defects_source.zip",
+          "path": "Landau_global_defects_source.zip",
+          "bytes": 3057941,
+          "sha256": "994fbc71dd335040e67a3a5b662c1d5c3d3b6325be3f3b6bfd65f2609f534e6e"
+        }
+      ]
+    },
+    {
+      "record": "24858968",
+      "doi": "10.5281/zenodo.24858968",
+      "title": "Facet Volumes and Douai’s Minimum in Dimensions Four and Five",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Douai-Facet-Bounds.pdf",
+          "path": "Douai-Facet-Bounds.pdf",
+          "bytes": 188450,
+          "sha256": "be9874535042e016937150967929fc3ae6dda891d5d6c9ba5e2211e2e4af6b1d"
+        },
+        {
+          "source_filename": "Douai-Facet-Bounds-Source.zip",
+          "path": "Douai-Facet-Bounds-Source.zip",
+          "bytes": 301158,
+          "sha256": "f7f8b6d86f5905f95ee947d10b6fa2e3da7328bd61a988a1b5e7376d525dd77f"
+        }
+      ]
+    },
+    {
+      "record": "24858433",
+      "doi": "10.5281/zenodo.24858433",
+      "title": "Triangular Abrikosov States Near the Upper Critical Field: Exact Bulk Energy and Periodic Minimizers at Every Flux Number",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Abrikosov_Bulk_Proof.pdf",
+          "path": "Abrikosov_Bulk_Proof.pdf",
+          "bytes": 1548993,
+          "sha256": "b25805b19d5e44600ac292ef2218b05bf94e2436bc16f67322fe1ad709f25787"
+        },
+        {
+          "source_filename": "Abrikosov_Bulk_Proof_Source.zip",
+          "path": "Abrikosov_Bulk_Proof_Source.zip",
+          "bytes": 43072,
+          "sha256": "a45bae535f4003dbc4676876807b60dd704917be826ac48c93ffadaf525b28f8"
+        }
+      ]
+    },
+    {
       "record": "24837989",
       "doi": "10.5281/zenodo.24837989",
       "title": "Optimal Bravais Lattices for Internal Landau Gaps at Flux p/3",
