@@ -129,6 +129,25 @@
       ]
     },
     {
+      "record": "24862767",
+      "doi": "10.5281/zenodo.24862767",
+      "title": "Newton Spectra and Counterexamples to the Hertling and Dimca Variance Conjectures",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Newton-Spectra-Ma-Yicen-v4.pdf",
+          "path": "Newton-Spectra-Ma-Yicen-v4.pdf",
+          "bytes": 1030426,
+          "sha256": "0f4ba08c40a5fce4f81d611876b2c95dc0bfe2171b4ceda08a980f792c3299c8"
+        }
+      ]
+    },
+    {
       "record": "24859056",
       "doi": "10.5281/zenodo.24859056",
       "title": "Newton Spectra and Counterexamples to the Hertling and Dimca Variance Conjectures",
