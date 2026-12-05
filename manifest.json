@@ -1,6 +1,58 @@
 {
   "records": [
     {
+      "record": "24860993",
+      "doi": "10.5281/zenodo.24860993",
+      "title": "Durfee–Saito Inequalities for Two Newton Families",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Durfee_Saito_Newton_Families.pdf",
+          "path": "Durfee_Saito_Newton_Families.pdf",
+          "bytes": 146477,
+          "sha256": "13e412a3249ed62fa5f20d169eb9423faa33a9f463d24be8a07e720117405dae"
+        },
+        {
+          "source_filename": "Durfee_Saito_Newton_Families_Checks.zip",
+          "path": "Durfee_Saito_Newton_Families_Checks.zip",
+          "bytes": 2634,
+          "sha256": "9c85b3b3da1a8e5a802539b1f731e151922c4a896f580d412b2e111905b0709c"
+        }
+      ]
+    },
+    {
+      "record": "24860975",
+      "doi": "10.5281/zenodo.24860975",
+      "title": "Local Stability of Two-Row Schatten Norm Compression Near Tensor Equality Points",
+      "publication_date": "2026-12-05",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "source_filename": "Audenaert_local_stability.pdf",
+          "path": "Audenaert_local_stability.pdf",
+          "bytes": 219809,
+          "sha256": "baea576a2ffeb261f0586f2dceeb1a21e39b45c22d739e60da14d09b0ef8773b"
+        },
+        {
+          "source_filename": "Audenaert_local_stability_source.zip",
+          "path": "Audenaert_local_stability_source.zip",
+          "bytes": 13457,
+          "sha256": "49fde60073fd7e5318070bec02a0a9254295c0e9bf1d2416b5cb7340ef3c8cbe"
+        }
+      ]
+    },
+    {
       "record": "24860267",
       "doi": "10.5281/zenodo.24860267",
       "title": "Plane Models, Automorphisms, Negativity and Rigidity of Homology Planes",
