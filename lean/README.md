@@ -239,6 +239,8 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Anisotropic kinetic congruence](AbrikosovAnisotropicKineticCongruence.lean): exact pointwise complex kinetic identity for the real factorization K = S Sᵀ (§12.1).
 - [Sharp quartic remainder](AbrikosovQuarticPotentialSharpBound.lean): sharp pointwise constant 1/6, with equality classified including the zero increment (§13).
 - [Planar one-form pullback derivative](AbrikosovLinearPullbackDerivative.lean): Fréchet chain rule for the actual adjoint pullback and its two-dimensional matrix form (§12.1); no weak derivative is asserted.
+- [Integrated sharp quartic remainder](AbrikosovQuarticRemainderIntegral.lean): real Bochner lower bound with constant 1/6 and almost-everywhere equality criterion, under the stated integrability hypotheses (§13).
+- [Planar curl under linear pullback](AbrikosovPlanarCurlPullback.lean): determinant scaling for the actual classical Fréchet curl of the pulled-back one-form (§12.1); no weak derivative or change-of-variables claim.
 
 ### Additional verified lemmas
 
