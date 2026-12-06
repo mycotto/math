@@ -230,3 +230,5 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Prism variational bridge](AbrikosovPrismProductInfimum.lean): restricted Lebesgue integration and the product infimum identity under explicit integrable-slicing, decomposition and constant-extension hypotheses.
 - [Transverse energy](AbrikosovTransverseEnergy.lean): the pointwise Maxwell field-change identity and the exact scalar mode minimum with its inverse-square bound.
 - [Normal-state square](AbrikosovNormalStateSquare.lean): pointwise square completion and nonnegativity at applied magnitude at least one, before invoking stationarity.
+- [Complex transverse Fourier mode](AbrikosovComplexTransverseMode.lean): explicit complex planar minimizer for each mode of §11.1, with the unique equality case and the zero-mode endpoint.
+- [Prism energy decomposition](AbrikosovPrismEnergyDecomposition.lean): the pointwise Ginzburg–Landau density split and Fubini energy identity (10.2) under integrability of the given density fields. This does not construct their Sobolev derivatives.
