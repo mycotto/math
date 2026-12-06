@@ -11,9 +11,9 @@ Follow the pinned toolchain and instructions in each archive. Recent standalone 
 ## Verified follow-up lemmas (2026-12-05)
 
 - **Audenaert, p = 4:** [general Hermitian diagonal-block equality](AudenaertP4GeneralDiagonalGramEquality.lean) with smaller-dimension bound, the Gram scalar condition, and both mixed products vanishing. See also the [zero-diagonal case](AudenaertP4ZeroDiagonalGramEquality.lean). This is not the full Schatten compression conjecture.
-- **Goebel midpoint iteration:** [strong cluster convergence](GoebelMidpointCluster.lean), [residual little-o](GoebelMidpointResidualLittleO.lean), and [step displacement little-o](GoebelMidpointStepLittleO.lean).
-- **Interval population variance:** [quantitative stability](HertlingIntervalQuantitativeStabilityCheck.lean) and [balanced-endpoint equality](HertlingIntervalEqualityClassification.lean). These are results for real lists, not the local Hertling conjecture.
-- **Douai/Sylvester arithmetic, §25 of [Newton Spectra v4](https://doi.org/10.5281/zenodo.24862767):** [prefix reciprocal sum, recurrence, strict decrease, and exact values in dimensions 4–6](DouaiSylvesterArithmetic.lean). This checks the model formula, not the geometric minimization theorem.
+- **Goebel midpoint iteration:** [strong cluster convergence](GoebelMidpointCluster.lean), [bounded finite-dimensional orbits without an assumed fixed point](GoebelMidpointBoundedOrbit.lean), [residual little-o](GoebelMidpointResidualLittleO.lean), and [step displacement little-o](GoebelMidpointStepLittleO.lean).
+- **Interval population variance:** [quantitative stability](HertlingIntervalQuantitativeStabilityCheck.lean) and [balanced-endpoint equality](HertlingIntervalEqualityClassification.lean). The [equal-size split bound](HertlingEqualHalfSampleVariance.lean) also controls the variance of two presplit half-samples. These are results for real lists, not the local Hertling conjecture.
+- **Douai/Sylvester arithmetic, §25 of [Newton Spectra v4](https://doi.org/10.5281/zenodo.24862767):** [prefix reciprocal sum, recurrence, strict decrease, and exact values in dimensions 4–6](DouaiSylvesterArithmetic.lean). The [Sylvester lower envelope](DouaiSylvesterLowerEnvelope.lean) gives a strictly increasing lower bound and a two-sided bound for every tail. The [common real limit](DouaiSylvesterEnvelopeLimit.lean) has an explicit error bounded by the width of each enclosure. The [explicit rate](DouaiSylvesterEnvelopeRate.lean) gives doubly exponential certified widths and strict separation from both finite endpoints. These are arithmetic model results, not the geometric minimization theorem.
 
 [Build order and verification scope](VerifiedFollowup-2026-12-05.md).
 
@@ -187,9 +187,12 @@ These modules passed the pinned Lean compiler and standard-only axiom audit with
 ### Next-round small lemmas
 
 - [Audenaert p=4 mixed-product control](AudenaertP4GramExcessControl.lean), bounding three squared Frobenius norms by half the fourth-trace Gram excess.
-- [Goebel finite-dimensional midpoint convergence](GoebelMidpointFiniteDimensionalConvergence.lean), for a nonexpansive map with a fixed point, using compactness and the earlier strong cluster result.
+- [Goebel finite-dimensional midpoint convergence](GoebelMidpointFiniteDimensionalConvergence.lean), for a nonexpansive map with a fixed point, using compactness and the earlier strong cluster result. Its [nonexpansive fixed-point retraction](GoebelMidpointFiniteDimensionalRetraction.lean) is the orbit limit, with no geometric convergence rate assumed.
+- [Goebel weak-limit fixed-point criterion](GoebelMidpointWeakCluster.lean): boundedness, inner-product weak convergence, and vanishing residual imply the weak limit is a fixed point. This is not a claim of whole-orbit weak convergence.
+- [Goebel weak subsequential-limit uniqueness](GoebelMidpointWeakClusterUnique.lean): if the squared distances to the two candidate limits converge, the weak subsequential limits coincide. No weak compactness or whole-orbit convergence is asserted.
 - [Interval variance deficit and nearest-endpoint distance](HertlingIntervalEndpointDistance.lean), for finite real lists in a nondegenerate interval; not a proof of a spectral conjecture.
 
 These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, after the dependencies listed in [the previous build notes](VerifiedFollowup-2026-12-05.md). All targeted declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. Any source header noting a pending build refers to the original draft, not this independent check.
 
 - [Sharp Audenaert p=4 mixed-product control](AudenaertP4GramExcessSharp.lean): improves the previous coefficient from 1/2 to 1/3 for each of the three individual Frobenius-square bounds. Includes the real-linear completed-square identity and exact 1-by-1 sharpness witnesses. Compiled with Lean 4.33.1 and the pinned Mathlib revision above; all nine audited declarations use only standard axioms. Build after `AudenaertP4GramExcessControl`.
+- [Optimality for arbitrary nonzero real weights](AudenaertP4GramExcessWeightedOptimal.lean): explicit one-by-one blocks give positive excess and attain the weighted constant at p = 4.
