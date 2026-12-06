@@ -196,3 +196,8 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 
 - [Sharp Audenaert p=4 mixed-product control](AudenaertP4GramExcessSharp.lean): improves the previous coefficient from 1/2 to 1/3 for each of the three individual Frobenius-square bounds. Includes the real-linear completed-square identity and exact 1-by-1 sharpness witnesses. Compiled with Lean 4.33.1 and the pinned Mathlib revision above; all nine audited declarations use only standard axioms. Build after `AudenaertP4GramExcessControl`.
 - [Optimality for arbitrary nonzero real weights](AudenaertP4GramExcessWeightedOptimal.lean): explicit one-by-one blocks give positive excess and attain the weighted constant at p = 4.
+
+### Weak subsequences and unequal splits
+
+- [Separable Hilbert weak subsequences](GoebelSeparableHilbertWeakSubseq.lean) and [arbitrary Hilbert weak subsequences](GoebelHilbertWeakSubseq.lean): a bounded sequence has a weakly convergent subsequence; the second theorem removes ambient separability. Neither asserts convergence of an entire orbit.
+- [Unequal-split variance gap](HertlingUnequalSplitVariance.lean): an exact pointwise-deficit bound for the actual relative weights of two finite nonempty lists. This is not a claim about a spectral conjecture.
