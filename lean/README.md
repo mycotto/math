@@ -232,3 +232,12 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Normal-state square](AbrikosovNormalStateSquare.lean): pointwise square completion and nonnegativity at applied magnitude at least one, before invoking stationarity.
 - [Complex transverse Fourier mode](AbrikosovComplexTransverseMode.lean): explicit complex planar minimizer for each mode of §11.1, with the unique equality case and the zero-mode endpoint.
 - [Prism energy decomposition](AbrikosovPrismEnergyDecomposition.lean): the pointwise Ginzburg–Landau density split and Fubini energy identity (10.2) under integrability of the given density fields. This does not construct their Sobolev derivatives.
+- [Prism equality defects](AbrikosovPrismEqualityDefects.lean): the vanishing of the slice and longitudinal defects at equality in (10.2), given the stated integrability and slice lower bound. No Sobolev or gauge classification is asserted.
+- [Finite transverse mode minimum](AbrikosovFiniteTransverseModes.lean): exact minimum, equality condition, and residual gap for a finite set of independent complex modes; neither an infinite Fourier expansion nor a physical admissible optimizer is asserted.
+
+### Additional verified lemmas
+
+- [PSD trace-product equality](AudenaertPSDTraceProductEquality.lean): equality in the Frobenius/trace-product inequality for a PSD block matrix holds exactly when each cross-entry inequality saturates.
+- [Fejér projection tail energy](GoebelFejerProjectionTailEnergy.lean): the squared projection increment tail is bounded by the current residual energy minus its monotone limit; this concerns projections, not strong convergence of the original orbit.
+- [Two-group extremizer permutations](HertlingTwoGroupExtremizerPermutation.lean): fixed-length, fixed-sum maximizing lists in the two intervals are permutations of the canonical interval samples.
+- [Two-group quantitative interior deficit](HertlingTwoGroupInteriorQuantitativeGap.lean): two occurrences at distance at least δ from the endpoints of either interval force a variance deficit of at least 2δ²/(nₗ+nₕ).
