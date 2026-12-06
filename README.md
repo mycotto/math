@@ -2,6 +2,14 @@
 
 A research archive curated by `mycotto`, with manuscripts, reproducibility materials and Lean formalizations. Read each entry for the exact statement and its verification status.
 
+## Superconductivity
+
+### Abrikosov triangular-lattice optimality problem
+
+[Read the revised paper](Abrikosov_Triangular_States_Ma_Yicen_2026-12-06.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.24890076) · [Lean formalizations](lean/#abrikosov-triangular-states-revised-preprint)
+
+The preprint studies triangular vortex lattices near the upper critical field in the **one-component Ginzburg–Landau model**. It reports a planar optimality result and treats straight vortex lines in the specified three-dimensional prism setting. Lean verifies selected lemmas, not the full preprint.
+
 ## Start here
 
 | Section | What you will find |
@@ -22,7 +30,6 @@ A research archive curated by `mycotto`, with manuscripts, reproducibility mater
 | Generalized Strohmer–Beaver / Faulhuber conjectures | Computer-assisted preprint | [Paper](Gaussian_Gabor_Hexagonal_Optimality.pdf) |
 | Hertling and Dimca variance conjectures; Brélivet–Hertling moment conjectures | Counterexamples reported in preprint | [Paper](Newton-Spectra-Ma-Yicen-v4.pdf) |
 | Koras automorphism-bound, Palka negativity, and Flenner–Zaidenberg rigidity conjectures | Counterexamples reported in preprint | [Paper](Koras-Counterexample-Ma-Yicen.pdf) |
-| Abrikosov triangular-lattice optimality problem | Near-critical theorem reported in preprint | [Paper](Abrikosov_Triangular_States_Ma_Yicen_2026-12-06.pdf) |
 | Local lifting property for the product of two free groups | Negative result reported in preprint | [Paper](24357973-failure-of-the-local-lifting-property-for-the-product-of-two-free-groups.pdf) |
 | Classical Landau constant problem (hexagonal-lattice candidate) | Partial results | [Paper](Landau_global_defects.pdf) |
 | Audenaert’s two-row Schatten norm compression conjecture | Endpoint and restricted cases | [Paper](24771247-audenaert-trace-norm-endpoint.pdf) |
