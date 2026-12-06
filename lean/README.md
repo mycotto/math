@@ -236,6 +236,9 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Finite transverse mode minimum](AbrikosovFiniteTransverseModes.lean): exact minimum, equality condition, and residual gap for a finite set of independent complex modes; neither an infinite Fourier expansion nor a physical admissible optimizer is asserted.
 - [Planar anisotropic curl and magnetic energy](AbrikosovAnisotropicCurlAlgebra.lean): determinant scaling of the antisymmetric part of a real 2×2 congruence, and scalar magnetic energy rescaling (§12.1).
 - [Quartic potential remainder](AbrikosovQuarticPotentialRemainder.lean): exact complex pointwise expansion, nonnegativity and its equality condition (§13).
+- [Anisotropic kinetic congruence](AbrikosovAnisotropicKineticCongruence.lean): exact pointwise complex kinetic identity for the real factorization K = S Sᵀ (§12.1).
+- [Sharp quartic remainder](AbrikosovQuarticPotentialSharpBound.lean): sharp pointwise constant 1/6, with equality classified including the zero increment (§13).
+- [Planar one-form pullback derivative](AbrikosovLinearPullbackDerivative.lean): Fréchet chain rule for the actual adjoint pullback and its two-dimensional matrix form (§12.1); no weak derivative is asserted.
 
 ### Additional verified lemmas
 
@@ -244,3 +247,5 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Two-group extremizer permutations](HertlingTwoGroupExtremizerPermutation.lean): fixed-length, fixed-sum maximizing lists in the two intervals are permutations of the canonical interval samples.
 - [Two-group quantitative interior deficit](HertlingTwoGroupInteriorQuantitativeGap.lean): two occurrences at distance at least δ from the endpoints of either interval force a variance deficit of at least 2δ²/(nₗ+nₕ).
 - [Disjoint interior pair deficit](HertlingTwoGroupDisjointInteriorPairs.lean): distinct pairs in each group give a cumulative variance deficit under a shared interior distance and fixed group sums.
+- [Variable-slack disjoint pairs](HertlingDisjointPairsVariableSlack.lean): the variance deficit controls twice the sum of squared individual feasible slacks divided by sample size.
+- [Optimal outward pair spread](HertlingOptimalPairSpread.lean): the exact maximum feasible spread with fixed pair sum, its square-sum gain, and attainment of an endpoint.
