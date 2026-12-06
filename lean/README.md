@@ -201,3 +201,5 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 
 - [Separable Hilbert weak subsequences](GoebelSeparableHilbertWeakSubseq.lean) and [arbitrary Hilbert weak subsequences](GoebelHilbertWeakSubseq.lean): a bounded sequence has a weakly convergent subsequence; the second theorem removes ambient separability. Neither asserts convergence of an entire orbit.
 - [Unequal-split variance gap](HertlingUnequalSplitVariance.lean): an exact pointwise-deficit bound for the actual relative weights of two finite nonempty lists. This is not a claim about a spectral conjecture.
+- [Unequal-split variance equality](HertlingUnequalSplitEquality.lean): exact residual and necessary-and-sufficient endpoint support in each group.
+- [Audenaert Gram excess for PSD blocks](AudenaertP4PSDQuarter.lean): the mixed AB term has sharp coefficient 1/4 under block positive semidefiniteness, witnessed by real rank-one 2×2 block matrices. This concerns the p=4 excess, not the low-exponent conjecture.
