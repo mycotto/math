@@ -221,3 +221,12 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [PSD block entrywise and Frobenius bounds](AudenaertPSDEntryCauchySchwarz.lean): the squared modulus of each off-diagonal entry is bounded by the product of the corresponding real diagonal entries. Summation gives the trace-product bound.
 - [Fejér projection squared steps](GoebelFejerProjectionSquaredSteps.lean): bounds the sum of squared projection increments by the initial squared distance, including for the midpoint orbit projected onto its fixed-point set.
 - [Rigidity of two-group variance extremizers](HertlingTwoGroupExtremizerRigidity.lean): any feasible maximizing sample has at most one strict interior entry per group. This is a finite-list result, not a spectral theorem.
+
+### Abrikosov triangular states (revised preprint)
+
+[Preprint v2](https://doi.org/10.5281/zenodo.24890076). These modules are independently compiled and axiom-audited. They do not formalize the full Ginzburg–Landau model or the crystallization theorem.
+
+- [Fourth Laguerre polynomial](AbrikosovLaguerreFour.lean): the finite coefficient identity in (2.2), not the Gaussian interpolation estimate.
+- [Prism variational bridge](AbrikosovPrismProductInfimum.lean): restricted Lebesgue integration and the product infimum identity under explicit integrable-slicing, decomposition and constant-extension hypotheses.
+- [Transverse energy](AbrikosovTransverseEnergy.lean): the pointwise Maxwell field-change identity and the exact scalar mode minimum with its inverse-square bound.
+- [Normal-state square](AbrikosovNormalStateSquare.lean): pointwise square completion and nonnegativity at applied magnitude at least one, before invoking stationarity.
