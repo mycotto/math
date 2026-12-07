@@ -344,3 +344,11 @@ The local results do not establish the full Abrikosov or Audenaert conjectures.
 - [HertlingStrictConvexSortedMatching](HertlingStrictConvexSortedMatching.lean): Uniqueness of sorted matching for strictly convex costs and strictly increasing inputs.
 
 The local results do not establish the full Abrikosov or Audenaert conjectures.
+
+## Verified additions: amplitude scaling, trace equality, and matching gaps
+
+- [AbrikosovPeriodicCellBetaAmplitude](AbrikosovPeriodicCellBetaAmplitude.lean): The normalized skew-cell beta is unchanged by nonzero complex amplitude scaling.
+- [AudenaertP6PSDScalarEquality](AudenaertP6PSDScalarEquality.lean): The scalar positive semidefinite sixth-trace excess attains the coefficient-30 bound exactly when the off-diagonal entry vanishes.
+- [HertlingStrongConvexSortedMatchingGap](HertlingStrongConvexSortedMatchingGap.lean): Strong convexity gives a quantitative positive gap for all nonsorted matchings with strictly separated coordinates.
+
+The local results do not establish the full Abrikosov or Audenaert conjectures.
