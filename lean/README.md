@@ -312,3 +312,16 @@ These are scoped Lean modules. They do not certify Abrikosov triangular-lattice 
 - [Classical kinetic and current identity](AbrikosovCovariantKineticCurrentIdentity.lean): the pointwise covariant kinetic energy splits into the complex derivative square, the magnetic term and the curl of the current; no integrated estimate or lattice optimality.
 - [Rectangular Hermitian sixth-trace residual](AudenaertP6RectangularHermitianResidual.lean): an exact three-square Frobenius expression after subtracting the sharp Hermitian ABD lower contribution to the sixth-trace coefficient.
 - [Monotone squared coordinate transport](HertlingMonotoneSquaredTransport.lean): sorted matching minimizes the squared coordinate transport of the two finite lists and inherits the endpoint path stability bound.
+
+## Verified additions: cell boundary cancellation and transport
+
+- [Cancellation of periodic current on a skew cell](AbrikosovPeriodicCurrentBoundaryCancellation.lean): the kinetic boundary defect integrates to zero for an actual C¹ doubly periodic current on an affine parallelogram; the periodicity of magnetic current is a separate hypothesis.
+- [Uniqueness of sorted squared transport](HertlingStrictMonotoneTransportEquality.lean): strictly increasing finite real sequences admit only the identity matching at minimum squared cost.
+
+These local modules do not settle Abrikosov triangular-lattice global optimality or the full Audenaert conjecture.
+
+## Verified additions: magnetic current and quantitative stability
+
+- [Magnetic boundary laws imply periodic current](AbrikosovMagneticCurrentPeriodicity.lean): the actual covariant gradient transforms by the same phase and its current is periodic; this closes the kinetic boundary cancellation under the stated smooth hypotheses.
+- [Exact even sixth-trace split](AudenaertP6EvenBlockTraceSplit.lean): block-sign conjugation cancels the odd coefficients and identifies the two middle terms of the sixth-trace excess.
+- [Sharp quantitative gap for strict sorted transport](HertlingMonotoneTransportGap.lean): any nonidentity matching costs at least the product of the two separation bounds times two more, with two-point sharpness.
