@@ -1,6 +1,47 @@
 {
   "records": [
     {
+      "record": "24917536",
+      "doi": "10.5281/zenodo.24917536",
+      "title": "Four-Variable Sections and Low-Order Relations in the Artinian Berger Conjecture",
+      "publication_date": "2026-12-07",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "Artinian_Berger_Section_Bounds.pdf",
+          "bytes": 248341,
+          "sha256": "860bb6212185b568e47cf99b52f18f55ca49b262f14e0c43ec518ecd12355f0d"
+        },
+        {
+          "path": "Artinian_Berger_Section_Bounds_Reproducibility.zip",
+          "bytes": 285693,
+          "sha256": "263f7751d94f745d24c233932e7248be9a1fd3e2306f1034ff1bc016fe447fe7"
+        }
+      ]
+    },
+    {
+      "record": "24890076",
+      "doi": "10.5281/zenodo.24890076",
+      "title": "Triangular Abrikosov States near the Upper Critical Field: Planar Crystallization, Straight Vortex Lines, and Transverse Flux",
+      "publication_date": "2026-12-06",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "Abrikosov_Triangular_States_Ma_Yicen_2026-12-06.pdf",
+          "bytes": 418559,
+          "sha256": "898d96fbf2ba3b47657ecf8734421b5542c6ab1b4f6b1a76cc4e93d7b3615a13"
+        }
+      ]
+    },
+    {
       "record": "24860993",
       "doi": "10.5281/zenodo.24860993",
       "title": "Durfee–Saito Inequalities for Two Newton Families",

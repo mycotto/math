@@ -50,6 +50,8 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-07 | [Four-Variable Sections and Low-Order Relations in the Artinian Berger Conjecture](https://doi.org/10.5281/zenodo.24917536) | [PDF](Artinian_Berger_Section_Bounds.pdf) · [Reproducibility files](Artinian_Berger_Section_Bounds_Reproducibility.zip) |
+| 2026-12-06 | [Triangular Abrikosov States near the Upper Critical Field: Planar Crystallization, Straight Vortex Lines, and Transverse Flux](https://doi.org/10.5281/zenodo.24890076) | [PDF](Abrikosov_Triangular_States_Ma_Yicen_2026-12-06.pdf) |
 | 2026-12-05 | [Durfee–Saito Inequalities for Two Newton Families](https://doi.org/10.5281/zenodo.24860993) | [PDF](Durfee_Saito_Newton_Families.pdf) · [Source and checks](Durfee_Saito_Newton_Families_Checks.zip) |
 | 2026-12-05 | [Local Stability of Two-Row Schatten Norm Compression Near Tensor Equality Points](https://doi.org/10.5281/zenodo.24860975) | [PDF](Audenaert_local_stability.pdf) · [Source and checks](Audenaert_local_stability_source.zip) |
 | 2026-12-05 | [Plane Models, Automorphisms, Negativity and Rigidity of Homology Planes (v3)](https://doi.org/10.5281/zenodo.24860267) | [PDF](Homology_Planes_Boundaries_and_Elliptic_Pencils.pdf) · [Source and checks](Homology_Planes_Boundaries_and_Elliptic_Pencils_Source.zip) |

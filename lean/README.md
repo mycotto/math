@@ -352,3 +352,11 @@ The local results do not establish the full Abrikosov or Audenaert conjectures.
 - [HertlingStrongConvexSortedMatchingGap](HertlingStrongConvexSortedMatchingGap.lean): Strong convexity gives a quantitative positive gap for all nonsorted matchings with strictly separated coordinates.
 
 The local results do not establish the full Abrikosov or Audenaert conjectures.
+
+## Verified additions: cell and trace estimates, and matching stability
+
+- [AbrikosovPeriodicCellMassPositive](AbrikosovPeriodicCellMassPositive.lean): A nonzero continuous magnetic-periodic state has strictly positive skew-cell mass, and the beta denominator is nonzero.
+- [AudenaertP6GramSOSZero](AudenaertP6GramSOSZero.lean): Characterizes vanishing of the sixth-trace Gram sum of squares by the three matrix products.
+- [HertlingStrongConvexMatchingPerturbation](HertlingStrongConvexMatchingPerturbation.lean): Uniform perturbations smaller than half the strong-convexity matching gap preserve the unique optimizer.
+
+The local results do not establish the full Abrikosov or Audenaert conjectures.
