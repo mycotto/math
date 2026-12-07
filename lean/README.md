@@ -325,3 +325,11 @@ These local modules do not settle Abrikosov triangular-lattice global optimality
 - [Magnetic boundary laws imply periodic current](AbrikosovMagneticCurrentPeriodicity.lean): the actual covariant gradient transforms by the same phase and its current is periodic; this closes the kinetic boundary cancellation under the stated smooth hypotheses.
 - [Exact even sixth-trace split](AudenaertP6EvenBlockTraceSplit.lean): block-sign conjugation cancels the odd coefficients and identifies the two middle terms of the sixth-trace excess.
 - [Sharp quantitative gap for strict sorted transport](HertlingMonotoneTransportGap.lean): any nonidentity matching costs at least the product of the two separation bounds times two more, with two-point sharpness.
+
+## Verified additions: skew-cell energy, sixth trace, and convex matching
+
+- [AbrikosovIntegratedMagneticKineticIdentity](AbrikosovIntegratedMagneticKineticIdentity.lean): Integrated magnetic kinetic identity on a skew cell; a constant-field energy lower bound with equality iff the chiral derivative vanishes almost everywhere.
+- [AudenaertP6HermitianSharpABD](AudenaertP6HermitianSharpABD.lean): Sixth-trace excess bounds six times the squared Frobenius norm of ABD for Hermitian diagonal blocks.
+- [HertlingConvexDifferenceUncrossing](HertlingConvexDifferenceUncrossing.lean): Two-point convex difference-cost uncrossing and the corresponding finite swap inequality.
+
+The local results do not establish the full Abrikosov or Audenaert conjectures.
