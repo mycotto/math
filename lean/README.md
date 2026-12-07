@@ -333,3 +333,14 @@ These local modules do not settle Abrikosov triangular-lattice global optimality
 - [HertlingConvexDifferenceUncrossing](HertlingConvexDifferenceUncrossing.lean): Two-point convex difference-cost uncrossing and the corresponding finite swap inequality.
 
 The local results do not establish the full Abrikosov or Audenaert conjectures.
+
+## Verified additions: crystal-cell invariance, sixth trace, and convex matching
+
+- [AbrikosovKineticEqualityPointwise](AbrikosovKineticEqualityPointwise.lean): Pointwise chiral equation on the cell in the constant-field kinetic equality case.
+- [AbrikosovPeriodicCellIntegralTranslation](AbrikosovPeriodicCellIntegralTranslation.lean): Basepoint invariance of the periodic density integral, the second and fourth moments and normalized beta on a nondegenerate skew cell.
+- [AudenaertP6PSDScalarSharpness](AudenaertP6PSDScalarSharpness.lean): An exact scalar positive semidefinite family proves that the sixth-trace coefficient 30 is sharp.
+- [AudenaertP6PSDSharpABD](AudenaertP6PSDSharpABD.lean): For positive semidefinite diagonal blocks, the sixth-trace excess bounds thirty times the squared Frobenius norm of ABD.
+- [HertlingConvexSortedDifferenceMatching](HertlingConvexSortedDifferenceMatching.lean): Sorted matching minimizes general convex difference cost by a terminating chain of inversion swaps.
+- [HertlingStrictConvexSortedMatching](HertlingStrictConvexSortedMatching.lean): Uniqueness of sorted matching for strictly convex costs and strictly increasing inputs.
+
+The local results do not establish the full Abrikosov or Audenaert conjectures.
