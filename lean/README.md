@@ -221,6 +221,7 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [PSD block entrywise and Frobenius bounds](AudenaertPSDEntryCauchySchwarz.lean): the squared modulus of each off-diagonal entry is bounded by the product of the corresponding real diagonal entries. Summation gives the trace-product bound.
 - [Fejér projection squared steps](GoebelFejerProjectionSquaredSteps.lean): bounds the sum of squared projection increments by the initial squared distance, including for the midpoint orbit projected onto its fixed-point set.
 - [Rigidity of two-group variance extremizers](HertlingTwoGroupExtremizerRigidity.lean): any feasible maximizing sample has at most one strict interior entry per group. This is a finite-list result, not a spectral theorem.
+- [Hertling total endpoint-path movement](HertlingStrongConvexPathTotalMovement.lean): Cauchy–Schwarz bounds the cumulative recorded movement by the strong-convexity gain and the number of steps.
 
 ### Abrikosov triangular states (revised preprint)
 
@@ -242,6 +243,27 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Integrated sharp quartic remainder](AbrikosovQuarticRemainderIntegral.lean): real Bochner lower bound with constant 1/6 and almost-everywhere equality criterion, under the stated integrability hypotheses (§13).
 - [Planar curl under linear pullback](AbrikosovPlanarCurlPullback.lean): determinant scaling for the actual classical Fréchet curl of the pulled-back one-form (§12.1); no weak derivative or change-of-variables claim.
 
+- [Inverse classical curl pullback](AbrikosovInverseCurlPullback.lean): inverse transformation of the pulled-back field and its curl.
+- [Planar Lebesgue change of variables](AbrikosovPlanarJacobian.lean): linear pushforward and measurable-set integral identities.
+- [Ginzburg–Landau potential remainder](AbrikosovGLPotentialRemainder.lean): directional derivative and integrated quartic-minus-quadratic remainder under explicit integrability.
+- [Whole-plane magnetic energy pullback](AbrikosovCurlMagneticIntegral.lean): classical integral identity with the rescaled field.
+- [Uniform potential remainder](AbrikosovGLRemainderUniformLower.lean): sharp pointwise lower bound −3/2, equality and a finite-measure integrated lower bound.
+- [Magnetic energy on measurable regions](AbrikosovCurlMagneticSetIntegral.lean): change of variables with classical differentiability almost everywhere.
+- [Integrated sharp remainder equality](AbrikosovGLRemainderUniformIntegralEquality.lean): finite-measure Bochner equality characterized almost everywhere.
+- [Anisotropic kinetic integral](AbrikosovAnisotropicKineticSetIntegral.lean): Lebesgue change of variables for the actual complex vector field on measurable regions.
+- [Vacuum potential and modulus gap](AbrikosovGLVacuumPotentialGap.lean): the exact potential square gap and norm-one equality.
+- [Classical covariant derivative pullback](AbrikosovCovariantKineticPullback.lean): genuine complex Fréchet differentiation with a real potential and the resulting set kinetic identity.
+- [Integrated vacuum gap and equality](AbrikosovGLVacuumPotentialIntegral.lean): finite-measure potential controls squared distance of the modulus from one, with an almost-everywhere equality criterion.
+
+- [Classical three-term planar energy](AbrikosovClassicalPlanarEnergyPullback.lean): exact sum of kinetic, magnetic and potential integrals after a linear pullback (with rescaled field and coupling); no Sobolev or global optimality claim.
+- [Vacuum potential outliers](AbrikosovGLVacuumPotentialOutliers.lean): a measure bound for the actual modulus deviation on a finite-measure region.
+
+- [Classical minimizer transport](AbrikosovClassicalPlanarMinimizerTransport.lean): exact energy order and minimizer equivalence for a classical admissible family and its actual pullback image, not Sobolev or global optimality.
+- [Nearest unit-modulus projection](AbrikosovGLVacuumRadialProjection.lean): explicit measurable radial projection and integrated squared-distance control by the vacuum potential excess.
+- [Classical planar gauge covariance](AbrikosovClassicalGaugeCovariance.lean): actual complex Fréchet derivatives under a smooth phase and pointwise anisotropic kinetic invariance; no Sobolev or global optimality claim.
+- [Radial projection away from zero](AbrikosovGLVacuumProjectionAwayZero.lean): exact polar distance decomposition and a Lipschitz constant of 1/δ outside the disk of radius δ.
+
+
 ### Additional verified lemmas
 
 - [PSD trace-product equality](AudenaertPSDTraceProductEquality.lean): equality in the Frobenius/trace-product inequality for a PSD block matrix holds exactly when each cross-entry inequality saturates.
@@ -251,3 +273,13 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Disjoint interior pair deficit](HertlingTwoGroupDisjointInteriorPairs.lean): distinct pairs in each group give a cumulative variance deficit under a shared interior distance and fixed group sums.
 - [Variable-slack disjoint pairs](HertlingDisjointPairsVariableSlack.lean): the variance deficit controls twice the sum of squared individual feasible slacks divided by sample size.
 - [Optimal outward pair spread](HertlingOptimalPairSpread.lean): the exact maximum feasible spread with fixed pair sum, its square-sum gain, and attainment of an endpoint.
+
+### Hertling endpoint-path estimates
+
+- [Outward-pair termination](HertlingEndpointPairTermination.lean): actual list steps terminate with at most one strict interior entry.
+- [Convex monotonicity of one outward step](HertlingEndpointPairConvexMonotonicity.lean): strict gain for a strictly convex function.
+- [Convex monotonicity along an endpoint path](HertlingConvexEndpointPath.lean): actual finite paths, with strictness along nonempty strictly convex paths.
+- [Strong-convex endpoint gap](HertlingStrongConvexEndpointGap.lean): the square-sum gain controls the function-sum gain via the convex quadratic shift.
+- [Normalized strong-convex variance gain](HertlingStrongConvexVarianceGain.lean): centered variance comparison for equal-size equal-sum lists along actual paths, including the empty path.
+- [Strong-convex outward-step movement cost](HertlingStrongConvexPairMovementCost.lean): a strong-convex gain of at least the modulus times squared displacement for the actual endpoint-pair move.
+- [Strong-convex path movement cost](HertlingStrongConvexPathMovementCost.lean): the sum of squared witnessed outward moves along an actual path is controlled by the function-sum gain.
