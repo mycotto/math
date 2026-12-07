@@ -360,3 +360,14 @@ The local results do not establish the full Abrikosov or Audenaert conjectures.
 - [HertlingStrongConvexMatchingPerturbation](HertlingStrongConvexMatchingPerturbation.lean): Uniform perturbations smaller than half the strong-convexity matching gap preserve the unique optimizer.
 
 The local results do not establish the full Abrikosov or Audenaert conjectures.
+
+## Verified additions: lowest-level density, trace equality, and matching stability
+
+- [AbrikosovLLLNonconstantDensity](AbrikosovLLLNonconstantDensity.lean): A smooth nonzero lowest-Landau-level field cannot have constant modulus on an open set in nonzero constant magnetic field.
+- [AbrikosovPeriodicCellBetaVariance](AbrikosovPeriodicCellBetaVariance.lean): The cell density variance equals the beta excess over one, with a cell equality criterion.
+- [AudenaertP6PSDEquality](AudenaertP6PSDEquality.lean): For a positive semidefinite complex block, equality in the coefficient-30 sixth-trace bound holds exactly when the off-diagonal block vanishes.
+- [AudenaertP6PSDGramStrict](AudenaertP6PSDGramStrict.lean): For the actual positive semidefinite block, a nonzero off-diagonal block gives strictly positive fourth-word Gram contribution.
+- [HertlingStrongConvexAdjacentGap](HertlingStrongConvexAdjacentGap.lean): Adjacent separation bounds suffice for the quantitative strong-convexity matching gap.
+- [HertlingStrongConvexDataPerturbation](HertlingStrongConvexDataPerturbation.lean): A coordinatewise Lipschitz bound controls the total matching perturbation and preserves the unique optimal matching.
+
+The local results do not establish the full Abrikosov or Audenaert conjectures.
