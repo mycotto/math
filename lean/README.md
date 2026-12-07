@@ -222,6 +222,11 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Fejér projection squared steps](GoebelFejerProjectionSquaredSteps.lean): bounds the sum of squared projection increments by the initial squared distance, including for the midpoint orbit projected onto its fixed-point set.
 - [Rigidity of two-group variance extremizers](HertlingTwoGroupExtremizerRigidity.lean): any feasible maximizing sample has at most one strict interior entry per group. This is a finite-list result, not a spectral theorem.
 - [Hertling total endpoint-path movement](HertlingStrongConvexPathTotalMovement.lean): Cauchy–Schwarz bounds the cumulative recorded movement by the strong-convexity gain and the number of steps.
+- [Hertling endpoint-path observable stability](HertlingEndpointPathObservableStability.lean): the change of a Lipschitz observable sum is bounded by the recorded movement and hence by the strong-convexity gain.
+- [Hertling terminal observable stability](HertlingTerminalObservableStability.lean): an actual terminating redistribution path satisfies quantitative stability for Lipschitz observable sums.
+- [Hertling local observable stability](HertlingIntervalLocalObservableStability.lean): quantitative path bounds for observables Lipschitz only on the actual interval.
+- [Sixth-power Audenaert scalar witnesses](AudenaertP6SharpScalarABD.lean): exact real symmetric 2×2 trace excess and witnesses approaching 1/6 and 1/30; not the full matrix upper bound.
+- [Hertling coordinatewise coupling](HertlingEndpointPathCoordinateCoupling.lean): the actual same-position L¹ change along endpoint paths is controlled by movement and the strong-convexity gain.
 
 ### Abrikosov triangular states (revised preprint)
 
@@ -262,6 +267,13 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Nearest unit-modulus projection](AbrikosovGLVacuumRadialProjection.lean): explicit measurable radial projection and integrated squared-distance control by the vacuum potential excess.
 - [Classical planar gauge covariance](AbrikosovClassicalGaugeCovariance.lean): actual complex Fréchet derivatives under a smooth phase and pointwise anisotropic kinetic invariance; no Sobolev or global optimality claim.
 - [Radial projection away from zero](AbrikosovGLVacuumProjectionAwayZero.lean): exact polar distance decomposition and a Lipschitz constant of 1/δ outside the disk of radius δ.
+- [Classical gauge curl invariance](AbrikosovClassicalGaugeCurlInvariance.lean): the actual planar curl of a C² gradient vanishes, so adding it to a differentiable potential preserves curl.
+- [Sharp radial projection constant](AbrikosovGLVacuumProjectionSharp.lean): antipodal points of modulus δ attain the Lipschitz constant 1/δ outside the disk of radius δ.
+- [Classical gauge invariance of Ginzburg–Landau energy](AbrikosovClassicalGaugeEnergyInvariant.lean): phase and gradient gauge transformations preserve the classical energy density; no Sobolev claim.
+- [Fréchet derivative of radial projection](AbrikosovGLVacuumProjectionDerivative.lean): the real derivative of unit-modulus projection off the origin.
+- [Classical gauge action on planar fields](AbrikosovClassicalGaugeAction.lean): addition and inverse laws for classical gauge transformations on the actual configuration space.
+- [Geometry of the radial projection derivative](AbrikosovGLVacuumProjectionDerivativeGeometry.lean): radial kernel, tangential scaling and exact operator norm off zero.
+- [Classical gauge transport of minimizers](AbrikosovClassicalGaugeMinimizerTransport.lean): minimizers and energy values correspond for a classical admissible family and its actual gauge image; no triangular global optimality claim.
 
 
 ### Additional verified lemmas
