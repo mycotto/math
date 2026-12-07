@@ -295,3 +295,20 @@ These exact sources compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11
 - [Normalized strong-convex variance gain](HertlingStrongConvexVarianceGain.lean): centered variance comparison for equal-size equal-sum lists along actual paths, including the empty path.
 - [Strong-convex outward-step movement cost](HertlingStrongConvexPairMovementCost.lean): a strong-convex gain of at least the modulus times squared displacement for the actual endpoint-pair move.
 - [Strong-convex path movement cost](HertlingStrongConvexPathMovementCost.lean): the sum of squared witnessed outward moves along an actual path is controlled by the function-sum gain.
+
+## Verified additions: magnetic boundary and stability lemmas
+
+- [Magnetic-periodic flux quantization](AbrikosovMagneticPeriodicFluxCompatibility.lean): a nonzero field obeying the two boundary laws forces integer flux; gauge coboundaries are tracked.
+- [Magnetic translation of boundary twists](AbrikosovMagneticTranslationTwistTransport.lean): the explicit magnetic shift realizes arbitrary twist increments at nonzero signed flux; not a statement about the spectral gap.
+- [Sixth-trace coefficient as a sum of squares](AudenaertP6CommutingGramSOS.lean): uses commuting left/right multiplication by a Hermitian matrix to express the trace contribution by Frobenius squares.
+- [Noncommuting sixth-trace coefficients](AudenaertP6TraceWordCoefficients.lean): identifies coefficients two and four by enumerating words and using trace cyclicity.
+- [Euclidean coupling along an endpoint path](HertlingEndpointPathL2Coupling.lean): the actual coordinate-square displacement is bounded by the movement and strong-convexity gain.
+- [Sharp zero-sum ℓ²/ℓ¹ comparison](HertlingZeroSumL2Equality.lean): classifies equality on equal-sum coordinate lists and gives an explicit two-coordinate sharp witness.
+
+These are scoped Lean modules. They do not certify Abrikosov triangular-lattice global optimality or settle the full Audenaert conjecture.
+
+## Verified additions: covariant kinetic identity and transport
+
+- [Classical kinetic and current identity](AbrikosovCovariantKineticCurrentIdentity.lean): the pointwise covariant kinetic energy splits into the complex derivative square, the magnetic term and the curl of the current; no integrated estimate or lattice optimality.
+- [Rectangular Hermitian sixth-trace residual](AudenaertP6RectangularHermitianResidual.lean): an exact three-square Frobenius expression after subtracting the sharp Hermitian ABD lower contribution to the sixth-trace coefficient.
+- [Monotone squared coordinate transport](HertlingMonotoneSquaredTransport.lean): sorted matching minimizes the squared coordinate transport of the two finite lists and inherits the endpoint path stability bound.
