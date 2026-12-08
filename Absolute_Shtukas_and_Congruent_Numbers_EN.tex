@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sha}{\mathrm{Sha}}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\rad}{rad}
+\title{Absolute Shtukas and the Congruent Number Problem\\[3pt]
+\large Conditional Criteria from Selmer Parity and Leading Central Derivatives}
+\author{Ma Yicen}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We specify arithmetic inputs that a theory of absolute shtukas would have to supply to resolve versions of the congruent number problem. For positive squarefree integers congruent to 5, 6, or 7 modulo 8, an endomorphism squaring to minus the identity on the rational 2-adic Tate module of the Tate--Shafarevich group would suffice, by known Selmer parity. A finite alternative asks for an alternating pairing on the pure 2-Selmer group whose radical maps trivially to the Tate--Shafarevich group. For arbitrary analytic rank, a nonzero Selmer exterior class arising from the leading central derivative would imply the converse to Tunnell's criterion if its image in the corresponding exterior power of the obstruction space vanishes. The implications are proved here. The proposed geometric inputs are not established, and neither the congruent number conjecture nor the rank part of BSD is claimed.
+\end{abstract}
+
+\section{Congruent numbers and central vanishing}
+For a positive squarefree integer $n$, put $E_n:y^2=x(x-n)(x+n)$, $m_n=\rk E_n(\Q)$, $L_n(s)=L(E_n,s)$, and $r_n=\ord_{s=1}L_n(s)$. The area of a rational triangle changes by a rational square under a rational rescaling, so it is enough to consider squarefree integers. For the classes $5,6,7\pmod 8$, removing a square factor preserves the residue class, since that factor is the square of an odd integer.
+
+For $(x,y)\in E_n(\Q)$ with $y\ne0$, the three positive rational numbers
+\[
+a=\frac{|x^2-n^2|}{|y|},\qquad b=\frac{2n|x|}{|y|},\qquad c=\frac{x^2+n^2}{|y|}
+\]
+satisfy $a^2+b^2=c^2$ and $ab=2n$. The first equality is a polynomial identity and the second uses the curve equation. Conversely, a rational right triangle with legs $a,b$ and hypotenuse $c$, with $ab=2n$, gives the point
+\[
+x=\frac{n(c+a)}b,\qquad y=\frac{2n^2(c+a)}{b^2}.
+\]
+The rational torsion consists exactly of the identity and the three points with $y=0$ \cite[\S3.12]{KD}. Thus $n$ is congruent if and only if $m_n>0$. For instance $(-4,6)\in E_5(\Q)$ yields $(3/2,20/3,41/6)$.
+
+The global root number is $-1$ for $n\equiv5,6,7\pmod8$ and $+1$ for $n\equiv1,2,3\pmod8$ \cite[\S3.12]{KD}. Hence $r_n$ is odd in the first family and even in the second. We distinguish the classical assertion that all members of the first family are congruent from the stronger assertion that $L_n(1)=0$ implies $m_n>0$ for every $n$. The latter would furnish the full converse to Tunnell's criterion \cite{Tunnell}. Analytic ranks zero and one are already covered by the theorems of Gross--Zagier and Kolyvagin and their standard consequences \cite{Wiles}.
+
+\section{Parity on the divisible obstruction space}
+For a prime $\ell$, write $V_\ell E_n=T_\ell E_n\otimes_{\Z_\ell}\Q_\ell$ and put
+\[
+\begin{split}
+M_{n,\ell}&=E_n(\Q)\otimes_{\Z}\Q_\ell,\qquad
+S_{n,\ell}=H_f^1(\Q,V_\ell E_n),\\
+J_{n,\ell}&=T_\ell\Sha(E_n/\Q)\otimes_{\Z_\ell}\Q_\ell.
+\end{split}
+\]
+Here $H_f^1$ is the rational Selmer space with local Kummer conditions; the transition maps in $T_\ell\Sha$ are multiplication by $\ell$. In particular, $\dim J_{n,\ell}$ measures the corank of the divisible part of $\Sha[\ell^\infty]$. The inverse limit of the finite Kummer sequences, followed by rationalization, gives the exact sequence \cite[Ch.~IV, \S2]{Milne}
+\begin{equation}\label{eq:kummer}
+0\longrightarrow M_{n,\ell}\longrightarrow S_{n,\ell}
+\xrightarrow{q_{n,\ell}}J_{n,\ell}\longrightarrow0 .
+\end{equation}
+
+\begin{theorem}[A parity criterion]\label{thm:parity}
+Let $n\equiv5,6,7\pmod8$ be positive and squarefree. If $\dim_{\Q_2}J_{n,2}$ is even, then $m_n$ is odd and $n$ is congruent. In particular, it suffices to construct a $\Q_2$-linear endomorphism $\iota_n$ of $J_{n,2}$ with $\iota_n^2=-\mathrm{id}$, or a nondegenerate alternating bilinear form on that space. For the classical conjecture, these inputs are only needed when $r_n\ge3$.
+\end{theorem}
+\begin{proof}
+The $2$-parity theorem over $\Q$ gives $\dim_{\Q_2}S_{n,2}\equiv r_n\equiv1\pmod2$ \cite[Thm.~1.4]{DD}. Subtract $\dim J_{n,2}$ in \eqref{eq:kummer}. Since $-1$ is not a square in $\Q_2$, an operator as above makes $J_{n,2}$ into a vector space over $\Q_2(i)$, so its dimension over $\Q_2$ is even. A nondegenerate alternating form also forces even dimension. When $r_n=1$, the rank-one theorem gives $m_n=1$ directly.
+\end{proof}
+
+The target is $J_{n,2}$ over $\Q$, not the entire odd-dimensional Selmer space. The existing complex multiplication $[i](x,y)=(-x,iy)$ over $\Q(i)$ anticommutes with complex conjugation and interchanges the two eigenspaces. It does not give the claimed operator over $\Q$. The classical Cassels--Tate pairing is nondegenerate only after quotienting by the maximal divisible subgroup, so it does not pair the directions measured by $J_{n,2}$ \cite{PS}. One concrete geometric target is to produce a space $H_n$ with $U^2=-\mathrm{id}$, a surjection $H_n\longrightarrow J_{n,2}$, and a proof that its kernel is $U$-stable. Then $U$ descends. As an abstract linear-algebra condition, the existence of $\iota_n$ is equivalent to even dimension; a construction independent of the desired rank is the missing input.
+
+\section{A finite two-descent criterion}
+Let $\kappa$ denote the Kummer map modulo 2, $A_n=E_n(\Q)/E_n(\Q)_{\rm tors}$, and
+\[
+U_n=\Sel_2(E_n/\Q)/\kappa(E_n(\Q)_{\rm tors}).
+\]
+The finite Kummer sequence gives
+\begin{equation}\label{eq:pure}
+0\longrightarrow A_n/2A_n\longrightarrow U_n
+ \xrightarrow{\pi_n}\Sha(E_n/\Q)[2]\longrightarrow0 .
+\end{equation}
+Monsky's two-descent calculation gives odd $\F_2$-dimension for $U_n$ in the residue classes $5,6,7\pmod8$ \cite[Appendix]{Monsky}.
+
+\begin{proposition}[An alternating pairing on the pure Selmer group]\label{prop:pure}
+In these classes, suppose $b_n$ is an alternating $\F_2$-bilinear form on $U_n$ and $\pi_n(\rad b_n)=0$. Then $n$ is congruent.
+\end{proposition}
+\begin{proof}
+An alternating form has even rank, including in characteristic two: if it is nonzero, split off a two-dimensional plane on a pair with pairing 1 and induct on the orthogonal complement. Because $U_n$ is odd-dimensional, its radical is nonzero. By \eqref{eq:pure}, the assumed containment places a nonzero radical vector in $A_n/2A_n$.
+\end{proof}
+
+For a geometric test of this containment, let a nonzero radical class $u$ be represented by a two-covering $C_u$. Its underlying genus-one torsor represents $\xi=\pi_n(u)$, with $2\xi=0$. An integral zero-cycle of odd degree on $C_u$ suffices. For each closed point with residue field $F$, restriction trivializes $\xi$ over $F$, and corestriction gives $[F:\Q]\xi=0$. Adding the relations with the integral multiplicities gives $(\deg Z)\xi=0$. Together with $2\xi=0$, this implies $\xi=0$. It suffices to find such a cycle for one nonzero radical class; rational coefficients do not give the needed odd-degree obstruction. Conversely, if a nonzero Mordell--Weil class is already known, one can choose a pairing with that class spanning its radical. Thus constructing the pairing independently of a point is essential for this to be a useful route.
+
+\section{From a leading derivative to a rational point}
+Let $E=E_1$ and $K_n=\Q(\sqrt{-n})$. The quadratic twist $E^{(-n)}$ is $E_n$, and quadratic base change gives
+\[
+L(E/K_n,s)=L(E,s)L_n(s).
+\]
+Tunnell's formula gives $L(E,1)>0$ \cite{Tunnell}. When $r=r_n\ge1$, the Leibniz rule therefore gives
+\begin{equation}\label{eq:leading}
+L^{(r)}(E/K_n,1)=L(E,1)L_n^{(r)}(1)\ne0.
+\end{equation}
+These are ordinary derivatives; the corresponding Taylor coefficient is divided by $r!$.
+
+\begin{theorem}[Exterior Selmer criterion]\label{thm:wedge}
+Let $\mathcal N$ be a set of positive squarefree integers. Suppose that for each $n\in\mathcal N$ with $r=r_n\ge2$, there is a prime $\ell$ and the following three arithmetic inputs:
+\begin{enumerate}
+\item A cycle $C_{n,r}$ arising from $r$ modifications for $(E,K_n)$, and a geometric pairing $I_{n,r}$ such that \eqref{eq:leading} implies $I_{n,r}(C_{n,r},C_{n,r})\ne0$. An identity with a specified nonzero normalization factor would suffice.
+\item An arithmetic realization $z_{n,r,\ell}\in\bigwedge^r S_{n,\ell}$, with the required local Selmer conditions, for which nonvanishing of the geometric pairing implies $z_{n,r,\ell}\ne0$.
+\item For the same class, $(\bigwedge^r q_{n,\ell})(z_{n,r,\ell})=0$.
+\end{enumerate}
+Then $L_n(1)=0$ implies $m_n>0$ for every $n\in\mathcal N$.
+\end{theorem}
+\begin{proof}
+Analytic rank one is known. For $r\ge2$, split \eqref{eq:kummer} as a sequence of vector spaces. The quotient on the $r$th exterior power retains exactly the summand in which all factors come from the complement of $M_{n,\ell}$. Thus
+\[
+\ker(\bigwedge^r q_{n,\ell})
+=M_{n,\ell}\wedge\bigwedge^{r-1} S_{n,\ell}.
+\]
+By the three hypotheses this kernel contains a nonzero class, forcing $M_{n,\ell}\ne0$.
+\end{proof}
+
+There is no decomposability requirement. The stronger condition $0\ne z_{n,r,\ell}\in\bigwedge^r M_{n,\ell}$ would give at least $r$ independent points. The bound $\dim J_{n,\ell}<r$ would instead make the quotient-vanishing condition automatic. For the classical conjecture only actual odd ranks $r\ge3$ are needed; for the full Tunnell converse the positive even ranks must also be treated. In particular, in rank two the theorem excludes $m_n=0$ under its hypotheses, but does not establish $m_n=2$.
+
+\section{Signs, local hypotheses, and Tunnell's criterion}
+Yun and Zhang's function-field identity \cite[Thms.~1.2--1.3]{YZ} provides a model for the first input of Theorem~\ref{thm:wedge}. In the all-minus projection, the commuting leg involutions $t_j$ yield the formal identity
+\[
+C=2^{-r}\prod_{j=1}^r(1-t_j)Z,\qquad
+(t_1\cdots t_r)C=(-1)^r C .
+\]
+If a number-field analogue identifies arithmetic conjugation $\sigma$ with the diagonal involution, odd $r$ permits an equivariant map into the anti-invariant part of $E(K_n)$, but still does not prove that the image has positive canonical height. For even $r$, an equivariant linear map $\Phi$ kills the anti-invariant projection, $(1-\sigma)\Phi(C)=0$. An exterior-power realization can retain even-parity information, but its comparison and quotient-vanishing must be proved. The function-field theorem uses squarefree level and disjointness between level and quadratic ramification. The number-field prototype already has conductor $32$ at $E_1$, and for $n=2p$ with $p\equiv1\pmod8$ the discriminant of $K_n$ is $-8p$. A comparison must address additive reduction and ramification at 2, the conditions at primes dividing $n$, and the archimedean normalization. The item on absolute shtukas in Alp\"oge's announcement \cite{Alpoge} is a proposed direction; none of these comparisons is inferred from it here.
+
+For root number $-1$, write $\Lambda_n(s)=G_n(s)L_n(s)$ for the completed function, with $G_n(1)\ne0$. Oddness about the central point gives $\Lambda_n''(1)=0=L_n(1)$. Consequently
+\[
+L_n''(1)=-2\frac{G_n'(1)}{G_n(1)}L_n'(1).
+\]
+For $r_n\ge3$ the right side is zero; for $r_n=1$ it is determined by the first derivative. A second derivative that is a nonzero leading term is therefore a rank-two, root-number-$+1$ phenomenon.
+
+Set $(h,m)=(2,n)$ for odd $n$ and $(h,m)=(4,n/2)$ for even $n$. For $k\in\{8,32\}$ define
+\[
+R_k=\#\{(x,y,z)\in\Z^3:h x^2+y^2+kz^2=m\}.
+\]
+Tunnell's formula gives $L_n(1)=0$ if and only if $R_8=2R_{32}$ \cite{Tunnell}. Analytic rank zero implies $m_n=0$. If the hypotheses of Theorem~\ref{thm:wedge} hold for all positive squarefree integers of analytic rank at least two, then
+\[
+n\mbox{ is congruent}\quad\Longleftrightarrow\quad R_8=2R_{32}.
+\]
+For $n=226$ these counts are $(16,8)$, and the point $(-98,2016)$ gives the triangle \((144/7,\allowbreak\ 791/36,\allowbreak\ 7585/252)\). For $n=82$ the counts are $(8,8)$, so the necessary condition alone rules out congruence.
+
+\section{A congruent number invisible to the second derivative}
+Take $n=1254=2\cdot3\cdot11\cdot19$. The points
+\[
+P_1=(-1058,21896),\quad P_2=(-912,25992),\quad P_3=(-528,26136)
+\]
+lie on $E_n$. In the complete two-descent coordinates $(x,x-n)$, evaluated as square classes and with the usual special evaluation at the 2-torsion \cite[Ch.~IV]{Milne}, the images of $(0,0),(n,0),P_1,P_2,P_3$ are respectively
+\[
+(-1,-1254),\quad(1254,2),\quad(-2,-2),\quad(-57,-6),\quad(-33,-22).
+\]
+Suppose an $\F_2$-linear combination with coefficients $u,v,a,b,c$ is zero. The 19-adic valuation in the second coordinate gives $u=0$. The 19-, 11-, and 3-adic valuations in the first coordinate give $v+b=0$, $v+c=0$, and $v+b+c=0$, respectively. Hence $v=b=c=0$, and the square class of $-2$ forces $a=0$. The three points are therefore independent modulo 2 after quotienting by torsion, so $m_n\ge3$. Since $n\equiv6\pmod8$, the analytic rank is odd. It cannot be one by the rank-one theorem, so $L_n(1)=L_n'(1)=L_n''(1)=0$. The single point $P_2$ gives the triangle $(57/2,88,185/2)$.
+
+\paragraph{Scope and disclosure.} This note proves conditional implications, not the existence of the proposed absolute-shtuka correspondences or a solution of the congruent number conjecture. AI tools assisted manuscript preparation and translation.
+
+\begin{thebibliography}{9}
+\bibitem{KD} L. Cowland Kellock and V. Dokchitser, \emph{Root numbers and parity phenomena}, Bull. Lond. Math. Soc. 55 (2023), 2557--2597. \href{https://doi.org/10.1112/blms.12931}{doi:10.1112/blms.12931}.
+\bibitem{Tunnell} J. B. Tunnell, \emph{A classical Diophantine problem and modular forms of weight 3/2}, Invent. Math. 72 (1983), 323--334. \href{https://doi.org/10.1007/BF01389327}{doi:10.1007/BF01389327}.
+\bibitem{Wiles} A. Wiles, \emph{The Birch and Swinnerton-Dyer conjecture}, \href{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}{Clay Mathematics Institute problem description}.
+\bibitem{DD} T. Dokchitser and V. Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients modulo squares}, Ann. of Math. 172 (2010), 567--596. \href{https://annals.math.princeton.edu/2010/172-1/p11}{Journal version}.
+\bibitem{Milne} J. S. Milne, \emph{Elliptic Curves}, 2nd ed., 2020. \href{https://jmilne.org/math/Books/EC2.pdf}{Author's edition}.
+\bibitem{PS} B. Poonen and M. Stoll, \emph{The Cassels--Tate pairing on polarized abelian varieties}, Ann. of Math. 150 (1999), 1109--1149. \href{https://math.mit.edu/~poonen/papers/sha.pdf}{Author's copy}.
+\bibitem{Monsky} D. R. Heath-Brown, \emph{The size of Selmer groups for the congruent number problem, II}, with an appendix by P. Monsky, Invent. Math. 118 (1994), 331--370. \href{https://scholarworks.brandeis.edu/esploro/outputs/journalArticle/The-size-of-Selmer-groups-for/9924117679301921}{Bibliographic record}.
+\bibitem{YZ} Z. Yun and W. Zhang, \emph{Shtukas and the Taylor expansion of $L$-functions (II)}, Ann. of Math. 189 (2019), 393--526. \href{https://doi.org/10.4007/annals.2019.189.2.2}{doi:10.4007/annals.2019.189.2.2}.
+\bibitem{Alpoge} L. Alp\"oge, \href{https://x.com/__alpoge__/status/2130080183470411888}{Public announcement}, December 2026, item 6. Cited for the proposed terminology and motivation only.
+\end{thebibliography}
+\end{document}

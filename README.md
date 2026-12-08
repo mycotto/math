@@ -50,6 +50,7 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-08 | [Absolute Shtukas and the Congruent Number Problem: Conditional Criteria from Selmer Parity and Leading Central Derivatives](https://doi.org/10.5281/zenodo.24973322) | [PDF](Absolute_Shtukas_and_Congruent_Numbers_EN.pdf) · [LaTeX source](Absolute_Shtukas_and_Congruent_Numbers_EN.tex) |
 | 2026-12-07 | [Four-Variable Sections and Low-Order Relations in the Artinian Berger Conjecture](https://doi.org/10.5281/zenodo.24917536) | [PDF](Artinian_Berger_Section_Bounds.pdf) · [Reproducibility files](Artinian_Berger_Section_Bounds_Reproducibility.zip) |
 | 2026-12-06 | [Triangular Abrikosov States near the Upper Critical Field: Planar Crystallization, Straight Vortex Lines, and Transverse Flux](https://doi.org/10.5281/zenodo.24890076) | [PDF](Abrikosov_Triangular_States_Ma_Yicen_2026-12-06.pdf) |
 | 2026-12-05 | [Durfee–Saito Inequalities for Two Newton Families](https://doi.org/10.5281/zenodo.24860993) | [PDF](Durfee_Saito_Newton_Families.pdf) · [Source and checks](Durfee_Saito_Newton_Families_Checks.zip) |

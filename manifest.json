@@ -1,6 +1,29 @@
 {
   "records": [
     {
+      "record": "24973322",
+      "doi": "10.5281/zenodo.24973322",
+      "title": "Absolute Shtukas and the Congruent Number Problem: Conditional Criteria from Selmer Parity and Leading Central Derivatives",
+      "publication_date": "2026-12-08",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "Absolute_Shtukas_and_Congruent_Numbers_EN.pdf",
+          "bytes": 83336,
+          "sha256": "1d9369ac2bab802d9d9b8d2555828b3ef5e8e925777be519fff1aa58b7d22e7b"
+        },
+        {
+          "path": "Absolute_Shtukas_and_Congruent_Numbers_EN.tex",
+          "bytes": 15819,
+          "sha256": "91fdd91b5b0171448ce60964f4b1a79b89e4d5fff96aef409d2f582c5de393d7"
+        }
+      ]
+    },
+    {
       "record": "24917536",
       "doi": "10.5281/zenodo.24917536",
       "title": "Four-Variable Sections and Low-Order Relations in the Artinian Berger Conjecture",
