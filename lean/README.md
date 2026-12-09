@@ -8,6 +8,10 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 
 Follow the pinned toolchain and instructions in each archive. Recent standalone proofs use Lean `4.33.1` with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. In the corresponding project, use `lake env lean /path/to/File.lean`; build local imports first when needed. Audit the exact declaration with `#print axioms`.
 
+## Verified auxiliary lemmas (2026-12-08)
+
+See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md), covering Goebel–Kirk iteration, Audenaert Gram bounds, and Hertling finite matching costs.
+
 ## Verified follow-up lemmas (2026-12-05)
 
 - **Audenaert, p = 4:** [general Hermitian diagonal-block equality](AudenaertP4GeneralDiagonalGramEquality.lean) with smaller-dimension bound, the Gram scalar condition, and both mixed products vanishing. See also the [zero-diagonal case](AudenaertP4ZeroDiagonalGramEquality.lean). This is not the full Schatten compression conjecture.
