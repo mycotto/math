@@ -1,0 +1,130 @@
+{
+  "verification_mode": "full rebuild + directed intervals + exact checks",
+  "completed_utc": "2026-12-09T05:36:09.351593+00:00",
+  "fixed_degree_of_old_seed": 123,
+  "fixed_auxiliary_core_dimension": 114,
+  "magnetic_period_scan": false,
+  "all_program_gates_passed": true,
+  "scope": "Numerical and exact-arithmetic gates of the analytic computer-assisted proof; see the accompanying theorem and proofs.",
+  "stages": [
+    {
+      "stage": "trigonometric_products",
+      "exit_code": 0,
+      "log": "verification_logs/trigonometric_products.log"
+    },
+    {
+      "stage": "exact_input_identities",
+      "exit_code": 0,
+      "log": "verification_logs/exact_input_identities.log"
+    },
+    {
+      "stage": "unchanged_old_seed",
+      "exit_code": 0,
+      "log": "verification_logs/unchanged_old_seed.log"
+    },
+    {
+      "stage": "compile_finite_core",
+      "exit_code": 0,
+      "log": "verification_logs/compile_finite_core.log"
+    },
+    {
+      "stage": "finite_core",
+      "exit_code": 0,
+      "log": "verification_logs/finite_core.log"
+    },
+    {
+      "stage": "integer_inverse_residual",
+      "exit_code": 0,
+      "log": "verification_logs/integer_inverse_residual.log"
+    },
+    {
+      "stage": "compile_infinite_cross_columns",
+      "exit_code": 0,
+      "log": "verification_logs/compile_infinite_cross_columns.log"
+    },
+    {
+      "stage": "infinite_cross_columns",
+      "exit_code": 0,
+      "log": "verification_logs/infinite_cross_columns.log"
+    },
+    {
+      "stage": "infinite_homogeneous_tail",
+      "exit_code": 0,
+      "log": "verification_logs/infinite_homogeneous_tail.log"
+    },
+    {
+      "stage": "compile_compact_homogeneous_sign",
+      "exit_code": 0,
+      "log": "verification_logs/compile_compact_homogeneous_sign.log"
+    },
+    {
+      "stage": "compact_homogeneous_sign",
+      "exit_code": 0,
+      "log": "verification_logs/compact_homogeneous_sign.log"
+    },
+    {
+      "stage": "compact_error_and_cover",
+      "exit_code": 0,
+      "log": "verification_logs/compact_error_and_cover.log"
+    },
+    {
+      "stage": "compile_old_seed_core_contacts",
+      "exit_code": 0,
+      "log": "verification_logs/compile_old_seed_core_contacts.log"
+    },
+    {
+      "stage": "old_seed_core_contacts",
+      "exit_code": 0,
+      "log": "verification_logs/old_seed_core_contacts.log"
+    },
+    {
+      "stage": "compile_old_seed_infinite_tail",
+      "exit_code": 0,
+      "log": "verification_logs/compile_old_seed_infinite_tail.log"
+    },
+    {
+      "stage": "old_seed_infinite_tail",
+      "exit_code": 0,
+      "log": "verification_logs/old_seed_infinite_tail.log"
+    },
+    {
+      "stage": "compile_old_common_root_error",
+      "exit_code": 0,
+      "log": "verification_logs/compile_old_common_root_error.log"
+    },
+    {
+      "stage": "old_common_root_error",
+      "exit_code": 0,
+      "log": "verification_logs/old_common_root_error.log"
+    },
+    {
+      "stage": "old_seed_complete_correction",
+      "exit_code": 0,
+      "log": "verification_logs/old_seed_complete_correction.log"
+    },
+    {
+      "stage": "compile_low_radius_gluing",
+      "exit_code": 0,
+      "log": "verification_logs/compile_low_radius_gluing.log"
+    },
+    {
+      "stage": "low_radius_gluing",
+      "exit_code": 0,
+      "log": "verification_logs/low_radius_gluing.log"
+    },
+    {
+      "stage": "upper_halfline_gluing",
+      "exit_code": 0,
+      "log": "verification_logs/upper_halfline_gluing.log"
+    }
+  ],
+  "key_output_sha256": {
+    "prior/source/checks/half_coupling_local_floor.json": "4684e244042573f51080fa5cace7b7fbf7d8365d245a8e174484c33e713e7c22",
+    "rigorous_core/core_intervals.txt": "19fe64355221d26c6e24c5ebe84d5f51563d5587689107d7681e00ecb8233269",
+    "rigorous_core/kappa_core_center.txt": "489c5016171ea561bd36378a8b9bd6ba38f67cc9e8b662c425fdc8a0b97e7a49",
+    "rigorous_core/homogeneous_sign_cover.txt": "62153d11ead273432dc65b8340a12f17464450984acdeb29a112bec75328f1fd",
+    "rigorous_glue/seed_core_intervals.txt": "7037b2639300e649a7f48942dc3d5e989c41ff15d04531cb30aca3603e1a6c2e",
+    "rigorous_glue/low_glue_bounds.txt": "36c901f18d7508130a04322051c406c07f66d57182e62d9c90afbacd5474c811",
+    "rigorous_glue/high_glue_bounds.json": "e7c9bfd67b9dc95a0bd2a12c705ad6bcfd724a3bf7b9a771fff739db1a4bfc49"
+  }
+}
