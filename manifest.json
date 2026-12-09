@@ -1,6 +1,29 @@
 {
   "records": [
     {
+      "record": "25009579",
+      "doi": "10.5281/zenodo.25009579",
+      "title": "Complete Rigidity of Optimal Two-Band Abrikosov States and a Global Square Phase",
+      "publication_date": "2026-12-09",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/abrikosov-half-coupling/Two_Band_Abrikosov_Rigidity_and_Square_Phase.pdf",
+          "bytes": 263624,
+          "sha256": "47cc67783ea9c39ed5967c0d4339f7ccefe3f023b2af9682b5531461eef22271"
+        },
+        {
+          "path": "related-problems/abrikosov-half-coupling/Two_Band_Rigidity_Source.zip",
+          "bytes": 34220,
+          "sha256": "96f8649bc7b376e222612207da5de38d3f2e692312f94316dd5a0e5d4003cad0"
+        }
+      ]
+    },
+    {
       "record": "24973322",
       "doi": "10.5281/zenodo.24973322",
       "title": "Absolute Shtukas and the Congruent Number Problem: Conditional Criteria from Selmer Parity and Leading Central Derivatives",
