@@ -20,4 +20,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Martinet's nine-dimensional conjecture and generation modulo two](martinet-nine-dimensional-conjecture/): preprint addressing Conjecture 1.4 by completing the cyclic quotient cases.
 
+- [The exceptional square class in the Browning–Chan theorem](exceptional-square-class/): unconditional density and fixed moments of integral points off the rational two-torsion.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
