@@ -16,4 +16,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Quadratic twists with a point of almost minimal height](quadratic-twists-small-height/): English preprint on family-level counting; not an individual-rank or BSD criterion.
 
+- [Rank Bounds for Integral Points on Quadratic Twists via Local Reduction and Spherical Codes](integral-points-on-quadratic-twists/): unconditional rank base 2; base 1.6112 conditional on rational abc.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
