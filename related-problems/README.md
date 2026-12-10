@@ -14,4 +14,6 @@ This index separates special cases, reductions and neighboring questions from co
 | Fröberg and Tingley | [Degree bounds](../24375612-froberg.pdf) · [strictly convex spaces with a nonsmooth point](../23094991-a-proof-of-tingley-s-conjecture-for-finite-dimensional-real-strictly-convex-spaces-wi.pdf) | Keep the degree and norm hypotheses; no unrestricted statement follows from these records. |
 | Plane-branch Bernoulli moments | [Manuscript](../Bernoulli_Moments_of_Plane_Branches.pdf) · [centered sine sum in Lean](../lean/CenteredRectangle.lean) | The Lean file checks the finite-sum identity, not the full spectral-moment theorem. |
 
+- [Quadratic twists with a point of almost minimal height](quadratic-twists-small-height/): English preprint on family-level counting; not an individual-rank or BSD criterion.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
