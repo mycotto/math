@@ -18,4 +18,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Rank Bounds for Integral Points on Quadratic Twists via Local Reduction and Spherical Codes](integral-points-on-quadratic-twists/): unconditional rank base 2; base 1.6112 conditional on rational abc.
 
+- [Martinet's nine-dimensional conjecture and generation modulo two](martinet-nine-dimensional-conjecture/): preprint addressing Conjecture 1.4 by completing the cyclic quotient cases.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
