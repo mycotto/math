@@ -4,6 +4,470 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 
 [Complete conjectures](../solved-conjectures/) · [Related problems](../related-problems/) · [James theorem index](JamesLeanIndex.md) · [Brownian exit time](mo-91179/)
 
+## Coverage by original problem
+
+**Main result** = the linked Lean proof reaches the stated original answer or a named manuscript theorem; a refutation is complete for the universal claim it disproves. **Partial result** = a special case, endpoint, or related theorem, not the full original problem. **Lemmas only** = supporting identities or estimates, not the target theorem. **No public Lean proof indexed** = the linked evidence is a manuscript or a separate certificate, not an end-to-end Lean proof in this repository.
+
+Labels describe the exact scope in the middle column, not an entire paper, peer review, or acceptance by an external problem tracker. Compilation and axiom evidence come from the linked project and audit notes; adding an index entry does not rerun Lean. [Browse every public Lean source and source archive by problem](#source-inventory-by-problem).
+
+### Main results and counterexamples
+
+| Original problem | Exact coverage | Lean proof |
+| --- | --- | --- |
+| Goebel–Kirk fixed-point threshold in real Hilbert spaces | **Main result.** Theorem 1: fixed points below π/2 for uniformly Lipschitz iterates on nonempty bounded closed convex sets, and Baillon’s sharp example on the closed ℓ² unit ball. Does not formalize the longer manuscript’s extensions. | [Theorem 1 archive](GoebelKirk_Theorem1_Lean4331.zip) · `GoebelKirk.theorem1_complete` |
+| Goebel’s Problems 18 and 5 in real c₀ | **Main result in the stated space.** Both archived threshold statements and their strict separation; not a general threshold for Banach spaces. | [c₀ archive](GoebelC0_ThresholdSeparation_Lean4331.zip) · `GoebelC0.goebel_strict_separation` |
+| Nehari extension on ℓᵖ | **Main result (Theorem 1, counterexample).** The explicit lacunary sequence gives a compact Hankel operator and no bounded matching bilateral extension for 1 < p < ∞, p ≠ 2. The general lacunarity result in Theorem 2 is outside the archive. | [Nehari archive](Nehari_Theorem1_Lean4331.zip) · `NehariPartial.theorem1` |
+| Ball’s Markov type–cotype dual estimate | **Main result (Theorem 1).** Both inequalities and the optimal prefactor 1 in the manuscript’s normalization; not its Lipschitz extension Theorem 2. | [Duality archive](Ball_Markov_Duality_Lean4331.zip) · `MarkovDuality.theorem_one` |
+| Five-dimensional Banach–Mazur distance between ℓ¹ and ℓ∞ | **Main result of the upper-bound paper.** Exact witness norms and a strict upper bound; not the exact distance. | [Banach–Mazur archive](Banach_Mazur_5_Lean4331.zip) · `BanachMazur5.main_theorem` |
+| [MathOverflow 54568](https://mathoverflow.net/questions/54568), Petrunin’s closed four-ball projection | **Main result.** An embedding of the closed four-ball in S² × ℝ² whose projection to S² is open. | [Four-ball archive](FourBall_OpenProjection_Lean4331.zip) · `FourBall.closed_four_ball_open_projection` |
+| [MathOverflow 91179](https://mathoverflow.net/questions/91179), correlated Brownian square exit | **Main result.** v3 reaches the mean exit-time formula from the center for all correlations, including both degenerate endpoints; not a claim about the full exit-time law. | [v3 scope, source, and audits](mo-91179/) · `BrownianSquareTarget.squareMeanEqualsSeries_verified` |
+| MathOverflow 233102, uniform Kolmogorov-width product inequality | **Main result (counterexample).** The formal uniform lower bound is false. This is the repository’s counterexample, not a claim about an external PR. | [Source](../mo-233102.lean) · `OMA.S_mo_233102.not_main` |
+| Finch Problem 3, distance energy on the boundary of the 2:1 ellipse | **Main result in the 2:1 setting.** A unique, full-support maximizing probability measure and the stated signed-measure extension; not an arbitrary ellipse theorem. | [Elliptic energy archive](Finch_Ellipse_2to1_Lean4331.zip) · `Finch3.repositoryConclusion_proved` |
+| Finch Problem 8, signed distance-energy equality | **Main result (counterexample).** A strict gap for all signed mass-one measures on the filled unit square. The actual extremizers are not classified here. | [Square archive](Finch_Square_Distance_Energy_Lean4331.zip) · `FinchSquare.square_counterexample` |
+| Path maximality for the tree hitting-time index | **Main result (Theorem 1).** Both local branch improvement and the path’s unique global maximum among finite trees up to isomorphism; not general graphs or the separate formula for the maximum. | [Tree archive](Tree_Hitting_Time_Lean4331_verified.zip) · `HittingTree.manuscript_theorem_1` |
+| Fiore–Nasr–Stone, Conjecture 6.8 | **Main result (counterexample).** A legal square-sided dice example omitted from the conjectured list, including after the prime swap. | [Source](mycotto_dice_6_8.lean) · `Mycotto.Dice.not_conjecture68` |
+| Fiore–Nasr–Stone, Problem 5.13 | **Main result.** The ten-solution classification under the stated dice conventions; separate from Conjecture 6.8. | [Ten-solution archive](Fiore_Nasr_Stone_5_13_Lean_verified.zip) |
+| Gasull, Problem 29 | **Main result (counterexample).** A 3-term/4-term system with at least 36 distinct nondegenerate real roots refutes the proposed bound 35. The minimum number of terms and exact total root count are not asserted. | [Gasull 29 archive](Gasull29_Lean4.33.1_verified.zip) |
+| de Seguins Pazzis, Conjecture 2 | **Main result (counterexamples).** Reversible automorphisms not expressible as two involutions, over F₂ and F₃. | [F₂ source](mycotto_f2_reversibility.lean) · [F₃ archive](pazzis_f3_lean4331_source.zip) |
+| Glück, Open Problem 2.5 (arXiv v1), the Levi property | **Main result (counterexample).** Supremum convergence of increasing nets does not imply the Levi property in the stated ordered Banach-space setting. | [Source](Gluck25.lean) · `counterexample` |
+| Amleh–Camouzis–Ladas (2008), Part 1, Conjecture 12.1 | **Main result.** Global asymptotic stability, including nonnegative boundary initial data. | [ACL 12.1 archive](ACL12_Conjecture_12_1_Lean4331.zip) |
+| Amleh–Camouzis–Ladas, Part 2, Conjectures 2.3, 4.3, 11.1, 14.1, 16.1 | **Main results.** Convergence under the respective original recurrence and admissibility hypotheses; each number refers to a different statement. | [2.3](mycotto_acl_2_3.lean) · [4.3 and 14.1](mycotto_acl_4_3_14_1.lean) · [11.1](mycotto_acl_11_1.lean) · [16.1](mycotto_acl_16_1.lean) |
+| Amleh–Camouzis–Ladas, Part 2, Open Problem 6.2 | **Main result.** Explicit limit for the specified parameters and all nonnegative initial data. | [ACL 6.2 archive](ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip) |
+| Amleh–Camouzis–Ladas, Part 2, Open Problem 17.2 | **Main result.** Divergence threshold and the three first-order regimes on the critical line. | [Threshold archive](RecurrenceThreshold_Lean4_33_1.zip) |
+| Drymonis–Kostrov–Kudlak (2012), Conjecture 1.4 | **Main result.** Global convergence for the displayed product-type recurrence (1.5) at every positive order. | [DKK archive](DKK_Conjecture_1_4_Lean4331.zip) · `DKK.conjecture_1_4` |
+| Dement’s three corrected identities, OEIS A007655 | **Main result for the corrected statements.** All three identities with the corrected indexing for n ≥ 1, not the original uncorrected expressions. | [Source](Dement.lean) · `corrected` |
+| OEIS A085928, digit-reversal recurrence | **Main result for the infinitude question.** Infinitely many terms are nonzero. This does not decide whether any individual term vanishes. | [Source](A085928.lean) · `infinitely_many_nonzero` |
+
+### Partial results and supporting lemmas
+
+| Original problem | Exact coverage | Lean evidence |
+| --- | --- | --- |
+| Audenaert’s two-row Schatten norm compression conjecture | **Partial result.** The full trace-norm endpoint p = 1, including equality. The p = 3/4/6 block estimates and the weighted Gram and scalar fourth-moment statements are restricted results or lemmas, not the all-p conjecture. | [p = 1 archive](Audenaert_TraceNorm_Endpoint_Lean4331.zip) · [weighted Gram equality](AudenaertGramWeightedScalarEquality.lean) · [fourth-moment bound](AudenaertRankOneFourthMomentSquare.lean) · [fourth-moment equality](AudenaertRankOneFourthMomentEquality.lean) |
+| Abrikosov triangular-lattice optimality and near-critical Ginzburg–Landau crystallization | **Lemmas only in the public index.** Periodic-cell, magnetic, LLL density, energy and prism statements. The public modules listed here do not assemble the periodic triangular minimizer theorem, the global GL comparison, or the two-band optimum. | [Single-band module notes](#abrikosov-triangular-states-revised-preprint) · [Two-band paper and separate certificates](../related-problems/abrikosov-half-coupling/) |
+| Generalized Strohmer–Beaver / Faulhuber, Gaussian Gabor optimality | **Lemmas only.** Shell counts and index-three lattice algebra. The all-density claim is a separate computer-assisted preprint, not a fully Lean-checked theorem here. | [Hexagonal shell](HexagonalShell.lean) · [index three](GaborIndexThree.lean) · [paper](../Gaussian_Gabor_Hexagonal_Optimality.pdf) |
+| Hertling local and Dimca at-infinity variance conjectures | **Lemmas only.** Finite-list variance, stability and matching estimates; these do not formalize the preprint’s singularity realizations or full counterexamples. | [Interval variance](HertlingSpectrumIntervalVariance.lean) · [finite matching audit](VerifiedFollowup-2026-12-08.md) · [preprint](../Newton-Spectra-Ma-Yicen-v4.pdf) |
+| Brélivet–Hertling strong and weak moment conjectures | **Lemmas only.** Correction-polynomial coefficients and model-moment estimates, not the full singularity statements or counterexamples. | [Fourth coefficient](BrelivetHertlingFourthCoeff.lean) · [sixth coefficient](BrelivetHertlingW3SixthMoment.lean) · [finite Yomdin certificate](YomdinFiniteCertificate.lean) |
+| Douai’s minimum Ehrhart variance for reflexive polytopes | **Lemmas only.** Sylvester arithmetic, lower envelope and convergence rate. No Lean proof of geometric minimality over all reflexive polytopes is indexed. | [Arithmetic](DouaiSylvesterArithmetic.lean) · [envelope](DouaiSylvesterLowerEnvelope.lean) · [rate](DouaiSylvesterEnvelopeRate.lean) |
+| Landau internal spectral gaps at flux p/3 | **Lemmas only.** Selected Weyl matrices, cyclic projection and scalar comparisons, not the full lattice classification. The classical schlicht-disk Landau constant is a different problem. | [Weyl matrices](LandauWeylThree.lean) · [projection](LandauThreeCycleProjection.lean) · [classification manuscript](../Landau_Thirds_Classification.pdf) |
+| James-space fixed-point-free map and iterate bounds | **Lemmas only.** Diagonal iterates, limits and tail estimates, not the full fixed-point-free map theorem. | [James theorem index](JamesLeanIndex.md) |
+| Hilbert sphere retraction | **Partial result.** π/2-Lipschitz retraction of the closed half-ball onto the hemisphere, plus separate angular and multiplier lemmas. Not the full-sphere theorem. | [Hemisphere archive](Hilbert_Hemisphere_Retraction_Lean4331.zip) · [angular lower bound](SphereAngle.lean) · [multiplier moments](HilbertAffineMultiplierMoments.lean) |
+| Gasull, Problem 12, period convexity | **Partial result.** Covers the manuscript’s main theorem for the missing-degree range 2n < m < 4n − 2, not the unrestricted original problem or the appendix’s exact counts. | [Gasull 12 archive](Gasull12_Period_Convexity_Lean4331.zip) |
+| Gasull, Problems 23–24, Poncelet closure | **Partial result.** Four-step closure for the stated cubic oval family and perturbation range, not general curves. | [Poncelet archive](Poncelet_Cubic_FourStep_Lean_4.33.1.zip) |
+| Gasull, Problem 26, nonzero cube moments | **Partial result.** Total degree at most three in arbitrary finite dimension, and independently all degrees in one unweighted variable. Neither proves the unrestricted multivariate statement. | [Cubic archive](CubicCubeMoments-Lean-4.33.1.zip) · [univariate archive](univariate-complex-moments.zip) |
+| GNRS graph metrics | **Lemmas only.** A sharp scalar transport step from the K₃,₃ manuscript; neither its full graph argument nor the general conjecture. | [Scalar transport](GNRSCore.lean) · [K₃,₃ paper](../24776572-gnrs-k33-l1.pdf) |
+| Lin’s ℓ¹ renorming, Question 4 | **Lemmas only.** An ℓ¹ simplex retraction and a zero-extended binomial variation identity; not the entire renorming argument. | [Simplex retraction](L1SimplexRetraction.lean) · [binomial variation](BinomialTV.lean) · [paper](../24791222-lin-renorming-q4.pdf) |
+| Local lifting property for a product of free groups | **No public Lean proof indexed.** The linked negative result is a preprint. | [Paper](../24357973-failure-of-the-local-lifting-property-for-the-product-of-two-free-groups.pdf) |
+| Congruent Number Problem / weak BSD | **No public Lean proof indexed.** The linked paper presents conditional criteria, not an unconditional proof. | [Conditional manuscript](../Absolute_Shtukas_and_Congruent_Numbers_EN.pdf) |
+
+### Source inventory by problem
+
+Every standalone `.lean` file and Lean ZIP under this index is linked once below (including the root-level width proof). ZIP contents are not counted again as standalone files. The file list is for navigation; use the coverage table and audit notes to interpret the claims.
+
+<details>
+<summary>ACL and DKK rational recurrence problems (8)</summary>
+
+- [`ACL12_Conjecture_12_1_Lean4331.zip`](ACL12_Conjecture_12_1_Lean4331.zip)
+- [`ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip`](ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip)
+- [`DKK_Conjecture_1_4_Lean4331.zip`](DKK_Conjecture_1_4_Lean4331.zip)
+- [`RecurrenceThreshold_Lean4_33_1.zip`](RecurrenceThreshold_Lean4_33_1.zip)
+- [`mycotto_acl_11_1.lean`](mycotto_acl_11_1.lean)
+- [`mycotto_acl_16_1.lean`](mycotto_acl_16_1.lean)
+- [`mycotto_acl_2_3.lean`](mycotto_acl_2_3.lean)
+- [`mycotto_acl_4_3_14_1.lean`](mycotto_acl_4_3_14_1.lean)
+
+</details>
+
+<details>
+<summary>Goebel–Kirk Hilbert-space threshold and midpoint iteration (42)</summary>
+
+- [`GoebelBallInverse.lean`](GoebelBallInverse.lean)
+- [`GoebelBallNorm.lean`](GoebelBallNorm.lean)
+- [`GoebelFejerProjectionCauchy.lean`](GoebelFejerProjectionCauchy.lean)
+- [`GoebelFejerProjectionSquaredSteps.lean`](GoebelFejerProjectionSquaredSteps.lean)
+- [`GoebelFejerProjectionTailEnergy.lean`](GoebelFejerProjectionTailEnergy.lean)
+- [`GoebelFejerProjectionWeakLimit.lean`](GoebelFejerProjectionWeakLimit.lean)
+- [`GoebelFejerWeakConvergence.lean`](GoebelFejerWeakConvergence.lean)
+- [`GoebelHilbertWeakSubseq.lean`](GoebelHilbertWeakSubseq.lean)
+- [`GoebelInvolutionMidpointSquared.lean`](GoebelInvolutionMidpointSquared.lean)
+- [`GoebelKirk_Theorem1_Lean4331.zip`](GoebelKirk_Theorem1_Lean4331.zip)
+- [`GoebelMidpointBoundedOrbit.lean`](GoebelMidpointBoundedOrbit.lean)
+- [`GoebelMidpointCluster.lean`](GoebelMidpointCluster.lean)
+- [`GoebelMidpointFejer.lean`](GoebelMidpointFejer.lean)
+- [`GoebelMidpointFiniteDimensionalConvergence.lean`](GoebelMidpointFiniteDimensionalConvergence.lean)
+- [`GoebelMidpointFiniteDimensionalRetraction.lean`](GoebelMidpointFiniteDimensionalRetraction.lean)
+- [`GoebelMidpointFixedPointProjectionLimit.lean`](GoebelMidpointFixedPointProjectionLimit.lean)
+- [`GoebelMidpointIteration.lean`](GoebelMidpointIteration.lean)
+- [`GoebelMidpointIterationRetraction.lean`](GoebelMidpointIterationRetraction.lean)
+- [`GoebelMidpointLimitData.lean`](GoebelMidpointLimitData.lean)
+- [`GoebelMidpointLimitInvariance.lean`](GoebelMidpointLimitInvariance.lean)
+- [`GoebelMidpointResidualAntitone.lean`](GoebelMidpointResidualAntitone.lean)
+- [`GoebelMidpointResidualLittleO.lean`](GoebelMidpointResidualLittleO.lean)
+- [`GoebelMidpointResidualRate.lean`](GoebelMidpointResidualRate.lean)
+- [`GoebelMidpointRetraction.lean`](GoebelMidpointRetraction.lean)
+- [`GoebelMidpointStepLittleO.lean`](GoebelMidpointStepLittleO.lean)
+- [`GoebelMidpointWeakCluster.lean`](GoebelMidpointWeakCluster.lean)
+- [`GoebelMidpointWeakClusterUnique.lean`](GoebelMidpointWeakClusterUnique.lean)
+- [`GoebelMidpointWeakConvergence.lean`](GoebelMidpointWeakConvergence.lean)
+- [`GoebelRelaxedRotationNormSquare.lean`](GoebelRelaxedRotationNormSquare.lean)
+- [`GoebelRotationErrorBoundWitness.lean`](GoebelRotationErrorBoundWitness.lean)
+- [`GoebelRotationHalfStepSharp.lean`](GoebelRotationHalfStepSharp.lean)
+- [`GoebelRotationResidualNormSquare.lean`](GoebelRotationResidualNormSquare.lean)
+- [`GoebelScalarUpperBound.lean`](GoebelScalarUpperBound.lean)
+- [`GoebelSeparableHilbertWeakSubseq.lean`](GoebelSeparableHilbertWeakSubseq.lean)
+- [`GoebelSquareMidpointOrbitLimit.lean`](GoebelSquareMidpointOrbitLimit.lean)
+- [`GoebelSquareMidpointResidual.lean`](GoebelSquareMidpointResidual.lean)
+- [`GoebelSquareMidpointResidualSquareSum.lean`](GoebelSquareMidpointResidualSquareSum.lean)
+- [`GoebelSquareMidpointResidualSum.lean`](GoebelSquareMidpointResidualSum.lean)
+- [`GoebelSquareMidpointTailSum.lean`](GoebelSquareMidpointTailSum.lean)
+- [`GoebelSquareResidualTsum.lean`](GoebelSquareResidualTsum.lean)
+- [`HilbertAntipodalIteration.lean`](HilbertAntipodalIteration.lean)
+- [`InvolutionMidpointDisplacement.lean`](InvolutionMidpointDisplacement.lean)
+
+</details>
+
+<details>
+<summary>Goebel's thresholds in real c₀ (1)</summary>
+
+- [`GoebelC0_ThresholdSeparation_Lean4331.zip`](GoebelC0_ThresholdSeparation_Lean4331.zip)
+
+</details>
+
+<details>
+<summary>Audenaert two-row Schatten norm compression and related trace estimates (48)</summary>
+
+- [`AudenaertGramFirstCoordinateBound.lean`](AudenaertGramFirstCoordinateBound.lean)
+- [`AudenaertGramFirstCoordinateNormCoercivity.lean`](AudenaertGramFirstCoordinateNormCoercivity.lean)
+- [`AudenaertGramFirstCoordinateNormSharp.lean`](AudenaertGramFirstCoordinateNormSharp.lean)
+- [`AudenaertGramFirstCoordinateOptimal.lean`](AudenaertGramFirstCoordinateOptimal.lean)
+- [`AudenaertGramFirstCoordinateScalarCoercivity.lean`](AudenaertGramFirstCoordinateScalarCoercivity.lean)
+- [`AudenaertGramRealParameterBound.lean`](AudenaertGramRealParameterBound.lean)
+- [`AudenaertGramRealParameterEquality.lean`](AudenaertGramRealParameterEquality.lean)
+- [`AudenaertGramRealParameterOptimal.lean`](AudenaertGramRealParameterOptimal.lean)
+- [`AudenaertGramWeightedScalarCoercivity.lean`](AudenaertGramWeightedScalarCoercivity.lean)
+- [`AudenaertGramWeightedScalarEquality.lean`](AudenaertGramWeightedScalarEquality.lean)
+- [`AudenaertGramWeightedScalarSharp.lean`](AudenaertGramWeightedScalarSharp.lean)
+- [`AudenaertHGramThreeCoordinatesZero.lean`](AudenaertHGramThreeCoordinatesZero.lean)
+- [`AudenaertP3DiagonalCompression.lean`](AudenaertP3DiagonalCompression.lean)
+- [`AudenaertP4DiagonalBlocks.lean`](AudenaertP4DiagonalBlocks.lean)
+- [`AudenaertP4DiagonalEquality.lean`](AudenaertP4DiagonalEquality.lean)
+- [`AudenaertP4DimensionGap.lean`](AudenaertP4DimensionGap.lean)
+- [`AudenaertP4GeneralDiagonalGramEquality.lean`](AudenaertP4GeneralDiagonalGramEquality.lean)
+- [`AudenaertP4GramExcessControl.lean`](AudenaertP4GramExcessControl.lean)
+- [`AudenaertP4GramExcessSharp.lean`](AudenaertP4GramExcessSharp.lean)
+- [`AudenaertP4GramExcessWeightedOptimal.lean`](AudenaertP4GramExcessWeightedOptimal.lean)
+- [`AudenaertP4MinDimensionGap.lean`](AudenaertP4MinDimensionGap.lean)
+- [`AudenaertP4PSDBalancedRealWeights.lean`](AudenaertP4PSDBalancedRealWeights.lean)
+- [`AudenaertP4PSDOptimalRealWeights.lean`](AudenaertP4PSDOptimalRealWeights.lean)
+- [`AudenaertP4PSDQuarter.lean`](AudenaertP4PSDQuarter.lean)
+- [`AudenaertP4PSDWeightedEndpoint.lean`](AudenaertP4PSDWeightedEndpoint.lean)
+- [`AudenaertP4PSDWeightedEndpointSharp.lean`](AudenaertP4PSDWeightedEndpointSharp.lean)
+- [`AudenaertP4QuantitativeGap.lean`](AudenaertP4QuantitativeGap.lean)
+- [`AudenaertP4QuantitativeGapEquality.lean`](AudenaertP4QuantitativeGapEquality.lean)
+- [`AudenaertP4ZeroDiagonalGramEquality.lean`](AudenaertP4ZeroDiagonalGramEquality.lean)
+- [`AudenaertP6CommutingGramSOS.lean`](AudenaertP6CommutingGramSOS.lean)
+- [`AudenaertP6EvenBlockTraceSplit.lean`](AudenaertP6EvenBlockTraceSplit.lean)
+- [`AudenaertP6GramSOSZero.lean`](AudenaertP6GramSOSZero.lean)
+- [`AudenaertP6HermitianSharpABD.lean`](AudenaertP6HermitianSharpABD.lean)
+- [`AudenaertP6PSDEquality.lean`](AudenaertP6PSDEquality.lean)
+- [`AudenaertP6PSDGramStrict.lean`](AudenaertP6PSDGramStrict.lean)
+- [`AudenaertP6PSDScalarEquality.lean`](AudenaertP6PSDScalarEquality.lean)
+- [`AudenaertP6PSDScalarSharpness.lean`](AudenaertP6PSDScalarSharpness.lean)
+- [`AudenaertP6PSDSharpABD.lean`](AudenaertP6PSDSharpABD.lean)
+- [`AudenaertP6RectangularHermitianResidual.lean`](AudenaertP6RectangularHermitianResidual.lean)
+- [`AudenaertP6SharpScalarABD.lean`](AudenaertP6SharpScalarABD.lean)
+- [`AudenaertP6TraceWordCoefficients.lean`](AudenaertP6TraceWordCoefficients.lean)
+- [`AudenaertPSDEntryCauchySchwarz.lean`](AudenaertPSDEntryCauchySchwarz.lean)
+- [`AudenaertPSDOffDiagonalSupport.lean`](AudenaertPSDOffDiagonalSupport.lean)
+- [`AudenaertPSDTraceProductEquality.lean`](AudenaertPSDTraceProductEquality.lean)
+- [`AudenaertRankOneFourthMomentEquality.lean`](AudenaertRankOneFourthMomentEquality.lean)
+- [`AudenaertRankOneFourthMomentSquare.lean`](AudenaertRankOneFourthMomentSquare.lean)
+- [`Audenaert_TraceNorm_Endpoint_Lean4331.zip`](Audenaert_TraceNorm_Endpoint_Lean4331.zip)
+- [`GramEntryBound.lean`](GramEntryBound.lean)
+
+</details>
+
+<details>
+<summary>Abrikosov triangular-lattice optimality and Ginzburg–Landau identities (51)</summary>
+
+- [`AbrikosovAnisotropicCurlAlgebra.lean`](AbrikosovAnisotropicCurlAlgebra.lean)
+- [`AbrikosovAnisotropicKineticCongruence.lean`](AbrikosovAnisotropicKineticCongruence.lean)
+- [`AbrikosovAnisotropicKineticSetIntegral.lean`](AbrikosovAnisotropicKineticSetIntegral.lean)
+- [`AbrikosovClassicalGaugeAction.lean`](AbrikosovClassicalGaugeAction.lean)
+- [`AbrikosovClassicalGaugeCovariance.lean`](AbrikosovClassicalGaugeCovariance.lean)
+- [`AbrikosovClassicalGaugeCurlInvariance.lean`](AbrikosovClassicalGaugeCurlInvariance.lean)
+- [`AbrikosovClassicalGaugeEnergyInvariant.lean`](AbrikosovClassicalGaugeEnergyInvariant.lean)
+- [`AbrikosovClassicalGaugeMinimizerTransport.lean`](AbrikosovClassicalGaugeMinimizerTransport.lean)
+- [`AbrikosovClassicalPlanarEnergyPullback.lean`](AbrikosovClassicalPlanarEnergyPullback.lean)
+- [`AbrikosovClassicalPlanarMinimizerTransport.lean`](AbrikosovClassicalPlanarMinimizerTransport.lean)
+- [`AbrikosovComplexTransverseMode.lean`](AbrikosovComplexTransverseMode.lean)
+- [`AbrikosovCovariantKineticCurrentIdentity.lean`](AbrikosovCovariantKineticCurrentIdentity.lean)
+- [`AbrikosovCovariantKineticPullback.lean`](AbrikosovCovariantKineticPullback.lean)
+- [`AbrikosovCurlMagneticIntegral.lean`](AbrikosovCurlMagneticIntegral.lean)
+- [`AbrikosovCurlMagneticSetIntegral.lean`](AbrikosovCurlMagneticSetIntegral.lean)
+- [`AbrikosovFiniteTransverseModes.lean`](AbrikosovFiniteTransverseModes.lean)
+- [`AbrikosovGLPotentialRemainder.lean`](AbrikosovGLPotentialRemainder.lean)
+- [`AbrikosovGLRemainderUniformIntegralEquality.lean`](AbrikosovGLRemainderUniformIntegralEquality.lean)
+- [`AbrikosovGLRemainderUniformLower.lean`](AbrikosovGLRemainderUniformLower.lean)
+- [`AbrikosovGLVacuumPotentialGap.lean`](AbrikosovGLVacuumPotentialGap.lean)
+- [`AbrikosovGLVacuumPotentialIntegral.lean`](AbrikosovGLVacuumPotentialIntegral.lean)
+- [`AbrikosovGLVacuumPotentialOutliers.lean`](AbrikosovGLVacuumPotentialOutliers.lean)
+- [`AbrikosovGLVacuumProjectionAwayZero.lean`](AbrikosovGLVacuumProjectionAwayZero.lean)
+- [`AbrikosovGLVacuumProjectionDerivative.lean`](AbrikosovGLVacuumProjectionDerivative.lean)
+- [`AbrikosovGLVacuumProjectionDerivativeGeometry.lean`](AbrikosovGLVacuumProjectionDerivativeGeometry.lean)
+- [`AbrikosovGLVacuumProjectionSharp.lean`](AbrikosovGLVacuumProjectionSharp.lean)
+- [`AbrikosovGLVacuumRadialProjection.lean`](AbrikosovGLVacuumRadialProjection.lean)
+- [`AbrikosovIntegratedMagneticKineticIdentity.lean`](AbrikosovIntegratedMagneticKineticIdentity.lean)
+- [`AbrikosovInverseCurlPullback.lean`](AbrikosovInverseCurlPullback.lean)
+- [`AbrikosovKineticEqualityPointwise.lean`](AbrikosovKineticEqualityPointwise.lean)
+- [`AbrikosovLLLNonconstantDensity.lean`](AbrikosovLLLNonconstantDensity.lean)
+- [`AbrikosovLaguerreFour.lean`](AbrikosovLaguerreFour.lean)
+- [`AbrikosovLinearPullbackDerivative.lean`](AbrikosovLinearPullbackDerivative.lean)
+- [`AbrikosovMagneticCurrentPeriodicity.lean`](AbrikosovMagneticCurrentPeriodicity.lean)
+- [`AbrikosovMagneticPeriodicFluxCompatibility.lean`](AbrikosovMagneticPeriodicFluxCompatibility.lean)
+- [`AbrikosovMagneticTranslationTwistTransport.lean`](AbrikosovMagneticTranslationTwistTransport.lean)
+- [`AbrikosovNormalStateSquare.lean`](AbrikosovNormalStateSquare.lean)
+- [`AbrikosovPeriodicCellBetaAmplitude.lean`](AbrikosovPeriodicCellBetaAmplitude.lean)
+- [`AbrikosovPeriodicCellBetaVariance.lean`](AbrikosovPeriodicCellBetaVariance.lean)
+- [`AbrikosovPeriodicCellIntegralTranslation.lean`](AbrikosovPeriodicCellIntegralTranslation.lean)
+- [`AbrikosovPeriodicCellMassPositive.lean`](AbrikosovPeriodicCellMassPositive.lean)
+- [`AbrikosovPeriodicCurrentBoundaryCancellation.lean`](AbrikosovPeriodicCurrentBoundaryCancellation.lean)
+- [`AbrikosovPlanarCurlPullback.lean`](AbrikosovPlanarCurlPullback.lean)
+- [`AbrikosovPlanarJacobian.lean`](AbrikosovPlanarJacobian.lean)
+- [`AbrikosovPrismEnergyDecomposition.lean`](AbrikosovPrismEnergyDecomposition.lean)
+- [`AbrikosovPrismEqualityDefects.lean`](AbrikosovPrismEqualityDefects.lean)
+- [`AbrikosovPrismProductInfimum.lean`](AbrikosovPrismProductInfimum.lean)
+- [`AbrikosovQuarticPotentialRemainder.lean`](AbrikosovQuarticPotentialRemainder.lean)
+- [`AbrikosovQuarticPotentialSharpBound.lean`](AbrikosovQuarticPotentialSharpBound.lean)
+- [`AbrikosovQuarticRemainderIntegral.lean`](AbrikosovQuarticRemainderIntegral.lean)
+- [`AbrikosovTransverseEnergy.lean`](AbrikosovTransverseEnergy.lean)
+
+</details>
+
+<details>
+<summary>Gaussian Gabor lattice optimization (2)</summary>
+
+- [`GaborIndexThree.lean`](GaborIndexThree.lean)
+- [`HexagonalShell.lean`](HexagonalShell.lean)
+
+</details>
+
+<details>
+<summary>Hertling and Dimca variance; finite-sample and matching models (56)</summary>
+
+- [`HertlingAffineMatchingCostInvariant.lean`](HertlingAffineMatchingCostInvariant.lean)
+- [`HertlingConvexDifferenceUncrossing.lean`](HertlingConvexDifferenceUncrossing.lean)
+- [`HertlingConvexEndpointPath.lean`](HertlingConvexEndpointPath.lean)
+- [`HertlingConvexSortedDifferenceMatching.lean`](HertlingConvexSortedDifferenceMatching.lean)
+- [`HertlingDisjointPairsVariableSlack.lean`](HertlingDisjointPairsVariableSlack.lean)
+- [`HertlingEndpointPairConvexMonotonicity.lean`](HertlingEndpointPairConvexMonotonicity.lean)
+- [`HertlingEndpointPairTermination.lean`](HertlingEndpointPairTermination.lean)
+- [`HertlingEndpointPathCoordinateCoupling.lean`](HertlingEndpointPathCoordinateCoupling.lean)
+- [`HertlingEndpointPathL2Coupling.lean`](HertlingEndpointPathL2Coupling.lean)
+- [`HertlingEndpointPathObservableStability.lean`](HertlingEndpointPathObservableStability.lean)
+- [`HertlingEqualHalfSampleVariance.lean`](HertlingEqualHalfSampleVariance.lean)
+- [`HertlingFiniteSampleFractionalGap.lean`](HertlingFiniteSampleFractionalGap.lean)
+- [`HertlingIntervalEndpointDistance.lean`](HertlingIntervalEndpointDistance.lean)
+- [`HertlingIntervalEqualityCheck.lean`](HertlingIntervalEqualityCheck.lean)
+- [`HertlingIntervalEqualityClassification.lean`](HertlingIntervalEqualityClassification.lean)
+- [`HertlingIntervalFractionalGap.lean`](HertlingIntervalFractionalGap.lean)
+- [`HertlingIntervalLocalObservableStability.lean`](HertlingIntervalLocalObservableStability.lean)
+- [`HertlingIntervalQuantitativeStabilityCheck.lean`](HertlingIntervalQuantitativeStabilityCheck.lean)
+- [`HertlingInvolutionDotGap.lean`](HertlingInvolutionDotGap.lean)
+- [`HertlingMatchingCompositionDotGap.lean`](HertlingMatchingCompositionDotGap.lean)
+- [`HertlingMonotoneSquaredTransport.lean`](HertlingMonotoneSquaredTransport.lean)
+- [`HertlingMonotoneTransportGap.lean`](HertlingMonotoneTransportGap.lean)
+- [`HertlingOptimalPairSpread.lean`](HertlingOptimalPairSpread.lean)
+- [`HertlingPermutationDotGapAffine.lean`](HertlingPermutationDotGapAffine.lean)
+- [`HertlingPermutationInverseCost.lean`](HertlingPermutationInverseCost.lean)
+- [`HertlingPermutationSquaredCost.lean`](HertlingPermutationSquaredCost.lean)
+- [`HertlingQuadraticMatchingDotGap.lean`](HertlingQuadraticMatchingDotGap.lean)
+- [`HertlingQuadraticTwoPointSwapGap.lean`](HertlingQuadraticTwoPointSwapGap.lean)
+- [`HertlingSpectrumIntervalVariance.lean`](HertlingSpectrumIntervalVariance.lean)
+- [`HertlingSpectrumMergeVarianceCheck.lean`](HertlingSpectrumMergeVarianceCheck.lean)
+- [`HertlingStrictConvexSortedMatching.lean`](HertlingStrictConvexSortedMatching.lean)
+- [`HertlingStrictMonotoneTransportEquality.lean`](HertlingStrictMonotoneTransportEquality.lean)
+- [`HertlingStrongConvexAdjacentGap.lean`](HertlingStrongConvexAdjacentGap.lean)
+- [`HertlingStrongConvexDataPerturbation.lean`](HertlingStrongConvexDataPerturbation.lean)
+- [`HertlingStrongConvexEndpointGap.lean`](HertlingStrongConvexEndpointGap.lean)
+- [`HertlingStrongConvexMatchingPerturbation.lean`](HertlingStrongConvexMatchingPerturbation.lean)
+- [`HertlingStrongConvexPairMovementCost.lean`](HertlingStrongConvexPairMovementCost.lean)
+- [`HertlingStrongConvexPathMovementCost.lean`](HertlingStrongConvexPathMovementCost.lean)
+- [`HertlingStrongConvexPathTotalMovement.lean`](HertlingStrongConvexPathTotalMovement.lean)
+- [`HertlingStrongConvexSortedMatchingGap.lean`](HertlingStrongConvexSortedMatchingGap.lean)
+- [`HertlingStrongConvexVarianceGain.lean`](HertlingStrongConvexVarianceGain.lean)
+- [`HertlingSwapDotGapFinite.lean`](HertlingSwapDotGapFinite.lean)
+- [`HertlingSwapDotGapTwoDisjoint.lean`](HertlingSwapDotGapTwoDisjoint.lean)
+- [`HertlingTerminalObservableStability.lean`](HertlingTerminalObservableStability.lean)
+- [`HertlingTwoGroupDisjointInteriorPairs.lean`](HertlingTwoGroupDisjointInteriorPairs.lean)
+- [`HertlingTwoGroupExtremizerPermutation.lean`](HertlingTwoGroupExtremizerPermutation.lean)
+- [`HertlingTwoGroupExtremizerRigidity.lean`](HertlingTwoGroupExtremizerRigidity.lean)
+- [`HertlingTwoGroupFractionalGap.lean`](HertlingTwoGroupFractionalGap.lean)
+- [`HertlingTwoGroupInteriorQuantitativeGap.lean`](HertlingTwoGroupInteriorQuantitativeGap.lean)
+- [`HertlingTwoGroupSharpVariance.lean`](HertlingTwoGroupSharpVariance.lean)
+- [`HertlingTwoPointDotGapSign.lean`](HertlingTwoPointDotGapSign.lean)
+- [`HertlingUnequalSplitEquality.lean`](HertlingUnequalSplitEquality.lean)
+- [`HertlingUnequalSplitOutlierCount.lean`](HertlingUnequalSplitOutlierCount.lean)
+- [`HertlingUnequalSplitStability.lean`](HertlingUnequalSplitStability.lean)
+- [`HertlingUnequalSplitVariance.lean`](HertlingUnequalSplitVariance.lean)
+- [`HertlingZeroSumL2Equality.lean`](HertlingZeroSumL2Equality.lean)
+
+</details>
+
+<details>
+<summary>Brélivet–Hertling moments and singularity models (14)</summary>
+
+- [`BernoulliPowerDifference.lean`](BernoulliPowerDifference.lean)
+- [`BernoulliSawtooth.lean`](BernoulliSawtooth.lean)
+- [`BernoulliWeakEvenBound.lean`](BernoulliWeakEvenBound.lean)
+- [`BreLivetHertlingTranslation.lean`](BreLivetHertlingTranslation.lean)
+- [`BreLivetHertlingWeightedUnion.lean`](BreLivetHertlingWeightedUnion.lean)
+- [`BrelivetHertlingFourthCoeff.lean`](BrelivetHertlingFourthCoeff.lean)
+- [`BrelivetHertlingNegativeCoefficient.lean`](BrelivetHertlingNegativeCoefficient.lean)
+- [`BrelivetHertlingTruncationStability.lean`](BrelivetHertlingTruncationStability.lean)
+- [`BrelivetHertlingW3SixthMoment.lean`](BrelivetHertlingW3SixthMoment.lean)
+- [`CenteredRectangle.lean`](CenteredRectangle.lean)
+- [`YomdinCoefficientLowerBound.lean`](YomdinCoefficientLowerBound.lean)
+- [`YomdinCubeBound.lean`](YomdinCubeBound.lean)
+- [`YomdinFiniteCertificate.lean`](YomdinFiniteCertificate.lean)
+- [`YomdinTransferBounds.lean`](YomdinTransferBounds.lean)
+
+</details>
+
+<details>
+<summary>Douai’s minimum Ehrhart variance (4)</summary>
+
+- [`DouaiSylvesterArithmetic.lean`](DouaiSylvesterArithmetic.lean)
+- [`DouaiSylvesterEnvelopeLimit.lean`](DouaiSylvesterEnvelopeLimit.lean)
+- [`DouaiSylvesterEnvelopeRate.lean`](DouaiSylvesterEnvelopeRate.lean)
+- [`DouaiSylvesterLowerEnvelope.lean`](DouaiSylvesterLowerEnvelope.lean)
+
+</details>
+
+<details>
+<summary>Landau spectral gaps at flux p/3 (8)</summary>
+
+- [`LandauAxialScalar.lean`](LandauAxialScalar.lean)
+- [`LandauExceptionalAngle.lean`](LandauExceptionalAngle.lean)
+- [`LandauFourWeightGap.lean`](LandauFourWeightGap.lean)
+- [`LandauGapParity.lean`](LandauGapParity.lean)
+- [`LandauGeometricTail.lean`](LandauGeometricTail.lean)
+- [`LandauNoCrossing.lean`](LandauNoCrossing.lean)
+- [`LandauThreeCycleProjection.lean`](LandauThreeCycleProjection.lean)
+- [`LandauWeylThree.lean`](LandauWeylThree.lean)
+
+</details>
+
+<details>
+<summary>James-space fixed-point-free map (12)</summary>
+
+- [`JamesDiagonalFixedCoordinate.lean`](JamesDiagonalFixedCoordinate.lean)
+- [`JamesDiagonalIterate.lean`](JamesDiagonalIterate.lean)
+- [`JamesDiagonalOrderInterval.lean`](JamesDiagonalOrderInterval.lean)
+- [`JamesDiagonalTendstoZero.lean`](JamesDiagonalTendstoZero.lean)
+- [`JamesMonotoneVariation.lean`](JamesMonotoneVariation.lean)
+- [`JamesRemoveMiddle.lean`](JamesRemoveMiddle.lean)
+- [`JamesTailSupAntitone.lean`](JamesTailSupAntitone.lean)
+- [`JamesTailSupDrop.lean`](JamesTailSupDrop.lean)
+- [`JamesTailSupPosAttained.lean`](JamesTailSupPosAttained.lean)
+- [`JamesTailSupRetraction.lean`](JamesTailSupRetraction.lean)
+- [`JamesTailSupStability.lean`](JamesTailSupStability.lean)
+- [`JamesTelescopingWeights.lean`](JamesTelescopingWeights.lean)
+
+</details>
+
+<details>
+<summary>Sphere and hemisphere retractions (4)</summary>
+
+- [`ConeRetractionCoefficient.lean`](ConeRetractionCoefficient.lean)
+- [`HilbertAffineMultiplierMoments.lean`](HilbertAffineMultiplierMoments.lean)
+- [`Hilbert_Hemisphere_Retraction_Lean4331.zip`](Hilbert_Hemisphere_Retraction_Lean4331.zip)
+- [`SphereAngle.lean`](SphereAngle.lean)
+
+</details>
+
+<details>
+<summary>Gasull’s period, Poncelet, cube-moment, and fewnomial problems (5)</summary>
+
+- [`CubicCubeMoments-Lean-4.33.1.zip`](CubicCubeMoments-Lean-4.33.1.zip)
+- [`Gasull12_Period_Convexity_Lean4331.zip`](Gasull12_Period_Convexity_Lean4331.zip)
+- [`Gasull29_Lean4.33.1_verified.zip`](Gasull29_Lean4.33.1_verified.zip)
+- [`Poncelet_Cubic_FourStep_Lean_4.33.1.zip`](Poncelet_Cubic_FourStep_Lean_4.33.1.zip)
+- [`univariate-complex-moments.zip`](univariate-complex-moments.zip)
+
+</details>
+
+<details>
+<summary>Finch’s distance-energy problems (2)</summary>
+
+- [`Finch_Ellipse_2to1_Lean4331.zip`](Finch_Ellipse_2to1_Lean4331.zip)
+- [`Finch_Square_Distance_Energy_Lean4331.zip`](Finch_Square_Distance_Energy_Lean4331.zip)
+
+</details>
+
+<details>
+<summary>Fiore–Nasr–Stone dice problems (2)</summary>
+
+- [`Fiore_Nasr_Stone_5_13_Lean_verified.zip`](Fiore_Nasr_Stone_5_13_Lean_verified.zip)
+- [`mycotto_dice_6_8.lean`](mycotto_dice_6_8.lean)
+
+</details>
+
+<details>
+<summary>de Seguins Pazzis’s reversibility conjecture (2)</summary>
+
+- [`mycotto_f2_reversibility.lean`](mycotto_f2_reversibility.lean)
+- [`pazzis_f3_lean4331_source.zip`](pazzis_f3_lean4331_source.zip)
+
+</details>
+
+<details>
+<summary>MathOverflow 91179: correlated Brownian square exit (1)</summary>
+
+- [`MO91179-Lean-v3-Verified.zip`](mo-91179/MO91179-Lean-v3-Verified.zip)
+
+</details>
+
+<details>
+<summary>MathOverflow 54568: four-ball open projection (1)</summary>
+
+- [`FourBall_OpenProjection_Lean4331.zip`](FourBall_OpenProjection_Lean4331.zip)
+
+</details>
+
+<details>
+<summary>MathOverflow 233102: Kolmogorov-width product inequality (1)</summary>
+
+- [`mo-233102.lean`](../mo-233102.lean)
+
+</details>
+
+<details>
+<summary>Remaining named problems and standalone estimates (21)</summary>
+
+- [`A085928.lean`](A085928.lean)
+- [`Ball_Markov_Duality_Lean4331.zip`](Ball_Markov_Duality_Lean4331.zip)
+- [`Banach_Mazur_5_Lean4331.zip`](Banach_Mazur_5_Lean4331.zip)
+- [`BinomialTV.lean`](BinomialTV.lean)
+- [`Dement.lean`](Dement.lean)
+- [`GNRSCore.lean`](GNRSCore.lean)
+- [`Gluck25.lean`](Gluck25.lean)
+- [`L1SimplexRetraction.lean`](L1SimplexRetraction.lean)
+- [`Nehari_Theorem1_Lean4331.zip`](Nehari_Theorem1_Lean4331.zip)
+- [`QuasinilpotentApproxKernel.lean`](QuasinilpotentApproxKernel.lean)
+- [`QuasinilpotentEnvelope.lean`](QuasinilpotentEnvelope.lean)
+- [`QuasinilpotentExpBound.lean`](QuasinilpotentExpBound.lean)
+- [`QuasinilpotentExpIntertwining.lean`](QuasinilpotentExpIntertwining.lean)
+- [`QuasinilpotentNeumann.lean`](QuasinilpotentNeumann.lean)
+- [`QuasinilpotentNonNormal.lean`](QuasinilpotentNonNormal.lean)
+- [`RieszCompactContractions.lean`](RieszCompactContractions.lean)
+- [`RieszPositiveGenerator.lean`](RieszPositiveGenerator.lean)
+- [`SharedRounding.lean`](SharedRounding.lean)
+- [`SinhRatioMonotone.lean`](SinhRatioMonotone.lean)
+- [`Tree_Hitting_Time_Lean4331_verified.zip`](Tree_Hitting_Time_Lean4331_verified.zip)
+- [`TwoPointConcavity.lean`](TwoPointConcavity.lean)
+
+</details>
+
 ## Reproducing a check
 
 Follow the pinned toolchain and instructions in each archive. Recent standalone proofs use Lean `4.33.1` with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. In the corresponding project, use `lake env lean /path/to/File.lean`; build local imports first when needed. Audit the exact declaration with `#print axioms`.
@@ -109,36 +573,7 @@ See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md),
 
 ## Original problem-to-proof index
 
-`0df444a360eaa60ab8c11dca51a86af692955474`. No proof obligations are left unfilled and no extra axioms are assumed. Only the result named in each row is claimed.
-
-| Verified result | Original problem | Lean source |
-| --- | --- | --- |
-| A Counterexample to the Square-Sided Dice Conjecture | Fiore–Nasr–Stone, Conjecture 6.8 | [Source](mycotto_dice_6_8.lean) |
-| Global Convergence for a Rational Recurrence with a Product Denominator and Unit Lag Coefficient | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 4.3 | [Source](mycotto_acl_4_3_14_1.lean) |
-| Global Convergence for a Rational Recurrence with a Nonnegative Lag Coefficient | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 14.1 | [Source](mycotto_acl_4_3_14_1.lean) |
-| Global Convergence for a Rational Recurrence with a Bilinear Numerator | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 2.3 | [Source](mycotto_acl_2_3.lean) |
-| Global Convergence for a Second-Order Rational Recurrence with Reciprocal Terms | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 11.1 | [Source](mycotto_acl_11_1.lean) |
-| Global Convergence for a Second-Order Rational Recurrence with a Linear Lag Term | Amleh–Camouzis–Ladas (2008), Part 2, Conjecture 16.1 | [Source](mycotto_acl_16_1.lean) |
-| A Reversible Linear Automorphism over F₂ That Is Not a Product of Two Involutions | de Seguins Pazzis, Conjecture 2 | [Source](mycotto_f2_reversibility.lean) |
-| A Seven-Monomial System with at Least 36 Distinct Nondegenerate Real Intersections | Gasull, Problem 29 | [Source archive](Gasull29_Lean4.33.1_verified.zip) |
-| An Explicit Series for the Mean Exit Time of Correlated Brownian Motion from a Square | MathOverflow 91179, all correlations including the endpoints | [Source directory](mo-91179/) |
-| A Counterexample to a Uniform Product Inequality for Kolmogorov Widths | MathOverflow 233102 | [Source](../mo-233102.lean) |
-| A Pell-Equation Proof of Three Corrected Identities of Dement | OEIS A007655, corrected indexing | [Source](Dement.lean) |
-| Infinitely Many Nonzero Terms in a Digit-Reversal Recurrence | OEIS A085928; whether an individual term vanishes is not addressed | [Source](A085928.lean) |
-| Ten Solutions to the Relabeling Problem for Square-Sided Dice | Fiore–Nasr–Stone, Problem 5.13 | [Source archive](Fiore_Nasr_Stone_5_13_Lean_verified.zip) |
-| First Return in Four Poncelet Steps for a Family of Cubic Ovals | Gasull, Problem 24 (cubic example) | [Source archive](Poncelet_Cubic_FourStep_Lean_4.33.1.zip) |
-| An Explicit Limit for Amleh–Camouzis–Ladas Open Problem 6.2 | Amleh–Camouzis–Ladas (2008), Part 2, Open Problem 6.2 | [Source archive](ACL62-OpenProblem-6.2-Lean-4.33.1-verified.zip) |
-| Divergence Threshold and First-Order Critical Behavior for a Second-Order Rational Recurrence | Amleh–Camouzis–Ladas (2008), Part 2, Open Problem 17.2 | [Source archive](RecurrenceThreshold_Lean4_33_1.zip) |
-| A Reversible Linear Automorphism over F₃ That Is Not a Product of Two Involutions | de Seguins Pazzis, Conjecture 2 | [Source archive](pazzis_f3_lean4331_source.zip) |
-| Global Asymptotic Stability for a Second-Order Rational Recurrence | Amleh–Camouzis–Ladas (2008), Part 1, Conjecture 12.1 | [Source archive](ACL12_Conjecture_12_1_Lean4331.zip) |
-| An Open Projection of an Embedded Closed Four-Ball onto the Two-Sphere | Petrunin, Problem 14; MathOverflow 54568 | [Source archive](FourBall_OpenProjection_Lean4331.zip) |
-| A Nonzero Power Moment for Every Nonzero Complex Polynomial of Total Degree at Most Three | Gasull, Problem 26 (cubic case, arbitrary finite dimension) | [Source archive](CubicCubeMoments-Lean-4.33.1.zip) |
-| Nonzero Power Moments of a Univariate Complex Polynomial | Gasull, Problem 26 (one-dimensional unweighted case) · [Manuscript](https://doi.org/10.5281/zenodo.24725553) | [Source archive](univariate-complex-moments.zip) |
-| A Counterexample to the Levi Property despite Norm Convergence of Increasing Nets with a Supremum | Glück, Open Problem 2.5 (arXiv v1) · [Manuscript](https://doi.org/10.5281/zenodo.24725159) | [Source](Gluck25.lean) |
-| Strict Convexity of the Period Function for Planar Hamiltonian Centers in the Missing-Degree Range | Gasull, Problem 12 (2n < m < 4n − 2) · [Manuscript](https://doi.org/10.5281/zenodo.24725134) | [Source archive](Gasull12_Period_Convexity_Lean4331.zip) |
-| Sharp Markov Type–Cotype Duality with Optimal Constant One | [Ball duality, Theorem 1 of the manuscript](https://doi.org/10.5281/zenodo.24750963) | [Source archive](Ball_Markov_Duality_Lean4331.zip) |
-| Global Convergence of the Ladas Product-Type Recurrence at Every Order | Drymonis–Kostrov–Kudlak (2012), Conjecture 1.4 · [Manuscript](https://doi.org/10.5281/zenodo.24725301) | [Source archive](DKK_Conjecture_1_4_Lean4331.zip) |
-| A Uniform Strict Signed Distance-Energy Gap for the Filled Unit Square | Finch, Problem 8 (square counterexample) · [Manuscript](https://doi.org/10.5281/zenodo.24725412) | [Source archive](Finch_Square_Distance_Energy_Lean4331.zip) |
+The [coverage table above](#coverage-by-original-problem) supersedes the old table and lists each result’s exact scope.
 
 ### Additional verified lemmas (2026-12-04)
 
