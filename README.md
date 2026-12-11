@@ -50,6 +50,7 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-10 | [Palka Negativity for Integral Homology Planes and Counterexamples in Rational Homology](https://doi.org/10.5281/zenodo.25059293) | [PDF](Palka_Negativity_Integral_Homology_Planes.pdf) |
 | 2026-12-09 | [Complete Rigidity of Optimal Two-Band Abrikosov States and a Global Square Phase](https://doi.org/10.5281/zenodo.25009579) | [PDF](related-problems/abrikosov-half-coupling/Two_Band_Abrikosov_Rigidity_and_Square_Phase.pdf) · [Source and checks](related-problems/abrikosov-half-coupling/Two_Band_Rigidity_Source.zip) |
 | 2026-12-08 | [Absolute Shtukas and the Congruent Number Problem: Conditional Criteria from Selmer Parity and Leading Central Derivatives](https://doi.org/10.5281/zenodo.24973322) | [PDF](Absolute_Shtukas_and_Congruent_Numbers_EN.pdf) · [LaTeX source](Absolute_Shtukas_and_Congruent_Numbers_EN.tex) |
 | 2026-12-07 | [Four-Variable Sections and Low-Order Relations in the Artinian Berger Conjecture](https://doi.org/10.5281/zenodo.24917536) | [PDF](Artinian_Berger_Section_Bounds.pdf) · [Reproducibility files](Artinian_Berger_Section_Bounds_Reproducibility.zip) |
