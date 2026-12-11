@@ -1,6 +1,24 @@
 {
   "records": [
     {
+      "record": "25059293",
+      "doi": "10.5281/zenodo.25059293",
+      "title": "Palka Negativity for Integral Homology Planes and Counterexamples in Rational Homology",
+      "publication_date": "2026-12-10",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "Palka_Negativity_Integral_Homology_Planes.pdf",
+          "bytes": 2480495,
+          "sha256": "e95ce701050c53f288659534dad94f119087e926a8f13a01340ddfb6d7b3393f"
+        }
+      ]
+    },
+    {
       "record": "25009579",
       "doi": "10.5281/zenodo.25009579",
       "title": "Complete Rigidity of Optimal Two-Band Abrikosov States and a Global Square Phase",
