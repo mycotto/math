@@ -1,6 +1,29 @@
 {
   "records": [
     {
+      "record": "25141024",
+      "doi": "10.5281/zenodo.25141024",
+      "title": "The Rank-One Case of Lowry-Duda's Same-Hypotenuse Conjecture",
+      "publication_date": "2026-12-13",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/same-hypotenuse-rank-one/Rank_One_Same_Hypotenuse.pdf",
+          "bytes": 47919,
+          "sha256": "883a1c8a9567bb8823e5c263342437a40cb646948ebe0cc1d99152c54c632bbd"
+        },
+        {
+          "path": "related-problems/same-hypotenuse-rank-one/Rank_One_Same_Hypotenuse.tex",
+          "bytes": 4283,
+          "sha256": "8d4b02f4a5adf0bd43656dab14c64bf0349478336a6a4a20e882c77e768f7581"
+        }
+      ]
+    },
+    {
       "record": "25059293",
       "doi": "10.5281/zenodo.25059293",
       "title": "Palka Negativity for Integral Homology Planes and Counterexamples in Rational Homology",
