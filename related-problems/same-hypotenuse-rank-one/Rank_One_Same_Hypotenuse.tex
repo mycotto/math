@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The Rank-One Case of Lowry-Duda's\\ Same-Hypotenuse Conjecture}
+\author{Ma Yicen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(m\) be positive and squarefree. If the congruent-number curve
+\(E_m:y^2=x^3-m^2x\) has Mordell--Weil rank one over \(\mathbb Q\),
+then the primitive integer right triangles whose area has squarefree part \(m\)
+are determined, up to interchange of the legs, by their hypotenuses.
+In fact, their hypotenuses strictly increase with the absolute value of the
+free Mordell--Weil coordinate. The proof uses an exact doubling recursion
+and does not rely on a height cutoff or an enumeration of triangles.
+\end{abstract}
+
+\begin{theorem}
+For a positive squarefree integer \(m\) with \(\operatorname{rank} E_m(\mathbb Q)=1\),
+no two dissimilar primitive integer right triangles of the same hypotenuse
+have squarefree area part \(m\).
+\end{theorem}
+
+\begin{proof}
+For a point \(P=(x,y)\) with \(y\ne 0\), the standard correspondence
+gives the rational right triangle of area \(m\) with sides
+\[
+ \left(\frac{|x^2-m^2|}{|y|},\frac{2m|x|}{|y|},
+             \frac{x^2+m^2}{|y|}\right).
+\]
+Every rational right triangle \((a,b,c)\) of area \(m\) is obtained this
+way: one may take \(x=m(c+a)/b\) and \(y=2mx/b\).
+Write the rational sides as \((A,B,C)/L\), with \((A,B,C)\) primitive
+positive integers. Since \(AB/2=mL^2\) is an integer and \(m\) is
+squarefree, the rational number \(L\) is a positive integer.
+The doubling formula gives
+\[
+ x(2P)=\frac{(x^2+m^2)^2}{4y^2}=\frac{C^2}{(2L)^2}.
+\]
+This coordinate exceeds \(m\), since \(C^2-4mL^2=(A-B)^2>0\).
+Also \(\gcd(C,2L)=1\): \(C\) is odd, and a prime dividing both
+\(C\) and \(L\) would divide \(AB\), contradicting the pairwise
+coprimality of a primitive triple. Consequently
+\(h(x(2P))=2\log C\), with \(h\) the usual logarithmic height.
+
+Inserting \(x(2P)\) into the ratios
+\(x(2P)^2-m^2:2m x(2P):x(2P)^2+m^2\)
+gives the integer triple
+\[
+ \big((A^2-B^2)^2,\ 4ABC^2,\ C^4+4A^2B^2\big).
+\]
+It is primitive: the first leg is odd, and an odd prime dividing
+\(A^2-B^2\) cannot divide \(AB\) or \(C\).
+Thus \(C(2P)=C^4+16m^2L^4\). Doubling always gives another point
+with nonzero \(y\), and the hypotenuses grow strictly, so \(P\)
+cannot be torsion. The only torsion points are therefore the
+point at infinity and the three points with \(y=0\), all killed by \(2\).
+
+Normalize the canonical height by
+\(\widehat h(P)=\tfrac12\lim_{j\to\infty}4^{-j}h(x(2^jP))\).
+Using the reduced numerator identity above and the recursion gives
+\[
+ 0<4\widehat h(P)-\log C(P)
+   =\sum_{j=0}^{\infty}4^{-j-1}
+       \log\left(1+\frac{4A_j^2B_j^2}{C_j^4}\right)
+   <\frac{\log 2}{3},
+\]
+where \(A_j,B_j,C_j\) are the primitive sides for \(2^jP\).
+The inequalities follow from \(0<2A_jB_j<C_j^2\).
+
+Choose a generator \(G\) of the free quotient. For \(P=kG+T\)
+with \(k\ne0\) and \(T\) torsion, \(4\widehat h(P)=4k^2\widehat h(G)\).
+The height identity gives \(4\widehat h(G)>\log C(G)\ge\log 5\).
+For distinct positive integers \(|k|\) the corresponding height values
+are separated by at least \(12\widehat h(G)>\log 2/3\). The error interval
+therefore forces strict monotonicity of the hypotenuse in \(|k|\).
+When the absolute values of the free coordinates agree, the points have
+the same doubled \(x\)-coordinate because \(2T=O\). Thus their
+area-\(m\) rational triangles have the same hypotenuse; the product of
+their legs is \(2m\) and the sum of their squares is fixed, so their
+unordered legs coincide. Scaling to a primitive triple proves the claim.
+\end{proof}
+
+\paragraph{Scope.}
+This proves the rank-one case of the conjecture posed by Lowry-Duda
+\cite{LD}; it makes no uniqueness claim in rank two or higher.
+This is an unrefereed note prepared with AI assistance.
+\begin{thebibliography}{1}
+\bibitem{LD} D. Lowry-Duda, with an appendix by B. Hassett,
+\emph{Congruent Number Triangles with the Same Hypotenuse},
+in \emph{Arithmetic Geometry, Number Theory, and Computation},
+Simons Symposia (2021), 521--536.
+\href{https://doi.org/10.1007/978-3-030-80914-0_18}{DOI: 10.1007/978-3-030-80914-0\_18}.
+\end{thebibliography}
+\end{document}
