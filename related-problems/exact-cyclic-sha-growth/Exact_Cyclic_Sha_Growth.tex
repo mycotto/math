@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sha}{\mathrm{\mathit{Sha}}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\title{Exact Tate--Shafarevich \(p\)-Primary Groups in Cyclic Degree-\(p\) Extensions with No New Points}
+\author{Ma Yicen}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(E/\Q\) be the congruent-number curve \(y^2=x^3-x\).
+For every sufficiently large prime \(p\equiv1\pmod4\) and every \(m\geq1\), there are infinitely many cyclic degree-\(p\) fields \(F/\Q\), split at \(2\) and \(p\), such that \(E(F)=E(\Q)\) and \(\Sha(E/F)[p^\infty]\cong(\mathbb Z/p\mathbb Z)^{2m}\). We select the fields using the relative Selmer structure of Klagsbrun--Mazur--Rubin and compute the ordinary Selmer group by comparing local conditions. No conjectural nonvanishing of twists is used.
+\end{abstract}
+
+\section{Statement and background}
+For an elliptic curve over a number field \(F\), write \(\Sha(E/F)\) for the Tate--Shafarevich group, and \(\Sel_p(E/F)\) for the Kummer Selmer group attached to multiplication by \(p\).
+
+\begin{theorem}\label{thm:main}
+Let \(E/\Q\) be \(y^2=x^3-x\). For every sufficiently large prime \(p\equiv 1\pmod 4\) and every integer \(m\geq 1\), there are infinitely many cyclic degree-\(p\) extensions \(F/\Q\), split at \(2\) and \(p\), with
+\[
+E(F)=E(\Q),\qquad \Sha(E/F)[p^\infty]\cong(\mathbb Z/p\mathbb Z)^{2m}.
+\]
+\end{theorem}
+
+Clark and Sharif show that for a fixed elliptic curve the \(p\)-torsion in \(\Sha\) becomes arbitrarily large over degree-\(p\) extensions, not necessarily Galois \cite[Theorem 3]{CS}. Beneish, Kundu and Ray study the restriction to cyclic degree-\(p\) extensions in \cite[\S5.2]{BKR}; in particular, they obtain a conditional result using the David--Fearnley--Kisilevsky nonvanishing prediction. Theorem~\ref{thm:main} is an application of existing Selmer results with the additional constraint that the point group is unchanged. Graham's preprint \cite{Graham} studies a different direction: explicit invariant groups and realization in sufficiently large cyclic \(p\)-power degrees. The argument here fixes degree \(p\) and computes the whole \(p\)-primary group for the selected fields. The ordinary Selmer growth alone, without rank control, is treated more generally by Matsuno and \v{C}esnavi\v{c}ius \cite{Matsuno,Cesn}.
+
+\section{Controlling the relative Selmer group}
+Write \(T=E[p]\), and let \(\Sigma\) be a finite set of places as in \cite[\S\S5, 7]{KMR}, in particular containing \(2,p,\infty\). In the notation of \cite[Definition 5.8]{KMR}, the set \(\mathcal P_2\) consists of the primes outside \(\Sigma\) that split completely in \(\Q(T)\). For a character \(\chi:G_{\Q}\to\mu_p\) of order \(p\) with fixed field \(F\), let \(A_\chi\) be the kernel of the trace
+\[
+\operatorname{Res}_{F/\Q}(E)\longrightarrow E.
+\]
+Then
+\(\rk E(F)=\rk E(\Q)+\rk A_\chi(\Q)\). The ring \(\mathbb Z[\zeta_p]\) acts on \(A_\chi\); with \(\pi=1-\zeta_p\) the Selmer group for the isogeny \(\pi\) identifies with the twisted Selmer group denoted \(\Sel(T,\chi)\) in \cite[Proposition 6.4]{KMR}. In particular, if \(\Sel(T,\chi)=0\), then \(\rk A_\chi(\Q)=0\). Indeed, a nonzero free Mordell--Weil module over \(\mathbb Z[\zeta_p]\) has nonzero reduction at the prime \((\pi)\), which would inject into \(\Sel_\pi(A_\chi/\Q)\) by Kummer theory.
+
+\begin{lemma}\label{lem:relative}
+Suppose \(p>3\), the KMR hypotheses \textup{(9.1)--(9.3)} hold for \(T\), and \(\Sel_p(E/\Q)=0\).
+For every nonempty finite set \(D\subset\mathcal P_2\) there is a cyclic degree-\(p\) extension \(F/\Q\) in which every finite place in \(\Sigma\) splits, whose ramified primes outside \(\Sigma\) of positive width are exactly \(D\), and whose associated character satisfies \(\Sel(T,\chi)=0\).
+\end{lemma}
+
+\begin{proof}
+Start at the trivial local tuple at \(\Sigma\), with rank zero. Add the primes in \(D\) one by one. Since the current relative Selmer group vanishes, the image of its localisation at the next prime has dimension zero. At a prime in \(\mathcal P_2\), \cite[Proposition 7.1(i), (iii)]{KMR} says that of the \(p(p-1)\) ramified local characters, only \(p-1\) raise the dimension, and all the others leave it zero. Choose one of the latter. Proposition 10.7(i) of \cite{KMR} globalizes the tuple. The character is nontrivial since \(D\ne\emptyset\); any other ramification is confined to \(\mathcal P_0\).
+\end{proof}
+
+\section{Computing the ordinary Selmer group}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The curve \(E\) has complex multiplication by \(\mathbb Z[i]\) and analytic rank zero (it is the curve \href{https://www.lmfdb.org/EllipticCurve/Q/32/a/3}{LMFDB 32.a3}). The rank-zero theorems give \(\rk E(\Q)=0\) and finiteness of \(\Sha(E/\Q)\) \cite{Rubin}. Hence \(\Sel_p(E/\Q)=0\) for all sufficiently large primes \(p\).
+
+Fix such a prime \(p\equiv1\pmod4\), with \(p\geq 13\). The mod-\(p\) representation has image the normalizer of a split Cartan. To see this directly, over \(\Q(i)\) the two CM eigenspaces on \(E[p]\) are defined. At a place above \(p\) the ordinary connected and \'{e}tale parts are the two distinct CM lines. Inertia acts on them through the mod-\(p\) cyclotomic character and the trivial character, respectively. The local base is \(\Q_p\), so this supplies the entire first diagonal factor. Complex conjugation interchanges the two CM lines, supplying the other diagonal factor and an element outside the Cartan. Thus the hypotheses of \cite[Remark 9.1]{KMR} hold.
+
+For each selected set \(D\) of \(m\) primes, choose \(F\) as in Lemma~\ref{lem:relative}. Distinct sets \(D\) give distinct fields. Since \(\mathcal P_2\) is infinite and \(m\ge1\), there are infinitely many choices of \(F\). All satisfy \(\rk E(F)=0\). Northcott's theorem for the canonical height gives only finitely many torsion points of degree at most \(p\), and a nonrational point among them lying in a degree-\(p\) field generates that field. Discarding those finitely many exceptions gives \(E(F)=E(\Q)\), the rational two-torsion group of order \(4\).
+
+Set \(B=\operatorname{Res}_{F/\Q} E\), write \(\iota:E\to B\) for the diagonal inclusion, and let \(N:B\to E\) be the trace. We have \(N\iota=[p]\). Put \(A=\ker N\), which is connected as is seen over \(\overline{\Q}\) from the summation map on \(E^p\). By Kummer theory \(\Sel_\pi(A/\Q)=0\) implies \(\Sha(A/\Q)[\pi]=0\). Since \(p\) is a unit times \(\pi^{p-1}\) in \(\mathbb Z[\zeta_p]\), it follows that \(\Sha(A/\Q)[p^\infty]=0\). Also \(\Sha(E/\Q)[p^\infty]=0\). The map
+\[
+ B\longrightarrow E\times A,\qquad x\longmapsto (Nx,[p]x-\iota Nx)
+\]
+followed by \((y,a)\mapsto\iota y+a\) is multiplication by \(p\). Thus \(\Sha(B/\Q)[p^\infty]\) is killed by \(p\). Moreover \(\sigma-1:B\to B\) factors through \(A\) for a generator \(\sigma\) of \(G=\operatorname{Gal}(F/\Q)\), since \(N\sigma=N\). It therefore acts as zero on \(\Sha(B/\Q)[p^\infty]\). Shapiro identifies the latter group, equivariantly, with \(\Sha(E/F)[p^\infty]\). Because \(E(F)/pE(F)=0\), this group identifies with \(\Sel_p(E/F)^G\).
+
+Since \(E[p](F)=0\), inflation--restriction identifies \(H^1(\Q,T)\) with \(H^1(F,T)^G\). The inverse image of the Selmer local conditions over \(F\) is the ordinary Selmer structure over \(\Q\) relaxed at exactly the primes of \(D\):
+\begin{itemize}
+\item At places of \(\Sigma\) nothing changes because they split (the archimedean place also splits, since \(p\) is odd).
+\item At other unramified places the local Kummer condition is the unramified subgroup; restriction to an unramified extension leaves inertia unchanged.
+\item A ramified prime \(q\notin\Sigma\cup D\) lies in \(\mathcal P_0\). Tame ramification of degree \(p\) forces \(q\equiv1\bmod p\). Thus \(\mu_p\subset\Q_q\) but \(T^{G_{\Q_q}}=0\) by the definition of width zero. The local Euler characteristic and Tate duality for the self-dual \(T\) give \(H^1(\Q_q,T)=0\).
+\item At \(q\in D\), \(T\) is constant and \(F_w/\Q_q\) is totally ramified of degree \(p\). Every homomorphism \(G_{\Q_q}\to T\) becomes unramified on \(G_{F_w}\): wild inertia has no nonzero \(p\)-quotient, and the tame inertia subgroup has index \(p\) under this restriction. Hence the entire local cohomology group is allowed.
+\end{itemize}
+At each \(q\in D\) the quotient \(H^1(\Q_q,T)/H^1_{\mathrm{ur}}(\Q_q,T)\) has dimension \(2\). The ordinary Selmer structure is self-dual for the Weil pairing, and its Selmer group is zero. The Poitou--Tate comparison exact sequence for relaxation at \(D\) therefore makes localisation from the relaxed group to the sum of these local quotients an isomorphism \cite[Theorem 4.2]{Cesn}. Its dimension is \(2m\), as asserted.
+\end{proof}
+
+\paragraph{Scope.}
+The prime and the extension degree are fixed, and there is no requirement that the fields form a tower. The argument computes \(\Sha[p^\infty]\) over the selected fields. It neither asserts infinitude of \(\Sha\) over any single field nor requires finiteness of \(\Sha(E/F)\) over the varying fields.
+
+\paragraph{Preparation note.} AI assistance was used to develop the exposition and draft the manuscript. This note has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BKR}
+L. Beneish, D. Kundu and A. Ray, Rank jumps and growth of Shafarevich--Tate groups for elliptic curves in \(\mathbb Z/p\mathbb Z\)-extensions, \emph{J. Aust. Math. Soc.} \textbf{116} (2024), 1--38. \href{https://doi.org/10.1017/S1446788723000034}{doi:10.1017/S1446788723000034}.
+\bibitem{Cesn}
+K. \v{C}esnavi\v{c}ius, \(p\)-Selmer growth in extensions of degree \(p\), \emph{J. Lond. Math. Soc.} \textbf{95} (2017), 833--852. \href{https://arxiv.org/abs/1408.1151}{arXiv:1408.1151}.
+\bibitem{CS}
+P. L. Clark and S. Sharif, Period, index and potential \(\Sha\), \emph{Algebra Number Theory} \textbf{4} (2010), 151--174. \href{https://arxiv.org/abs/0811.3019}{arXiv:0811.3019}.
+\bibitem{Graham}
+P. Graham, The \(p\)-primary Tate--Shafarevich groups of elliptic curves in cyclic extensions and their invariant parts, \emph{Hexagon}, preprint 2612.00109 (2026). \href{https://hexagonmath.org/2612.00109v2}{Version 2}.
+\bibitem{KMR}
+Z. Klagsbrun, B. Mazur and K. Rubin, A Markov model for Selmer ranks in families of twists, \emph{Compos. Math.} \textbf{150} (2014), 1077--1106. \href{https://arxiv.org/abs/1303.6507}{arXiv:1303.6507}.
+\bibitem{Matsuno}
+K. Matsuno, Elliptic curves with large Tate--Shafarevich groups over a number field, \emph{Math. Res. Lett.} \textbf{16} (2009), 449--461. \href{https://doi.org/10.4310/MRL.2009.v16.n3.a6}{doi:10.4310/MRL.2009.v16.n3.a6}.
+\bibitem{Rubin}
+K. Rubin, Tate--Shafarevich groups and \(L\)-functions of elliptic curves with complex multiplication, \emph{Invent. Math.} \textbf{89} (1987), 527--559.
+\end{thebibliography}
+\end{document}
