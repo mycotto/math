@@ -16,7 +16,7 @@ The preprint studies triangular vortex lattices near the upper critical field in
 | --- | --- |
 | [Complete conjectures and counterexamples](solved-conjectures/) | Original problems, exact scope and evidence; complete preprint claims are labeled separately. |
 | [Related problems and scope notes](related-problems/) | Special cases, reductions, nearby questions and limitations. |
-| [Lean formalizations](lean/) | Proof files by subject, build instructions and the original problem-to-proof table. |
+| Lean formalizations | [Coverage by problem](lean/#coverage-by-original-problem) · [Source catalog](lean/SOURCES.md) · [Build and audit notes](lean/VERIFICATION.md) |
 | [Preliminary work](preliminary/) | Partial and exploratory results. |
 | [Archive manifest](manifest.json) | Machine-readable DOI and file metadata. |
 
