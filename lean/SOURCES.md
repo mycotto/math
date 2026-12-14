@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 285 entries in 31 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 286 entries in 32 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -37,6 +37,7 @@ This catalog contains 285 entries in 31 groups. Each standalone Lean file or arc
 - [Riesz compact contractions and positive generators](#riesz-compact-contractions-and-positive-generators) (2)
 - [Tree hitting-time index](#tree-hitting-time-index) (1)
 - [Standalone scalar and rounding estimates](#standalone-scalar-and-rounding-estimates) (3)
+- [Graffiti.pc Conjecture 321: total domination](#graffitipc-conjecture-321-total-domination) (1)
 
 ## ACL and DKK rational recurrence problems
 
@@ -415,3 +416,7 @@ This catalog contains 285 entries in 31 groups. Each standalone Lean file or arc
 - [`SharedRounding.lean`](SharedRounding.lean)
 - [`SinhRatioMonotone.lean`](SinhRatioMonotone.lean)
 - [`TwoPointConcavity.lean`](TwoPointConcavity.lean)
+
+## Graffiti.pc Conjecture 321: total domination
+
+- [`Graffiti321.lean`](Graffiti321.lean)

@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 285 indexed entries in 31 groups. |
+| [Lean sources by problem](SOURCES.md) | 286 indexed entries in 32 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -43,6 +43,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | Drymonis–Kostrov–Kudlak (2012), Conjecture 1.4 | **Main result.** Global convergence for the displayed product-type recurrence (1.5) at every positive order. | [DKK archive](DKK_Conjecture_1_4_Lean4331.zip) · `DKK.conjecture_1_4` |
 | Dement’s three corrected identities, OEIS A007655 | **Main result for the corrected statements.** All three identities with the corrected indexing for n ≥ 1, not the original uncorrected expressions. | [Source](Dement.lean) · `corrected` |
 | OEIS A085928, digit-reversal recurrence | **Main result for the infinitude question.** Infinitely many terms are nonzero. This does not decide whether any individual term vanishes. | [Source](A085928.lean) · `infinitely_many_nonzero` |
+| [Graffiti.pc Conjecture 321](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=188), total domination | **Main result.** Original threshold 1/3, sharp strict threshold 8/25, and the unique boundary exception up to isomorphism (the five-vertex path). | [Source](Graffiti321.lean) · [Build and axiom audit](Graffiti321-Audit.md) · `Graffiti321.conjecture_321` |
 
 ### Partial results and supporting lemmas
 

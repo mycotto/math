@@ -15,6 +15,7 @@ The scope column identifies the exact claim. A complete counterexample resolves 
 | Goebel–Kirk Hilbert-space fixed-point threshold | Theorem 1 of the manuscript: threshold below π/2 and endpoint sharpness in the stated Hilbert-space setting. [Paper](../24769992-sharp-hilbert-space-fixed-point-threshold.pdf) · [Lean](../lean/GoebelKirk_Theorem1_Lean4331.zip) |
 | Petrunin, Problem 14 / MathOverflow 54568 | Existence of an embedded closed four-ball with open projection onto the two-sphere. [Paper](../24724915-a-closed-four-ball-with-open-projection-onto-the-two-sphere.pdf) · [Lean project](../lean/FourBall_OpenProjection_Lean4331.zip) |
 | MathOverflow 91179 | Explicit mean exit time from the square's center for every correlation, including the endpoints. [Paper](../24735884-an-explicit-series-for-the-mean-exit-time-of-correlated-brownian-motion-from-a-square.pdf) · [Formal statement and Lean](../lean/mo-91179/) |
+| Graffiti.pc Conjecture 321 | Original total-domination conjecture and the sharp 8/25 threshold; the five-vertex path is the boundary exception. [Paper](../24725408-321.pdf) · [Lean source](../lean/Graffiti321.lean) · [Audit](../lean/Graffiti321-Audit.md) |
 
 ## Complete counterexamples
 
