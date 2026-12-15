@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 286 entries in 32 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 287 entries in 32 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -18,7 +18,7 @@ This catalog contains 286 entries in 32 groups. Each standalone Lean file or arc
 - [Landau spectral gaps at flux p/3](#landau-spectral-gaps-at-flux-p3) (8)
 - [James-space fixed-point-free map](#james-space-fixed-point-free-map) (12)
 - [Sphere and hemisphere retractions](#sphere-and-hemisphere-retractions) (4)
-- [Gasull’s period, Poncelet, cube-moment, and fewnomial problems](#gasulls-period-poncelet-cube-moment-and-fewnomial-problems) (5)
+- [Gasull’s period, Poncelet, cube-moment, and fewnomial problems](#gasulls-period-poncelet-cube-moment-and-fewnomial-problems) (6)
 - [Finch’s distance-energy problems](#finchs-distance-energy-problems) (2)
 - [Fiore–Nasr–Stone dice problems](#fiorenasrstone-dice-problems) (2)
 - [de Seguins Pazzis’s reversibility conjecture](#de-seguins-pazziss-reversibility-conjecture) (2)
@@ -329,6 +329,7 @@ This catalog contains 286 entries in 32 groups. Each standalone Lean file or arc
 
 - [`CubicCubeMoments-Lean-4.33.1.zip`](CubicCubeMoments-Lean-4.33.1.zip)
 - [`Gasull12_Period_Convexity_Lean4331.zip`](Gasull12_Period_Convexity_Lean4331.zip)
+- [`Gasull21_lean_proj.zip`](Gasull21_lean_proj.zip)
 - [`Gasull29_Lean4.33.1_verified.zip`](Gasull29_Lean4.33.1_verified.zip)
 - [`Poncelet_Cubic_FourStep_Lean_4.33.1.zip`](Poncelet_Cubic_FourStep_Lean_4.33.1.zip)
 - [`univariate-complex-moments.zip`](univariate-complex-moments.zip)

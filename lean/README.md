@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 286 indexed entries in 32 groups. |
+| [Lean sources by problem](SOURCES.md) | 287 indexed entries in 32 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -33,6 +33,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | Path maximality for the tree hitting-time index | **Main result (Theorem 1).** Both local branch improvement and the path’s unique global maximum among finite trees up to isomorphism; not general graphs or the separate formula for the maximum. | [Tree archive](Tree_Hitting_Time_Lean4331_verified.zip) · `HittingTree.manuscript_theorem_1` |
 | Fiore–Nasr–Stone, Conjecture 6.8 | **Main result (counterexample).** A legal square-sided dice example omitted from the conjectured list, including after the prime swap. | [Source](mycotto_dice_6_8.lean) · `Mycotto.Dice.not_conjecture68` |
 | Fiore–Nasr–Stone, Problem 5.13 | **Main result.** The ten-solution classification under the stated dice conventions; separate from Conjecture 6.8. | [Ten-solution archive](Fiore_Nasr_Stone_5_13_Lean_verified.zip) |
+| [Gasull, Problem 21](https://arxiv.org/pdf/2012.02524#page=22), strict monotonicity | **Main result for the monotonicity question.** For independent standard real Gaussian coefficients, the probability that every complex root has negative real part strictly decreases at each degree n ≥ 1. The separate asymptotic-expansion question is not formalized. | [Verified archive](Gasull21_lean_proj.zip) · `Gasull21.gasull21_strict_mono` |
 | Gasull, Problem 29 | **Main result (counterexample).** A 3-term/4-term system with at least 36 distinct nondegenerate real roots refutes the proposed bound 35. The minimum number of terms and exact total root count are not asserted. | [Gasull 29 archive](Gasull29_Lean4.33.1_verified.zip) |
 | de Seguins Pazzis, Conjecture 2 | **Main result (counterexamples).** Reversible automorphisms not expressible as two involutions, over F₂ and F₃. | [F₂ source](mycotto_f2_reversibility.lean) · [F₃ archive](pazzis_f3_lean4331_source.zip) |
 | Glück, Open Problem 2.5 (arXiv v1), the Levi property | **Main result (counterexample).** Supremum convergence of increasing nets does not imply the Levi property in the stated ordered Banach-space setting. | [Source](Gluck25.lean) · `counterexample` |

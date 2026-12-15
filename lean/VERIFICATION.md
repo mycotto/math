@@ -107,6 +107,13 @@ See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md),
 - [Brownian square exit time: scope and source](mo-91179/)
 - [Kolmogorov-width counterexample (MO 233102)](../mo-233102.lean)
 
+#### Gasull Problem 21: strict monotonicity
+
+- [Original question, p. 22](https://arxiv.org/pdf/2012.02524#page=22) · [Proof manuscript](https://doi.org/10.5281/zenodo.24725055) · [Lean project](Gasull21_lean_proj.zip).
+- `Gasull21.gasull21_strict_mono` proves `p (n + 1) < p n` for every `n ≥ 1`, where `p` is defined from the product of independent standard real Gaussian measures and the exact condition that every complex zero has negative real part. This does not cover the requested asymptotic expansion of `p`.
+- Independently compiled the unchanged `Gasull21.lean` with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` on 2026-12-15 (exit 0). `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx`.
+- Exact archive SHA-256: `47becfdc1b32d98af1fd0b7b197378cefd6dd5ae858499c30a5f90640a784f43`.
+
 ## Original problem-to-proof index
 
 The [coverage table](README.md#coverage-by-original-problem) supersedes the old table and lists each result’s exact scope.
