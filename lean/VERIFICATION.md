@@ -353,3 +353,10 @@ The local results do not establish the full Abrikosov or Audenaert conjectures.
 - [HertlingStrongConvexDataPerturbation](HertlingStrongConvexDataPerturbation.lean): A coordinatewise Lipschitz bound controls the total matching perturbation and preserves the unique optimal matching.
 
 The local results do not establish the full Abrikosov or Audenaert conjectures.
+
+## Center-symmetric Poncelet four-periodicity (2026-12-15)
+
+- [Original Lean archive](PonceletCriterion.zip) · [Proof manuscript, §3](../24725573-poncelet.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.24725573).
+- `Poncelet.poncelet_four_periodic_iff` proves both directions for `PonceletSetup`: the centrally symmetric radial function and the increasing, uniquely determined counterclockwise tangent lift satisfy the stated setup hypotheses. The construction of that lift from geometric convexity, and the explicit sextic and its irreducibility, are outside this file.
+- Independently compiled the unchanged file `poncelet/PonceletCriterion.lean` with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` (exit 0). Axiom audit: `propext`, `Classical.choice`, `Quot.sound` only.
+- Exact archive SHA-256: `b698c84f8f45475b6f4c7549f38f4d18d3c78d0f6e8f8c0698ab3e40cfafc569`.

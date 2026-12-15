@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 287 indexed entries in 32 groups. |
+| [Lean sources by problem](SOURCES.md) | 288 indexed entries in 32 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -60,6 +60,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | James-space fixed-point-free map and iterate bounds | **Lemmas only.** Diagonal iterates, limits and tail estimates, not the full fixed-point-free map theorem. | [James theorem index](JamesLeanIndex.md) |
 | Hilbert sphere retraction | **Partial result.** π/2-Lipschitz retraction of the closed half-ball onto the hemisphere, plus separate angular and multiplier lemmas. Not the full-sphere theorem. | [Hemisphere archive](Hilbert_Hemisphere_Retraction_Lean4331.zip) · [angular lower bound](SphereAngle.lean) · [multiplier moments](HilbertAffineMultiplierMoments.lean) |
 | Gasull, Problem 12, period convexity | **Partial result.** Covers the manuscript’s main theorem for the missing-degree range 2n < m < 4n − 2, not the unrestricted original problem or the appendix’s exact counts. | [Gasull 12 archive](Gasull12_Period_Convexity_Lean4331.zip) |
+| Center-symmetric Poncelet four-periodicity | **Main result of manuscript §3.** For a counterclockwise tangent lift satisfying `PonceletSetup`, every orbit has minimal period four iff `R(θ)⁻² + R(θ+π/2)⁻² = 1` for every θ. The geometric construction of the lift and the sextic irreducibility proof are not formalized here. | [Verified archive](PonceletCriterion.zip) · [Manuscript](../24725573-poncelet.pdf) |
 | Gasull, Problems 23–24, Poncelet closure | **Partial result.** Four-step closure for the stated cubic oval family and perturbation range, not general curves. | [Poncelet archive](Poncelet_Cubic_FourStep_Lean_4.33.1.zip) |
 | Gasull, Problem 26, nonzero cube moments | **Partial result.** Total degree at most three in arbitrary finite dimension, and independently all degrees in one unweighted variable. Neither proves the unrestricted multivariate statement. | [Cubic archive](CubicCubeMoments-Lean-4.33.1.zip) · [univariate archive](univariate-complex-moments.zip) |
 | GNRS graph metrics | **Lemmas only.** A sharp scalar transport step from the K₃,₃ manuscript; neither its full graph argument nor the general conjecture. | [Scalar transport](GNRSCore.lean) · [K₃,₃ paper](../24776572-gnrs-k33-l1.pdf) |
