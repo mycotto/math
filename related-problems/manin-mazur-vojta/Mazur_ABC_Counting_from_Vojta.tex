@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{31,54,72}
+\definecolor{accent}{RGB}{139,75,35}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Counting abc triples from truncated Vojta},
+pdfauthor={Research draft for Ma Yicen}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}\textsc{Counting abc triples}}
+\rhead{\small\color{accent}Research draft}
+\cfoot{\small\thepage}
+\setlength{\parskip}{2.4pt}
+\setlength{\parindent}{1.12em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathrm N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dlog}{\mathrm{dlog}\,}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eff}{\overline{\mathrm{Eff}}}
+\newcommand{\Voj}{\textup{(V)}}
+\newcommand{\bdeg}{\mathop{\rm deg}\nolimits_*}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\CY}{\textup{(T)}}
+\newcommand{\mumin}{\mu_{\min}}
+\newcommand{\mumax}{\mu_{\max}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{ARITHMETIC GEOMETRY}\hfill
+16 DECEMBER 2026}\par
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\vspace{4pt}
+
+\newcommand{\rad}{\operatorname{rad}}
+\noindent{\LARGE\bfseries\color{ink} Counting \texorpdfstring{$abc$}{abc} triples from truncated Vojta\par}
+\vspace{6pt}
+\noindent{\large A weighted estimate and Mazur's radical conditions\par}
+\vspace{7pt}
+\noindent{\small Prepared for Ma Yicen \quad$\cdot$\quad AI-assisted draft for independent review}
+\vspace{7pt}
+
+\begin{abstract}
+\noindent We propose a short proof, conditional on truncated Vojta in arbitrary
+dimension, of a subpower bound for the sum of $c/\rad(abc)$ over primitive
+positive solutions of $a+b=c\le X$. The proof uses a blow-up of the small
+diagonal and one prime selected by averaging. It gives the upper exponent
+in the separate radical problem of Mazur as formulated by Kane. We also
+give an elementary unconditional construction showing that for every
+fixed $1<\lambda<3$, the number of triples with $\rad(abc)<c^\lambda$
+exceeds $X^{\lambda-1}$ by more than any fixed power of $\log X$ for
+large $X$. This note is independent of the argument with adelic slopes
+for varieties of higher dimension.
+\end{abstract}
+
+\section{Precise assertions}
+
+Let $\mathcal T(X)$ consist of ordered triples of positive integers
+$(a,b,c)$ with $a+b=c\le X$ and $\gcd(a,b)=1$. Put
+\[
+ R(a,b,c)=\frac{\rad(abc)}{c},\qquad
+ N_\lambda(X)=\#\{(a,b,c)\in\mathcal T(X):\rad(abc)<c^\lambda\}.
+\]
+Here $\rad(n)$ is the product of the distinct prime divisors of $n$.
+
+\paragraph{Assumption \Voj.}
+On smooth projective varieties $Y/\Q$ with reduced simple normal
+crossings boundary $D$, for every ample $A$ and $\eta>0$, outside a
+proper closed subset one has
+\[
+ h_{K_Y+D}(y)-N_D^{(1)}(y)\le\eta h_A(y)+O(1).
+\]
+The count includes a prime of contact with $D$ once with weight $\log p$.
+This is the rational-point case of the height inequality in \cite{OAI}.
+We use it as a stated hypothesis. Only $\PP^1$ and modifications of
+products $(\PP^1)^m$ are needed, but $m$ increases as the required
+error decreases. A proof of the ordinary three-term $abc$ inequality
+alone does not supply the product cases.
+
+\begin{theorem}[Proposed conditional estimate]\label{thm:main}
+Assume \Voj. For every $\epsilon>0$ one has, uniformly for $X\ge2$,
+$T>0$,
+\begin{align}
+ \#\{\mathbf a\in\mathcal T(X):R(\mathbf a)\le T\}
+     &\ll_\epsilon X^\epsilon T,\label{eq:dist}\\
+ \sum_{\mathbf a\in\mathcal T(X)}\frac{1}{R(\mathbf a)}
+     &\ll_\epsilon X^\epsilon.\label{eq:weight}
+\end{align}
+\end{theorem}
+
+\noindent The upper bounds below depend on this proposed deduction,
+which has not undergone independent proof verification. The construction
+in Section~\ref{sec:lower} does not use \Voj. No claim of priority is made.
+
+\section{A single prime and a product of projective lines}
+
+Write $P=a/c\in\PP^1(\Q)$, let $D=\{0,1,\infty\}$, and use the
+usual sup height. This parameterization is injective on $\mathcal T(X)$.
+Since $a,b,c$ are pairwise coprime,
+\begin{equation}\label{eq:base}
+ h(P)=\log c,\qquad h_{K_{\PP^1}+D}(P)=\log c+O(1),\qquad
+ N_D^{(1)}(P)=\log\rad(abc)+O(1).
+\end{equation}
+
+\begin{lemma}[A restriction in a residue class]\label{lem:one}
+Fix $0<\epsilon\le1$. For all sufficiently large $X$ and
+$X^{-\epsilon/3}\le T\le X^2$ put $Q=T X^{\epsilon/2}$.
+For every prime $Q\le p\le 2Q$ the number of points $P$ from
+$R(\mathbf a)\le T$ reducing to a specified common class outside
+$D(\mathbb F_p)$ is $O_\epsilon(1)$, assuming \Voj.
+\end{lemma}
+\begin{proof}
+Choose an integer $m>2+8/\epsilon$ and put $\delta=(m-2)\epsilon/2-4>0$.
+On $Y_0=(\PP^1)^m$ let $D_0$ be the sum of the $m$ coordinate
+pullbacks of $D$. Blow up the small diagonal and then resolve the
+inverse image of the boundary to obtain a smooth projective
+$\pi:Y\to Y_0$. Take the further modification to be an isomorphism
+over the inverse image of $Y_0\setminus D_0$. Let $D_Y$ be the
+reduced inverse image of $D_0$. With compatible canonical divisors,
+\[
+ E=K_Y+D_Y-\pi^*(K_{Y_0}+D_0)
+\]
+is effective. In local boundary coordinates the pullback of a logarithmic
+differential is a combination of logarithmic differentials and regular
+forms. Indeed each boundary equation pulls back to a unit times a
+monomial in equations of $D_Y$. Taking a wedge of a local log frame
+gives the asserted effective divisor. Over the complement of the
+boundary the blow-up center has codimension $m-1$, so $E$ there is
+$m-2$ times the exceptional divisor.
+
+Take any ordered $m$-tuple from the specified class, off the small
+diagonal, and lift it uniquely to $y\in Y(\Q)$. We may suppose $p$
+is of good reduction for this fixed construction, since $Q\ge X^{\epsilon/6}$.
+All coordinate differences are divisible by $p$ in the common integral
+chart. The pullback of the ideal of the diagonal is the exceptional
+ideal on the blow-up. As the reduction is outside $D_0$, the local
+height of $E$ is at least $(m-2)\log p$. Effectivity bounds the
+other local contributions below with summable total error. At every good
+prime, contact with $D_Y$ implies contact with $D$ in at least one
+coordinate. By functoriality and \eqref{eq:base},
+\begin{align*}
+ h_{K_Y+D_Y}(y)-N_{D_Y}^{(1)}(y)
+ &\ge (m-2)\log p-\sum_{i=1}^m\log R(\mathbf a_i)-O_m(1)\\
+ &\ge (m-2)(\log T+(\epsilon/2)\log X)-m\log T-O_m(1)\\
+ &\ge \delta\log X-O_m(1).
+\end{align*}
+The last line uses only $T\le X^2$. A fixed ample height of $y$ is
+at most $C_m\log X+O_m(1)$ by the height inequality for the inverse
+rational map on the isomorphism locus. One can use finitely many
+homogeneous presentations covering that locus. Apply \Voj\ on this
+fixed $Y$ with $\eta C_m<\delta$. For large $X$, all such tuples
+belong to the image of its exceptional subset.
+
+That image together with the small diagonal is a fixed proper closed
+subset of $Y_0$. In the finite affine chart take a nonzero polynomial
+vanishing on it, of degree at most $d$ in each coordinate. The entire
+Cartesian power of the point set in this residue class is in its zero
+set, including tuples with repetitions. A nonzero polynomial of these
+degrees cannot vanish on the full product of $m$ sets of more than
+$d$ elements each, by successive univariate interpolation.
+The bound $d$ is independent of $p,T,X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It suffices to take $0<\epsilon\le1$. By \Voj\ on $\PP^1$ with
+$\eta=\epsilon/4$ and \eqref{eq:base}, every triple has
+$R(\mathbf a)\gg_\epsilon X^{-\epsilon/4}$, including the finitely
+many exceptional points after adjustment. Thus $T<X^{-\epsilon/3}$
+gives an empty set for large $X$. If $T>X^2$, use $|\mathcal T(X)|\le X^2$.
+
+In the remaining range average over the primes in $[Q,2Q]$ from
+Lemma~\ref{lem:one}. For each triple at most $3\log X/\log Q\le18/\epsilon$
+such primes divide $abc$. The prime number theorem ensures a choice
+of $p$ for which at least half of the triples being counted reduce
+outside $D$. There are at most $p+1$ classes. The lemma yields
+$O_\epsilon(TX^{\epsilon/2})$ triples, proving \eqref{eq:dist} after
+enlarging the constant for bounded $X$. The finitely many small
+$X$ ranges cause no uniformity issue in $T$, since the minimum
+nonzero ratio there is positive.
+
+Finally $1/X\le R(\mathbf a)\le X^2$. Apply \eqref{eq:dist} with
+$\epsilon/2$ on dyadic intervals of $R$ and sum $O(\log X)$ contributions
+of size $O_\epsilon(X^{\epsilon/2})$. This proves \eqref{eq:weight}.
+\end{proof}
+
+\section{Two counting questions}
+
+\begin{cor}[Separate radical restrictions]\label{cor:mazur}
+Let $0<\alpha,\beta,\gamma\le1$ and $\sigma=\alpha+\beta+\gamma>1$.
+In the formulation of Kane \cite[Conjecture 2]{Kane} count primitive
+signed nonzero triples $A+B+C=0$ of maximum absolute value at most $X$
+with
+\[
+ \rad(|A|)\le |A|^\alpha,\qquad
+ \rad(|B|)\le |B|^\beta,\qquad
+ \rad(|C|)\le |C|^\gamma.
+\]
+Under \Voj\ the proposed consequence is
+\[
+ \frac{X^{\sigma-1}}{(\log X)^2}
+ \ll_{\alpha,\beta,\gamma} S_{\alpha,\beta,\gamma}(X)
+ \ll_{\alpha,\beta,\gamma,\epsilon} X^{\sigma-1+\epsilon}.
+\]
+In particular the logarithmic growth exponent is $\sigma-1$ throughout
+$1<\sigma<2$ as well.
+\end{cor}
+
+\begin{proof}
+By sign change and permutation one obtains a positive triple
+$a+b=c$ with maximum $c$, with bounded multiplicity. Every original
+entry has absolute value at most $c$, so $\rad(abc)\le c^\sigma$.
+In \eqref{eq:weight} each such triple contributes at least
+$X^{1-\sigma}$. The lower bound is Kane's Theorem 1 \cite{Kane}.
+The pointwise cutoffs by powers of each entry are important. A common
+cutoff by powers of $X$ would not give this comparison at small $c$.
+\end{proof}
+
+\begin{cor}[Product restriction]\label{cor:global}
+Assume \Voj. Then $N_\lambda(X)\ll_\epsilon X^{\lambda-1+\epsilon}$
+for $1\le\lambda\le3$, and $N_\lambda(X)=X^{\lambda-1+o(1)}$ for every
+fixed $\lambda$ in this interval.
+\end{cor}
+\begin{proof}
+Use the same weight bound with $\lambda$ in place of $\sigma$.
+For $1<\lambda<3$ apply Theorem~\ref{thm:lower} below. At $3$ all
+primitive pairs are counted, giving order $X^2$ by elementary coprime
+pair counting. At $1$ take the triples $(1,2^{6j}-1,2^{6j})$.
+The middle term is divisible by $9$ and its radical is at most one third
+of its size. They give $N_1(X)\gg\log X$.
+\end{proof}
+
+
+\section{An unconditional multiplicative improvement}\label{sec:lower}
+
+The exponent convention in Corollary~\ref{cor:global} permits factors
+larger than any fixed power of $\log X$. The following construction
+makes this distinction quantitative. It concerns the product restriction,
+as studied in \cite{BBLT}, and does not impose the three separate cutoffs.
+
+\begin{theorem}[Unconditional construction]\label{thm:lower}
+For each fixed $1<\lambda<3$ there is $c_\lambda>0$ such that for all
+sufficiently large $X$,
+\begin{equation}\label{eq:lower}
+ N_\lambda(X)\ \ge\
+ X^{\lambda-1}\exp\!\left(c_\lambda
+       \sqrt{\frac{\log X}{\log\log X}}\right).
+\end{equation}
+One can restrict to $X/4\le c\le X/2$. In particular $N_\lambda(X)$
+is not $O_\lambda(X^{\lambda-1}(\log X)^A)$ for any fixed $A$.
+\end{theorem}
+
+\begin{proof}
+Set $\beta=(\lambda-1)/2\in(0,1)$ and choose a fixed integer $k>1/\beta$.
+Put $L=\log X$ and
+\[
+ l=\left\lfloor\sqrt{\frac{(1-\beta)L}{128\log L}}\right\rfloor,
+ \qquad \mathcal P=\{p\text{ prime}: L^2\le p\le L^4\}.
+\]
+Choose any $l$-element subset $I$ of $\mathcal P$ and any exponents
+$2\le e_p\le 8l$ for $p\in I$. Form
+\[
+ P=\prod_{p\in I}p^{e_p},\qquad D=\prod_{p\in I}p.
+\]
+We have $\log P\le32l^2\log L\le(1-\beta)L/4$ and
+$\log D\le4l\log L=o(L)$ uniformly.
+
+For a fixed $P,D$ define positive real numbers $U,V$ by
+\[
+ UV=\frac{X^\beta}{32D},\qquad UV^k=\frac{X}{8P}.
+\]
+Both scales lie between fixed positive powers of $X$ for all
+sufficiently large $X$, uniformly in the choices. Indeed
+\[
+ V^{k-1}=4D X^{1-\beta}/P\ \ge\ 4X^{3(1-\beta)/4},\qquad
+ U^{k-1}=\frac{8P}{32^k D^k}X^{k\beta-1}.
+\]
+Use $P\ge1$, $D=X^{o(1)}$ for the latter lower bound. The upper
+bounds follow from the defining relations. Use $U_0,V_0$ for the
+same construction with $P=D=1$.
+
+Let $h=2^{1/(k+1)}$. Pick distinct primes $p,q,r,s$ with
+\[
+ p\in[U,hU],\quad q\in[V,hV],\quad
+ r\in[U_0,hU_0],\quad s\in[V_0,hV_0].
+\]
+All four exceed $L^4$. Define
+\[
+ a=Pp q^k,\qquad b=r s^k,\qquad c=a+b .
+\]
+The numbers $a,b$ are coprime and both lie in $[X/8,X/4]$. Thus
+\[
+ \rad(ab)=Dpqrs\le h^4 X^{2\beta}/32^2
+        < (X/4)^{2\beta}\le c^{2\beta},
+\]
+where $h^4\le16$ and $0<\beta<1$. It follows that
+$\rad(abc)<c^{1+2\beta}=c^\lambda$. Unique factorization recovers
+all choices from the ordered pair. The small primes recover $P$, and
+$k>1$ distinguishes the remaining primes in each summand.
+
+For each fixed small-prime choice, the prime number theorem in the four
+fixed-ratio intervals gives at least
+\[
+ \gg_\lambda\frac{UVU_0V_0}{L^4}
+       \gg_\lambda\frac{X^{2\beta}}{D L^4}
+\]
+distinct pairs. Overlaps between intervals cause no problem since each
+successive choice discards at most three primes. By Mertens' theorem for
+primes, $\sum_{p\in\mathcal P}p^{-1}=\log 2+o(1)$. In selecting an
+ordered list of $l$ distinct primes the excluded reciprocal mass is
+at most $l/L^2=o(1)$ at any stage, leaving at least $1/2$.
+Therefore
+\[
+ \sum_{|I|=l}\frac1{\prod_{p\in I}p}\ge\frac{2^{-l}}{l!}.
+\]
+There are $(8l-1)^l$ exponent choices for each set $I$. Summation gives
+\[
+ N_\lambda(X)\gg_\lambda
+ \frac{X^{2\beta}}{L^4}\frac{(8l-1)^l}{2^l l!}
+ \ge \frac{X^{2\beta}}{L^4}\,3^l .
+\]
+As $l/\log L\to\infty$, the factor $L^{-4}$ is absorbed by decreasing
+the positive constant in the exponential. This proves \eqref{eq:lower}.
+\end{proof}
+
+\begin{cor}[A limitation on sharpening the weighted estimate]
+Unconditionally, for some absolute $c_0>0$ and all sufficiently large $X$,
+\[
+ \sum_{\mathbf a\in\mathcal T(X)}\frac{c}{\rad(abc)}
+ \ \ge\ \exp\!\left(c_0\sqrt{\frac{\log X}{\log\log X}}\right).
+\]
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{thm:lower} with $\lambda=2$ and use the weight
+lower bound $1/X$ on the counted triples.
+\end{proof}
+
+This obstruction concerns a weighted logarithmic pair with boundary.
+It does not contradict a fixed logarithmic power for ordinary
+anticanonical counts on smooth Fano varieties.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{OAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+December 11, 2026 edition,
+\href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{preprint}
+and \href{https://github.com/openai/math/blob/main/lean/docs/383.md}{scope of the formal statements}.
+\bibitem{Kane}
+D. M. Kane, \emph{On the number of ABC solutions with restricted radical
+sizes}, \href{https://cseweb.ucsd.edu/~dakane/ABC2.pdf}{author's manuscript},
+Conjecture 2 and Theorems 1--2.
+\bibitem{BBLT}
+C. Bernert, T. Browning, J. D. Lichtman and J. Ter\"av\"ainen,
+\emph{Bounds on the exceptional set in the abc conjecture},
+\href{https://arxiv.org/abs/2410.12234}{arXiv:2410.12234}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

@@ -28,4 +28,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Congruence covers and a proposed del Pezzo Manin bound](del-pezzo-manin/): conditional bounded-degree cover and a separate unverified point-counting argument.
 
+- [Weak Manin bounds in all dimensions and Mazur's radical counting](manin-mazur-vojta/): two research drafts; proposed conditional counting deductions, with a separate unconditional construction in the Mazur note.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
