@@ -1,0 +1,1090 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{17,45,66}
+\definecolor{accent}{RGB}{11,99,102}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Congruence Covers and a Proposed Manin Bound for del Pezzo Surfaces},
+pdfauthor={Ma Yicen}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}\textsc{Counting points on surfaces}}
+\rhead{\small\color{accent}Conditional theorem and proposed extension}
+\cfoot{\small\thepage}
+\setlength{\parskip}{2.4pt}
+\setlength{\parindent}{1.12em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathrm N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dlog}{\mathrm{dlog}\,}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eff}{\overline{\mathrm{Eff}}}
+\newcommand{\Voj}{\textup{(V)}}
+\newcommand{\bdeg}{\mathop{\rm deg}\nolimits_*}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Span}{\operatorname{span}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{ARITHMETIC GEOMETRY}\hfill
+16 DECEMBER 2026}\par
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\vspace{4pt}
+
+\noindent{\LARGE\bfseries\color{ink} Congruence Covers and a Proposed\\[3pt]
+Manin Bound for del Pezzo Surfaces\par}
+\vspace{6pt}
+\noindent{\large Moving congruences, curve parameters and tangent directions\par}
+\vspace{8pt}
+\noindent{\small Ma Yicen \quad$\cdot$\quad AI-assisted research manuscript}
+\vspace{7pt}
+
+\begin{abstract}
+We prove, assuming the empty-boundary case of Vojta's inequality on a
+fixed blow-up of a power of a smooth Fano variety, that its rational points
+of anticanonical height at most \(B\) are covered by
+\(O_\epsilon(B^{1+\epsilon})\) hypersurface sections of uniformly bounded
+degree. The proof uses congruence classes and the discrepancy of the small
+diagonal. For del Pezzo surfaces we then present a separate proposed
+route to the weak Manin point count, using moving primes, stable curve
+parameters, and limiting logarithmic differential norms. This latter
+argument is a candidate proof, not a verified consequence of the
+covering theorem. We distinguish both statements from the question of
+the logarithmic exponent and Peyre's constant.
+\end{abstract}
+
+\section{Claims, scope and input}
+
+\begin{prop}[Conditional congruence cover]\label{prop:cover}
+Let \(X/k\) be a smooth Fano variety of dimension \(n>0\), with a fixed
+projective embedding. Assume the empty-boundary case of Vojta's inequality
+on the small-diagonal blow-ups in Proposition~\ref{prop:direct}.
+For every \(\epsilon>0\), the \(k\)-points of relative anticanonical
+height at most \(B\) lie in the union of \(O_{X,k,\epsilon}(B^{1+\epsilon})\)
+hypersurface sections, of degrees bounded independently of \(B\).
+The sections may depend on \(B\); none contains \(X\).
+\end{prop}
+\begin{proof}
+Choose one prime \(\mathfrak p\) of good reduction for the fixed model and
+embedding. Write \(R=\log B\), take \(A=-K_X\) in
+Proposition~\ref{prop:direct}, and put \(t=(1+\epsilon)/n\) and
+\(e=\lceil tR/\log\mathrm N\mathfrak p\rceil\).
+Its local congruence bound applies to \(\mathfrak q=\mathfrak p^e\).
+A smooth model over the local integers has at most
+\(\#X(\mathcal O_k/\mathfrak p)(\mathrm N\mathfrak p)^{n(e-1)}\)
+reduction classes modulo \(\mathfrak p^e\), by smooth lifting, and the
+closed immersion identifies their projective residue classes. Thus
+there are \(O_{X,k,\mathfrak p}(B^{1+\epsilon})\) classes.
+Use one bounded-degree section for each nonempty class. Finite
+small heights are absorbed into the constants.
+\end{proof}
+
+The number of sections does not bound the number of points on them.
+The rest of the paper describes a proposed way to control this missing
+fiber count in dimension two. The limiting differential norm, its
+compatibility under field extension, and the moving-curve and tangent
+descent arguments require independent mathematical verification.
+References to the proposed bound below are not claims of a proof of
+Manin's conjecture.
+
+Fix a number field $k$. All heights are relative to $k$. In logarithms a nonzero
+prime ideal contributes $\log\N\pp$ per unit of order, real embeddings have
+weight one and complex pairs have weight two. Thus $H_k=H_{\rm abs}^{[k:\Q]}$.
+Write $h=\log H$ with natural logarithms.
+
+\begin{theorem}[Proposed conditional bound]\label{thm:main}
+Assume \Voj\ below. Let $X/k$ be a smooth geometrically integral projective
+surface and $A$ an ample line bundle. For every $\epsilon>0$ there is a proper
+closed subset $Z_\epsilon$ such that, for $R\ge 1$, $0\le a\le C$ and fixed $C$,
+\[
+ \#\{x\in (X\setminus Z_\epsilon)(k):\ h_A(x)\le R,\ 
+                       h_{-K_X}(x)\le a R\}
+ \ll_{\epsilon,X,A,C} \exp((a+\epsilon)R).
+\]
+For a smooth del Pezzo surface take $A=-K_X$. Let $U$ be the complement of all
+geometrically rational curves of anticanonical degree one. These are
+the geometric $(-1)$-curves together, in degree one, with singular
+rational anticanonical members. Then
+\[
+ \#\{x\in U(k): H_{-K_X}(x)\le B\}\ll_{X,k,\epsilon} B^{1+\epsilon}.
+\]
+\end{theorem}
+
+\noindent\textbf{Input \Voj.}
+For every smooth projective geometrically integral $Y/k$, every reduced
+simple normal crossings divisor $D$ (possibly empty), ample $A_Y$ and
+$\eta>0$, off a proper closed subset one has
+\begin{equation}\label{eq:vojta}
+ h_{K_Y+D}(y)\le N^{(1)}_D(y)+\eta h_{A_Y}(y)+O(1),\qquad y\in Y(k).
+\end{equation}
+At good finite primes the truncated count uses $\log\N\pp$ once if $y$ meets
+$D$. Finitely many primes in this count change it by $O(1)$.
+We use the form announced in \cite{OAI}. We take it as an explicit hypothesis
+and do not audit its proof here. The argument needs it on auxiliary varieties
+of arbitrarily large fixed dimension. A height estimate on curves alone would
+not supply this input.
+
+\medskip
+\noindent\textbf{Status.}
+The following proof is a research proposal, open to independent checking.
+In particular the use of limiting differential norms in Sections~\ref{sec:mass}
+and~\ref{sec:metric}, and the passage from congruence classes to moving curves
+in Section~\ref{sec:curve}, should be checked separately. No priority or
+formal verification is asserted.
+
+\section{What the tensor direct sum accounts for}\label{sec:cone}
+
+For fixed leg sites $S$ of positive width $w$, in the binary normalization of
+\cite{ATG,ABC} the geometric functional satisfies
+\[
+ H_{\rm ten}\Big(\bigoplus_j T_j\Big)
+     =w\log_2\sum_j 2^{H_{\rm ten}(T_j)/w}.
+\]
+Here the summand spaces split at every site. In particular a shared label
+$D_S(m)$ has value $w\log_2 m$. An ordinary sum of $m$ identical simple
+tensors in characteristic zero can still have value zero. Assigning a new label
+to every point therefore gives an exact identity but leaves the number of
+labels to be bounded. Also $H_{\rm ten}(cT)=H_{\rm ten}(T)$ for $c\ne0$, so
+a scalar weight on each block cannot by itself insert an arithmetic height.
+
+For a smooth Fano variety put $\rho=\rk\operatorname{Pic}(X)$ over $k$ and
+$C=\eff(X)^\vee$. The following elementary version suffices to identify the
+precise missing estimate. Use a full lattice in the dual Picard space and
+bounded fundamental boxes around its points. Let $\ell(u)=\langle -K_X,u\rangle$.
+Assume the vector of log heights lies within bounded distance of $C$, with
+$h_{-K_X}=\ell(u)+O(1)$ in box $u$. Such support follows, for instance, from
+finitely many effective generators and lower height bounds off their supports.
+For Fano varieties the anticanonical class is interior, so $\ell$ is strictly
+positive on $C\setminus\{0\}$.
+\begin{prop}[Box summation]\label{prop:box}
+If the number of retained points in each box is at most $K\exp(\ell(u))$
+uniformly, then the total for $H_{-K_X}\le B$ is $O(B(1+\log B)^{\rho-1})$.
+The same conclusion holds if the sum of the box counts divided by
+$\exp(\ell(u))$ in each unit shell $j\le\ell(u)<j+1$ is $O((1+j)^{\rho-1})$
+for $j\ge0$, with bounded contribution below zero.
+\end{prop}
+\begin{proof}
+A shell lies in a slab of bounded thickness inside a ball of radius $O(1+j)$.
+Thickening by a fixed lattice box gives volume $O((1+j)^{\rho-1})$. Summing
+$e^j(1+j)^{\rho-1}$ to $\log B+O(1)$ proves both assertions.
+\end{proof}
+
+Multi-height distributions and the passage to anticanonical counts have been
+studied by Peyre and, in the toric setting, by Bongiorno \cite{Peyre,Bong}.
+In general the expected exceptional set for a precise asymptotic can be thin
+and Zariski dense \cite{LT}. Theorem~\ref{thm:main} targets only an exponent.
+
+\paragraph{A normalization check.}
+For $X=\PP^1\times\PP^1$ over $\Q$ take the square of the sup height on each
+factor, with product height. One factor has
+$A(T)=4\sum_{m\le\sqrt T}\varphi(m)=cT+O(\sqrt{T}\log(2T))$ for $c=12/\pi^2$,
+by counting primitive pairs modulo sign and applying M\"obius inversion.
+Hence partial summation gives
+\[
+ \sum_{H_1(x)\le B} A(B/H_1(x))=c^2 B\log B+O(B).
+\]
+Indeed the reciprocal-height sum is $c\log B+O(1)$, while the error in the
+last sum is $O(B)$ by grouping $H_1$ in $(B2^{-j-1},B2^{-j}]$ and summing
+$(j+1)2^{-j/2}$. There are two height coordinates and one free coordinate
+in a unit shell. The density $c$ comes from primitivity.
+
+\section{Sequences, places and differential degrees}\label{sec:mass}
+
+Let $R_i\to\infty$ and let $y_i$ be tuples in a fixed affine space over $k$
+with projective log heights $O(R_i)$. Passing to subsequences, for every
+polynomial over $k$ its evaluation is eventually zero or eventually nonzero.
+The former polynomials constitute a prime ideal. The resulting integral
+locus $Y$ has function field $F=k(y)$, where $y$ denotes the generic tuple.
+Every nonzero rational function on it evaluates in $k^\times$ eventually.
+This is called a generic sequence on $Y$. Its rational points are Zariski
+dense even along every infinite subsequence. In characteristic zero the
+locus is geometrically integral, since otherwise the points would lie in
+the intersections of conjugate components. Every fixed rational construction
+has logarithmic height $O(R_i)$ where defined.
+
+\subsection{A limit of the product formula}
+
+For each place $w$ put $a_w(f)=-\log |f(y_i)|_w$ with the above weights
+incorporated, and let $c_w=\log\N w$ at finite places and $0$ at infinity.
+We specify a profile by the limits of
+\begin{equation}\label{eq:profiles}
+ R_i^{-1}\sum_w \Phi\big(a_w(f_1),\ldots,a_w(f_l),c_w\big).
+\end{equation}
+Here $\Phi$ is continuous, positively homogeneous of degree one and
+piecewise linear with rational data, bounded in magnitude by a constant
+times $\sum |a_w(f_j)|$. We include all such functions and all finite lists
+in $F^\times$. Each sum is bounded by elementary height inequalities, and a
+diagonal extraction supplies the limits. Projections to subtuples inherit
+their profiles. If a new field is built from several tuples, we always
+extract once more, keeping the limits already imposed on each projection.
+
+\begin{lemma}[Realization]\label{lem:real}
+The profile can be represented by integrating $\Phi(v(f_1),\ldots,v(f_l),c)$
+against a finite positive measure. Almost everywhere $v$ is a real valuation
+of $F$, trivial on $k$, and $c\ge0$. For $c>0$ its values lie in $c\Z$.
+In particular $\int v(f)=0$ for all $f\in F^\times$.
+\end{lemma}
+\begin{proof}
+Enumerate the functions as $f_j$ and choose positive $b_j$ so that
+$\sum_w |a_w(f_j)|\le b_j R_i$ whenever the term is defined, enlarging
+$b_j$ for finitely many initial indices if necessary. Use a slowly growing
+initial segment $j\le J_i$ on which evaluation is defined. Set
+\[
+ D_{iw}=\sum_{j\le J_i}2^{-j}|a_w(f_j)|/b_j .
+\]
+Ignore zeros of $D_{iw}$ and put mass $D_{iw}/R_i$ at the coordinates
+$(a_w(f_j)/D_{iw})_j$ and $c_w/D_{iw}$, filling missing coordinates by
+zero. The product of the intervals $[-2^jb_j,2^jb_j]$ and $[0,\infty]$
+is compact metrizable. The total mass is at most one. Take a weak limit.
+In its support, up to a null set, $\sum 2^{-j}|v(f_j)|/b_j=1$, by the
+uniform integral bound $2^{-J}$ on the tail. The coordinate $c=\infty$
+would force all other coordinates to vanish by finite-place discreteness.
+For the same reason $v(f)\in c\Z$ if $c>0$.
+The valuation identities follow from multiplicativity and the triangle
+inequality. The integrated defect of the ultrametric inequality is
+$O_k(1/R_i)$ since it occurs only at infinity. Constants have integrated
+absolute value tending to zero. Homogeneity gives \eqref{eq:profiles}
+by weak convergence. Each indicated test has a continuous extension at
+$c=\infty$ on bounded coordinate sets by its finite piecewise linear form.
+\end{proof}
+
+We will also mark finitely many distinct moving primes $w=w_i$ with
+$c_{w_i}/R_i\to0$. If some fixed $f$ has $|a_{w_i}(f)|\gg R_i$, the
+corresponding normalized mass has a positive limit after extraction.
+It can be split off before taking the weak limit. Its $c$ is zero. For
+each test, this mass contributes exactly the limit of its individual term
+divided by $R_i$. Several marked masses may have the same limiting valuation.
+
+\subsection{Norms determined by logarithmic differentials}
+
+At $(v,c)$ write $|f|=\exp(-v(f))$. On $\Omega_F=\Omega^1_{F/k}$ use the
+largest ultrametric seminorm for which
+\begin{equation}\label{eq:cost}
+ \|\dlog f\|\le \exp\big(\min(c,|v(f)|)\big)\qquad(f\in F^\times).
+\end{equation}
+It is the infimum over expressions as a sum of multiples of these generators
+of the maximum of the weighted absolute coefficients. Use completed scalar
+extension locally. For a list $\mathcal L$ whose forms span, a determinant
+basis $\omega$ and
+$\bigwedge_{f\in I}\dlog f=m_I\omega$, its finite-list determinant norm is
+\begin{equation}\label{eq:det}
+ \log\|\omega\|_{\mathcal L}
+   =\min_{\substack{I\subset\mathcal L\\ |I|=\trdeg F,\ m_I\ne0}}
+       \left(v(m_I)+\sum_{f\in I}\min(c,|v(f)|)\right).
+\end{equation}
+Here and below transcendence degrees are over $k$. To see the formula,
+take the quotient of the weighted sup norm on the free space of generators.
+A basis realizing the displayed minimum is orthogonal with those weights,
+by the formula for coordinates using maximal minors. Increasing lists give
+the full norm by infimum, also on exterior powers. A change of determinant
+basis integrates to zero by the product formula. Define
+\[
+ b(F)=\int\log\|\omega\|,\qquad T_F=\Omega_F^\vee .
+\]
+For dimension zero put $b(k)=0$. The notation $b$ is local to this argument
+and does not denote the codimension of a face of the effective cone.
+
+
+\begin{lemma}[Where truncated Vojta enters]\label{lem:b}
+Assume \Voj. For any smooth projective model $Y$ of $F$, using the lifted
+generic points,
+\begin{equation}\label{eq:b}
+ 0\le b(F)\le \liminf_i h_{-K_Y}(y_i)/R_i.
+\end{equation}
+In particular the determinant norm is positive almost everywhere and has
+integrable logarithm.
+\end{lemma}
+\begin{proof}
+Fix a spanning finite list and resolve the union of its divisors on a
+smooth projective model $Y'$ to obtain a reduced normal crossings divisor
+$D$. We may further include a divisor supporting the zeros and poles of the
+chosen volume form. Each $\dlog f$ extends as a section of
+$\Omega^1_{Y'}(\log D)$. Equip the determinant bundle with model metrics
+at good primes and fixed metrics elsewhere. At each actual place let
+$L_w$ be the log norm of $\omega(y_i)$ as a section of $K_{Y'}+D$.
+For each nonzero minor the estimate
+\[
+ a_w(m_I)+\sum_{f\in I}\min(c_w,|a_w(f)|)\ \ge\ L_w
+\]
+holds up to bounded errors at a fixed finite set of places. Indeed the
+wedge is integral at good primes and bounded at the remaining places.
+
+At a good prime meeting $D$ the right side can be increased by $c_w$.
+If any $f\in I$ has nonzero order at the point modulo the prime, its
+weight already supplies $c_w$. Otherwise use local normal crossings
+coordinates $t_1,\ldots,t_r$ through the reduction, after an unramified
+extension if needed. Write $f=u_f\prod t_j^{e_{fj}}$ with $u_f$ a unit.
+The integer vectors $(e_{fj})_j$ all annihilate the nonzero vector
+$(\ord_w t_j(y_i))_j$, so their rank is at most $r-1$, also after reduction
+since all $r$-minors vanish over $\Z$. In a log basis the normal coefficients
+of $\dd u_f/u_f$ vanish modulo the prime. The determinant is therefore
+divisible by the prime. All model assertions here concern fixed functions
+and hold after excluding finitely many primes.
+
+Taking the minimum, summing and dividing by $R_i$ bounds the finite-list
+integral below by the lower limit of
+\[
+ \big(-h_{K_{Y'}+D}(y_i)+N_D^{(1)}(y_i)\big)/R_i.
+\]
+This is nonnegative by \eqref{eq:vojta}, since every fixed ample height on
+$Y'$ is $O(R_i)$ and the sequence eventually avoids each proper closed set.
+Take increasing finite lists and apply monotone convergence to the decrease
+from the first integrable determinant. This proves the lower bound.
+
+For the upper bound choose a finite cover of $Y$ with regular functions
+$g$ whose differentials give local frames of $\Omega_Y^1$. Include the
+nonconstant functions in one list. At good primes choose a chart containing
+the reduction. The frame $\dd g=g\,\dlog g$ has log cost at most zero
+since $a_w(g)\ge0$. At the finitely many remaining places use compact
+subsets of the charts covering the local points, giving bounded errors.
+Writing $\omega$ in such frames bounds the finite-list log norm above
+by its ordinary log norm for $K_Y$ up to summable constants. This proves
+the second inequality. In finite dimension a zero direction after completion
+would give zero determinant, which the integral lower bound excludes
+almost everywhere.
+\end{proof}
+
+\section{Changes of field and tangent directions}\label{sec:metric}
+
+For a vector space $V$ with the induced norms put
+$\bdeg V=-\int\log\|\det V\|$, where a fixed nonzero determinant vector is
+understood. Thus $\bdeg T_F=b(F)$. Use subspace and quotient norms.
+These degrees are additive in exact sequences endowed with these norms, and
+a generically invertible nonexpanding map gives
+$\bdeg(\text{source})\le\bdeg(\text{target})$.
+These rules follow from the determinant and the product formula. For
+ultrametric norms one can use bases orthogonal up to a factor $1+\epsilon$
+and then let $\epsilon$ decrease to zero. Such bases follow by successively
+lifting a quotient basis to within that factor of its quotient norm.
+
+Here are details of measurability and consistency. Relative to a fixed initial
+spanning list the log change of the determinant in \eqref{eq:det} is
+nonnegative in the direction of decreasing norms and integrable by
+Lemma~\ref{lem:b}. For nested norms, the log changes on a subspace and
+the corresponding quotient have that same sign and sum to the total change.
+Finite-list determinants for these constructions are given by the same
+minor operations, also for rational matrices over a larger field. Their
+logarithms are tests as in \eqref{eq:profiles}. Thus limits are integrable
+and are determined by the joint profile. Equivalently, the error for any
+such determinant after truncating to a spanning list is at most the total
+remaining determinant change. This also justifies scalar extension and
+restriction of the integral to a marginal profile when the data are
+defined over that marginal field. For a countable collection of subfields
+one can impose the almost-everywhere determinant conclusions simultaneously.
+
+\begin{lemma}[Restriction of the cotangent norm]\label{lem:iso}
+For $k\subset A\subset F$ finitely generated with the induced profiles,
+the map $\Omega_A\otimes_A F\to\Omega_F$ is isometric almost everywhere.
+Consequently $T_F\to T_A\otimes_A F$ is a metric quotient. If $F/A$ is
+finite, $b(F)=b(A)$.
+\end{lemma}
+\begin{proof}
+For $c=0$ the norm is the ordinary non-Archimedean K\"ahler seminorm
+$\|\dd f\|\le |f|$. The algebraic extension case follows from
+Temkin's isometry theorem \cite[Theorem 5.6.4(i)]{Temkin}, since the
+residue characteristic is zero and algebraic extensions are tame.
+For clarity, the purely transcendental step has a direct argument.
+For $A(t)$ extend the valuation to $\overline A(t)$. Consider any finite
+expression of a scalar-extended base differential as $\sum b_i\dd f_i$
+and factor the $f_i$ over $\overline A$. Among the finite roots and
+poles choose $\alpha$ minimizing $|t-\alpha|$. Extend the base derivation
+to a derivation into the scalar-extended base differentials by setting
+$\dd t=\dd\alpha$. Then for each such root or pole $\beta$,
+\[
+ \|\dd(t-\beta)\|=\|\dd(\alpha-\beta)\|
+       \le|\alpha-\beta|\le|t-\beta|.
+\]
+If the list of roots and poles is empty take $\dd t=0$.
+The product rule gives the required bound for every $f_i$. The expression
+therefore cannot reduce the base norm. In this comparison the base
+differentials over $\overline A$ carry their scalar-extended norm by the
+algebraic case. Further scalar extension preserves the norm on original
+vectors, as one sees using almost orthogonal bases. Taking an infimum and
+iterating the two steps proves the assertion for $c=0$.
+
+Suppose $c>0$. Trivial valuations give the trivial norm on a vector space
+over the trivially valued field. Otherwise $v(F^\times)=g\Z$ with $g\ge c$.
+Choose a uniformizer $\pi$ and lifts $u_1,\ldots,u_d$ of a transcendence
+basis of the residue field over $k$. In the completed differential space
+the elements
+\begin{equation}\label{eq:disc}
+ \dlog\pi,\ \dd u_1,\ldots,\dd u_d
+ \quad\text{are orthogonal of norms}\quad e^c,1,\ldots,1.
+\end{equation}
+To verify this, the completion is a Laurent series field in $\pi$ over
+a coefficient field containing $k$ and the $u_j$. Indeed one lifts the
+separable algebraic residue extension of $k(\bar u_1,\dots,\bar u_d)$
+by Hensel's lemma, then expands successively. Differentiation is continuous
+since $\|\dd f\|\le e^c|f|$. Differentiating the expansions gives spanning.
+To verify the lower bounds, a coefficient
+derivation applied to $\dlog f$ has absolute value at most one.
+The functional $\pi\partial_\pi$ on $\dlog f$ has absolute value at most
+one, and at most $e^{-g}$ on units. Its operator norm is therefore at
+most $e^{-c}$. These tests prove the lower estimates for all linear
+combinations in \eqref{eq:disc}. Nondegeneracy from Lemma~\ref{lem:b}
+allows us to use these completed coordinates without a kernel.
+
+If $v|_A$ is nontrivial, extend a residue transcendence basis for $A$ to
+one for $F$ with the same lifts. A uniformizer of $A$ is $u\pi^e$ for a
+unit $u$ and a positive integer $e$. Its logarithmic differential is
+$e\,\dlog\pi+\dlog u$, with $|e|=1$ and $\|\dlog u\|\le1$.
+This preserves the norms in \eqref{eq:disc}. If $v|_A$ is trivial,
+a transcendence basis of $A$ itself can be included among the residue
+lifts. This proves the lemma in all cases.
+\end{proof}
+
+\begin{lemma}[Variation of a line]\label{lem:jet}
+Let $A'=A(L)$ be the field generated over $A$ by the projective coordinates
+of a line $L$ in a two-dimensional space $P$ over $A$ endowed with the
+induced norms. Suppose $\trdeg_A A'=1$. Write $V'=\ker(T_{A'}\to T_A)$.
+Then
+\begin{equation}\label{eq:jet}
+ \bdeg V'\le \bdeg P-2\bdeg L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The vertical differential is a nonzero map
+$V'\to\Hom(L,P/L)$, because the ratio of the coordinates is transcendental.
+We verify that this map is nonexpanding. Use an almost orthogonal basis of
+$P$ over $A$, constant for the vertical derivation $D$. For $c=0$, the
+bound $|Df|\le\|D\|\,|f|$ holds by \eqref{eq:cost}. The same bound holds
+at $c>0$ if $v|_A$ is nontrivial. In fact some $f^m/a$ with $m>0$ and
+$a\in A^\times$ is a unit, and $|m|=1$. Differentiating its logarithm gives
+the bound. Hence for a vector generating $L$, differentiation of the
+coordinates followed by reduction modulo $L$ has norm at most $\|D\|$
+times the vector norm, after letting the orthogonality error go to zero.
+If $c>0$ and $v|_A$ is trivial, take an unweighted basis and normalize one
+coordinate to 1 with the other coordinate $f$ satisfying $|f|\le1$.
+Now $\|\dd f\|\le1$ by \eqref{eq:cost}. This gives the same conclusion.
+Taking degrees proves \eqref{eq:jet}.
+\end{proof}
+
+\section{Counting through congruences}\label{sec:cong}
+
+A family of finite sets $S_i$ of distinct tuples with heights $O(R_i)$
+will be called homogeneous if all choices of one tuple per index are
+generic on the same locus and have the same profile. Throughout the remaining sections we assume \Voj.
+Any family of size
+$\exp(sR_i+o(R_i))$ can be thinned and passed to a subsequence to be
+homogeneous with the same exponent. To do so enumerate the polynomial
+zero tests and the bounded quantities \eqref{eq:profiles} on rational
+expressions (use a separate symbol for undefined expressions). For the
+first $l$ tests use intervals of width $1/l$ where appropriate.
+The number of colors depends only on $l$ and the height bound. Increase
+$l$ sufficiently slowly that its logarithmic color cost is $o(R_i)$,
+retain a largest color and extract by compactness. If all tuples already
+escape every fixed proper closed subset, this operation preserves that fact.
+Write $F=k(x)$ for the resulting generic field and $b=b(F)$.
+
+\begin{lemma}[Congruent points]\label{lem:coll}
+Let $k\subseteq Z\subset F$ be finitely generated, and $d=\trdeg_Z F>0$. Suppose $m$ tuples
+with a common copy of the parameter $Z$ have joint field $G$ of relative
+transcendence degree $md$ over $Z$ and identical marginal profiles on
+$F$. Choose $f_1,\ldots,f_d$ with differentials forming a basis over $Z$.
+For a fixed finite list of moving prime sequences of logarithmic norm $o(R_i)$ suppose
+each marginal $F$ has trivial limiting valuation, and
+\[
+ a_{w_i}\big(f_j(x_\nu)-f_j(x_1)\big)\ \ge\ t_w R_i+o(R_i)
+ \qquad(2\le \nu\le m,\ 1\le j\le d)
+\]
+with $t_w>0$. Then, for $t=\sum_w t_w$,
+\begin{equation}\label{eq:coll}
+ 0\le b(G)\le b(Z)+m\big(b(F)-b(Z)\big)-(m-1)dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The map from the direct sum of the $m$ relative cotangent spaces to
+$\Omega_{G/Z}$ is nonexpanding by Lemma~\ref{lem:iso} and the quotient
+norms. It is an isomorphism algebraically by the dimension hypothesis
+and generation by the tuples. At a marked place the individual relative
+bases have determinant norm one, since the valuation on each marginal is
+trivial. In the joint determinant subtract the first copy from every
+subsequent copy. Each new differential has norm at most the absolute
+value of the corresponding difference by \eqref{eq:cost} at $c=0$.
+Its integrated contribution at the marked mass is at most $-t_w$ in
+the logarithm. The remaining columns have norm at most one there.
+The integrated log determinant on the relative cotangent space is
+$b(G)-b(Z)$ by Lemma~\ref{lem:iso}. Adding the marked losses proves
+the upper bound, and Lemma~\ref{lem:b} proves the lower one.
+\end{proof}
+
+\paragraph{Choosing primes.}
+For any fixed number $M$ take disjoint pools of prime ideals above distinct
+rational primes between $R_i^4$ and $2R_i^4$, one ideal for each rational
+prime. Each pool may contain at least $R_i^3$ primes for large $i$, by the
+prime number theorem. A key consists of one prime from each pool. Raise the
+chosen primes to positive powers with
+\begin{equation}\label{eq:powers}
+  e_w\log\N w=(t/M)R_i+o(R_i)
+\end{equation}
+by rounding. Their number of keys is polynomial in $R_i$. A tuple of
+height $O(R_i)$ is a unit in any fixed nonzero rational function at all
+but $O(R_i)$ primes, by the height bound. By averaging one can choose a
+key for which a proportion $1-o(1)$ of the points are units in an
+increasing list of such functions. The list grows slowly enough to
+absorb its constants. This applies separately to any prescribed large
+fiber of points. A unit in every fixed function eventually ensures a
+trivial marginal at the marked mass.
+
+\paragraph{Residue cells.}
+For an $n$-dimensional generic locus choose $n$ algebraically independent
+rational functions giving a generically finite map to affine $n$-space.
+Restrict to an open set where the fibers are finite and the coordinates
+are regular. Discard points not integral in these coordinates at a prime
+under consideration, or use projective residues in $(\PP^1)^n$ throughout.
+We use projective residues and impose integrality through unit tests. At a prime power the number of cells in
+each coordinate is $(\N w)^{e_w}(1+1/\N w)$. Equality of residues of
+two integral coordinates implies the required congruence.
+
+
+\begin{lemma}[Uniform algebraic restriction on a cell]\label{lem:cell}
+Fix $t$ with $nt>b(F)$, and a fixed number of prime pools. For each key use
+only the points which are units at every selected prime for a slowly increasing
+list exhausting $F^\times$, containing the selected coordinates. There is a
+fixed $D$ such that, for all sufficiently large $i$ and every key, the retained
+points of every cell lie in the zero locus of a polynomial of degree at most
+$D$ not vanishing identically on the generic locus.
+\end{lemma}
+\begin{proof}
+Choose $m$ with $(m-1)nt>mb(F)$. If the assertion fails there is a sequence
+of cells whose retained sets detect all nonzero polynomial restrictions of
+degrees up to $D_i\to\infty$. Their $m$-fold Cartesian powers detect all
+nonzero restrictions of separate degrees at most $D_i$ on the product,
+by tensoring injective evaluation maps. For each finite list of nonzero
+polynomials on the product use their product as a single test. Taking the
+lists to grow slowly gives a generic sequence of $m$-tuples on the product.
+The selected coordinates form a separating transcendence basis in
+characteristic zero. Lemma~\ref{lem:coll} with $Z=k$ is contradictory.
+\end{proof}
+
+\begin{cor}[Dimension one]\label{cor:one}
+A homogeneous set of distinct points of exponent $s$ on a curve satisfies
+$s\le b(F)$.
+\end{cor}
+\begin{proof}
+If $b(F)<t<s$, take one pool and average to keep a proportion $1-o(1)$
+of the points. There are $\exp(tR_i+o(R_i))$ cells, each with boundedly
+many retained points by Lemma~\ref{lem:cell} and B\'ezout.
+\end{proof}
+
+\section{Stable curves from several prime pools}\label{sec:curve}
+
+Let a homogeneous family on an integral surface have exponent $s>b(F)=b$.
+Write $\delta=s-b$ and set
+\[
+ t=b/2+\delta/4,\qquad 2t<s,\qquad
+ 2t(1+1/M)<s
+\]
+where the last inequality is arranged by choosing a sufficiently large
+fixed integer $M$. Fix an affine embedding of the locus, shrinking to a
+dense open if needed, and take its projective closure.
+\begin{lemma}[Independence of the chosen primes]\label{lem:stable}
+After deleting $o(|S_i|)$ points one can attach to every remaining $x$
+a geometrically integral curve $C(x)$ over $k$ through $x$ of bounded
+degree. For every key at which $x$ is retained, the curve is one of a
+bounded number assigned to its cell. Its defining parameter has logarithmic
+height $O(R_i)$.
+\end{lemma}
+\begin{proof}
+Choose the increasing list in Lemma~\ref{lem:cell} slowly enough that
+\emph{each point} is excluded at $o(R_i^3)$ primes in each pool.
+This is possible by the uniform bounds on the heights of fixed functions.
+For each key and cell take the geometric curve components of its polynomial
+section. Their number and degrees have a common bound $D_0$ by B\'ezout.
+Assign each retained point to one such curve through it, breaking ties
+arbitrarily. A hypersurface section of the integral projective surface
+has pure codimension one if nonempty.
+
+Consider two keys differing at just one prime position. Their common
+refinement has at most
+\[
+ \exp\big(2t(1+1/M)R_i+o(R_i)\big)
+\]
+cells, since it uses just $M+1$ prime powers. In each refined cell a point
+assigned to different curves for the two keys belongs to one of a bounded
+number of intersections of distinct bounded-degree curves. There are
+$O(1)$ such points per refined cell, by B\'ezout. Delete all these points
+for all adjacent pairs of keys, considering only points retained for both.
+The polynomial number of keys costs $\exp(o(R_i))$. The strict upper
+inequality on $2t(1+1/M)$ makes the deletion negligible.
+
+For a surviving point the allowed keys form a product of nonempty subsets
+of the prime pools, connected by changes in a single position. Hence its
+assigned curve is independent of the key. Delete also points assigned, for
+any allowed key, to groups with fewer than $\exp(\gamma R_i)$ points in
+their cell, with $0<\gamma<s-2t$. This costs at most
+$\exp((2t+\gamma)R_i+o(R_i))$ points. For descent and height bounds
+we can use the entire group before this last deletion. A curve containing
+so many rational points is defined over $k$, since a distinct conjugate
+would intersect it in at most $D_0^2$ points.
+
+Use as parameter $z$ the space of degree $D_0$ equations of the curve,
+in Grassmann coordinates. It determines the reduced curve. Indeed a
+point outside a projective integral curve of degree $d$ can be separated
+from it by a form of degree at most $d$, using projection to a plane whose
+fiber through the given point misses the curve. Multiply by a form nonzero
+at the point to reach degree $D_0$. The same statement for a plane curve
+is immediate. More than $D_0^2$ distinct points on the curve determine
+the space of equations, again by B\'ezout. Taking maximal minors of the
+evaluation matrix uses boundedly many rows of height $O(R_i)$ and proves
+the stated height estimate.
+\end{proof}
+
+\subsection{The joint field and two uses of the congruence estimate}
+
+Attach $z=z(x)$ as in the proof and thin the pairs $(x,z)$ to homogeneity,
+retaining exponent $s$. Write $W=k(x,z)$ and $Z=k(z)$ for the joint and
+parameter fields, and set
+\[
+ u=b(W)-b(Z).
+\]
+The original marginal $F=k(x)$ still has its original profile. Bin the
+parameters by dyadic sizes of their fibers in the retained set. There are
+$O(1+R_i)$ bins. Keep a largest bin by point count and extract so that
+each retained fiber has size $\exp(fR_i+o(R_i))$ uniformly. There are
+$\exp((s-f)R_i+o(R_i))$ distinct parameters.
+
+\begin{lemma}[Dimension and relative count]\label{lem:relative}
+The field $W$ is the generic curve field over $Z$, with geometrically
+integral generic fiber, and
+\begin{equation}\label{eq:u}
+ u\ge t,\qquad u\ge f .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a key by averaging, now imposing unit conditions on a slowly growing
+list of functions of $(x,z)$ in $W^\times$, and retaining the original
+conditions on $F$ as well. This is permitted because the assignment $z(x)$
+is already fixed for all allowed keys. The excluded fraction tends to
+zero. Some cell and one of its boundedly many assigned curves thus have
+at least $\exp((s-2t)R_i+o(R_i))$ surviving points with the same $z$.
+In particular $f\ge s-2t>0$.
+
+We record the geometric details of the passage to the generic fiber.
+The spaces of equations have been restricted to a single Grassmannian
+by passing to a subsequence. Over the closure of the parameters take
+the incidence scheme cut out by their degree $D_0$ forms. Its generic
+reduced fiber is a geometrically integral curve. One way to check this
+step is to replace the incidence scheme by its reduction and shrink
+the integral parameter locus. In characteristic zero the generic
+reduced fiber is geometrically reduced. Generic flatness and openness
+of geometric reducedness for the projective family give reduced
+geometric fibers on an open. Fiber dimension there is one by the dense
+set of sampled parameters. Geometric integrality is constructible,
+hence holds generically since it holds on that dense set. Equivalently
+one can shrink using the geometrically integral fiber locus for a
+proper flat family. The degree $D_0$ kernel is exactly the recorded
+space generically, since equality can be tested by existence of a
+tuple of points giving the complementary evaluation rank, a constructible
+condition. The joint locus of $(x,z)$ dominates the base and cannot have
+relative dimension zero, because such a morphism has bounded finite
+fibers over a dense open. Thus it gives the full generic curve.
+
+For fixed $m$ we can select $m$ points from the same large group just
+found with joint transcendence degree $m$ over $Z$. Here are details to
+exclude accidental algebraic relations. A polynomial nonzero on the
+generic fiber power specializes to a nonzero restriction on the sampled
+fiber powers for all large $i$, by constructibility and genericity of the
+parameter sequence. An exponentially large subset of a bounded-degree
+integral curve detects every polynomial of fixed degree on that curve
+by B\'ezout. Tensor the evaluation maps to obtain the corresponding
+statement on its $m$-fold product. Apply this to products of finite lists
+and diagonalize. All the marginals have the same joint profile on $W$.
+
+At least one of the two original surface coordinates used for congruences
+is nonconstant on the generic curve. Indeed the map was restricted to
+have finite fibers there. Use that coordinate as the single relative
+basis function in Lemma~\ref{lem:coll}. The new unit conditions guarantee
+trivial valuations on the full marginal fields $W$ at the marked masses.
+Thus $0\le b(Z)+mu-(m-1)t$ for every fixed $m$, proving $u\ge t$.
+
+For the second inequality choose \emph{one} retained parameter per index,
+take its entire retained fiber and choose a fresh prime by averaging on
+that fiber with the same joint unit tests. Use only the one nonconstant
+coordinate with modulus of logarithmic norm $t'R_i+o(R_i)$, for any
+$0<t'<f$. There are now at most $\exp(t'R_i+o(R_i))$ cells. Some cell
+again has exponentially many points. The same product argument and
+Lemma~\ref{lem:coll} give $u\ge t'$. Let $t'$ tend to $f$.
+\end{proof}
+
+\section{Bounding the parameter dimension}\label{sec:descent}
+
+This is the step specific to surfaces. Regard all fields as subfields
+of $W$, and extend the tangent spaces to $W$ when taking intersections
+and images. By Lemma~\ref{lem:iso}, the line
+\[
+ L_*=\ker(T_W\longrightarrow T_Z)
+ \quad\text{has}\quad \bdeg L_*=u .
+\]
+Start with $F_0=F$. For $j\ge0$ let $L_j$ be the image of $L_*$ in
+$T_{F_j}$, and put $F_{j+1}=F_j(L_j)$ using projective coordinates.
+The image is a line because some function in $F$ varies along the curve.
+Since the projections are nonexpanding, $\lambda_j=\bdeg L_j\ge u$.
+
+\begin{lemma}[Stopping]\label{lem:stop}
+If $F_{j+1}$ is algebraic over $F_j$, then $W$ is algebraic over $F_j$.
+\end{lemma}
+\begin{proof}
+Take $q\in F$ nonconstant along the generic curve and let $\partial$
+be the unique $Z$-derivation of $W$ with $\partial q=1$. It exists since
+$W/Z(q)$ is finite separable. For $g\in F_j$ the ratio defining
+$\partial g$ belongs to $F_{j+1}$. Thus the relative algebraic closure
+$A$ of $F_j$ in $W$ is stable under $\partial$, by differentiating minimal
+polynomials. The constants of $(W,\partial)$ are exactly $Z$. They are
+algebraic over $Z$ by relative transcendence degree one, and $Z$ is
+algebraically closed in $W$ by geometric integrality.
+
+Evaluate the fixed degree $D_0$ monomials at the generic curve point
+in an affine chart and call the resulting elements $g_1,\ldots,g_N\in F$.
+The matrix with rows $(\partial^a g_l)_{l=1}^N$, $0\le a<N$, has entries
+in $A$. Its kernel over $W$ is the scalar extension of the $Z$-space of
+constant linear relations. Indeed a maximal independent sublist over
+the constants has nonzero Wronskian. For the latter criterion divide
+by the first nonzero function and differentiate the remaining ratios.
+Their derivatives are independent over the constants, and induction
+gives the nonzero Wronskian. Thus the projective kernel coordinates,
+which are exactly the parameter coordinates, belong to $A$. This yields
+$Z\subseteq A$ and $W=FZ\subseteq A$.
+\end{proof}
+
+\begin{prop}[Loss of degree in successive directions]\label{prop:jets}
+One has $\trdeg Z\le 2$ and $b(Z)\le b-u$.
+\end{prop}
+\begin{proof}
+For a transcendental first step write $V_1=\ker(T_{F_1}\to T_F)$ and
+$v_1=\bdeg V_1$. Since $T_F$ has rank two,
+Lemma~\ref{lem:jet} gives $v_1\le b-2u<0$.
+At every further step preceded by a transcendental step, put
+\[
+ P_j=\{v\in T_{F_j}: v|_{F_{j-1}}\in L_{j-1}\}.
+\]
+The preceding line is defined over $F_j$, and the space $P_j$ has rank
+two. It is an extension of $L_{j-1}$ by $V_j$, with the induced quotient
+metric by Lemma~\ref{lem:iso}. It contains $L_j$. Thus each next step
+adds at most one to the transcendence degree. When it adds one, putting
+$V_{j+1}=\ker(T_{F_{j+1}}\to T_{F_j})$ gives
+\[
+ v_{j+1}\le v_j+\lambda_{j-1}-2\lambda_j .
+\]
+Starting at $v_1\le b-2\lambda_0$ and telescoping gives
+\begin{equation}\label{eq:recur}
+ v_j\le b-\sum_{a=0}^{j-2}\lambda_a-2\lambda_{j-1}
+       \le b-(j+1)u \quad(j\ge1).
+\end{equation}
+In particular all increments are negative. Three consecutive
+transcendental steps would give $b(F_3)\le 4b-9u<0$,
+contradicting Lemma~\ref{lem:b}. If exactly two occur before the first
+algebraic step, Lemmas~\ref{lem:stop} and~\ref{lem:iso} give
+$b(W)=b(F_2)\le3b-5u$. Then $b(Z)=b(W)-u\le3b-6u<0$,
+another contradiction. Hence at most one occurs. Since
+$\trdeg W=\trdeg Z+1$ and $b(W)\le b$, the proposition follows.
+\end{proof}
+
+
+\section{Descent and the surface count}
+
+\begin{theorem}[Proposed inequality for a homogeneous family]\label{thm:hom}
+Under \Voj, if a homogeneous family of distinct tuples has exponent $s$,
+generic field $F$ and $\trdeg F\le2$, then $s\le b(F)$.
+\end{theorem}
+\begin{proof}
+Dimension zero is immediate and dimension one is Corollary~\ref{cor:one}.
+Suppose a surface family violates the inequality by $\delta=s-b>0$.
+Take the stable curves of Lemma~\ref{lem:stable} and the homogeneous
+pairs in Lemma~\ref{lem:relative}. Retain one copy of each distinct
+parameter. These form a homogeneous family with exponent $s'=s-f$,
+field $Z$ of dimension at most two, and degree $b'=b(Z)$. We have
+\[
+ s'-b'\ \ge\ (s-f)-(b-u)\ \ge\ \delta,\qquad
+ 0\le b'\le b-u\le b/2-\delta/4 .
+\]
+All rational coordinates have height $O(R_i)$ and this argument can
+be applied afresh to the parameter family. At each step the excess
+stays at least $\delta$ and the nonnegative degree decreases by at
+least $\delta/4$. This is impossible after finitely many steps.
+\end{proof}
+
+\begin{proof}[Proposed deduction of Theorem~\ref{thm:main}]
+Suppose the first bound fails. Enumerate the proper closed subsets over
+$k$ and exhaust them by finite unions. For the $i$th union take parameters
+$R_i\to\infty$ and $a_i\in[0,C]$ witnessing failure outside that union,
+with at least $\exp((a_i+\epsilon)R_i)$ points. Bounded $R$ cannot cause
+failure by Northcott finiteness. In a fixed projective embedding the
+coordinates have heights $O(R_i)$ by ampleness, so even the ambient
+point count is at most exponential in $R_i$. Extract $a_i\to a$ and a
+homogeneous family of exponent $s\ge a+\epsilon$ on $X$. By
+Lemma~\ref{lem:b} and Theorem~\ref{thm:hom}, $s\le b(k(X))\le a$,
+a contradiction.
+
+For the second assertion take $a=1$, $R=\log B$. It remains to treat the
+finitely many curve components of the exceptional set. Non-geometrically
+integral components contribute only finitely many rational points away
+from coincident conjugates, since a rational point of a non-invariant
+geometric component belongs to the intersection with a distinct conjugate.
+For a geometrically integral curve $C$ of anticanonical degree $d$, pass
+to its normalization $\widetilde C$ of genus $g$, treating the singular
+points separately. Write $L$ for the pullback of $-K_X$. For every
+rational $\xi>0$, the divisor
+$((2-2g)/d+\xi)L+K_{\widetilde C}$ has positive degree. Its height is
+bounded below. Consequently a sequence of distinct points with
+$h_L\le R_i+O(1)$ in an exponentially large homogeneous family has counting exponent at most
+$\max(0,(2-2g)/d)$ by Lemma~\ref{lem:b}, Corollary~\ref{cor:one}
+and $\xi\downarrow0$. The only possible excess over one is $g=0$ and $d=1$.
+
+To verify that the specified exclusion is finite, work over $\bar k$ with
+an integral curve of anticanonical degree one. Let $D=(-K_X)^2$. Hodge index gives
+$C^2\le 1/D$, and adjunction gives $C^2=2p_a(C)-1$.
+Thus either $C$ is a smooth $(-1)$-curve or $D=1$ and
+$C^2=p_a(C)=1$. In the latter case $C$ is numerically anticanonical
+by equality in the Hodge index theorem. Numerical and
+linear equivalence here coincide. For a numerically trivial line bundle,
+Kodaira vanishing and Riemann--Roch give a nonzero section, whose divisor
+is zero by ampleness. The smooth $(-1)$-curves are finite in number,
+since their numerical classes belong to a bounded slice of the lattice
+by negative definiteness on $K_X^\perp$, and their self-intersection
+precludes two distinct representatives. When $D=1$, Riemann--Roch
+and Kodaira vanishing give $h^0(-K_X)=2$. Every member of this pencil is
+integral by ampleness and degree one. Two distinct members intersect in
+length one, so the general member is smooth at the base point and smooth
+elsewhere by Bertini. Only finitely many singular members occur.
+Their normalizations have genus zero. This proves the claimed bound
+on the stated open set.
+\end{proof}
+
+
+\clearpage
+\section{An independent check using the small diagonal}\label{sec:short}
+
+The initial restriction of points to lower-dimensional sets admits a
+short proof that uses only the empty-boundary case of \Voj. This variant
+works for the ordinary anticanonical height in every dimension and can
+be read independently of Sections~\ref{sec:mass}--\ref{sec:descent}.
+For earlier approaches to repulsion and counting see
+McKinnon \cite{McK} and Tanimoto \cite{Tani}.
+
+\begin{prop}[A uniform restriction in one residue class]\label{prop:direct}
+Let $X/k$ be smooth projective geometrically integral of dimension $n>0$
+with a fixed embedding and ample $A$. Suppose the empty-boundary
+case of \Voj\ holds on the blow-ups used below. Fix $a\ge0$ and $t>a/n$.
+There exists $D$ independent of $R$ and of the integral ideal $\mathfrak q$
+such that the following holds for all sufficiently large $R$. Use ideals
+supported outside fixed bad primes with $\log\N\mathfrak q\ge tR$.
+The points of one projective residue class modulo $\mathfrak q$ satisfying
+\[
+ h_A(x)\le R,\qquad h_{-K_X}(x)\le aR
+\]
+are contained in a hypersurface of degree at most $D$ which does not
+contain $X$.
+\end{prop}
+\begin{proof}
+Take $m$ so large that $(n(m-1)-1)t>ma$ and put $c=n(m-1)$.
+Blow up the small diagonal of $X^m$, writing $\pi:Y\to X^m$ and $E$
+for its exceptional divisor. The diagonal is smooth of codimension $c$,
+so
+\[
+ K_Y=\pi^*K_{X^m}+(c-1)E .
+\]
+An $m$-tuple in a single class off the diagonal lifts uniquely. The local
+height of $E$ at each good prime dividing $\mathfrak q$ is at least
+$\ord_{\pp}(\mathfrak q)\log\N\pp$. Indeed the pullback of the diagonal
+ideal is $\mathcal O(-E)$, and all coordinate differences in a common
+integral affine chart vanish to that order. Other local contributions
+are bounded below with a summable total error by effectivity. Thus
+$h_E\ge tR-O(1)$ and
+\[
+ h_{K_Y}\ge ((c-1)t-ma)R-O(1).
+\]
+For a fixed ample height on $Y$ the inverse rational map away from the
+diagonal bounds that height by $C_m R+O(1)$ there, using a finite set
+of homogeneous presentations. Take $\eta$ in \eqref{eq:vojta} with
+$\eta C_m<(c-1)t-ma$. Every such tuple is in the image of a fixed proper
+exceptional subset, together with the small diagonal. This union is
+proper in $X^m$ and is contained in the zeros of a multihomogeneous
+form nonzero on $X^m$. Tensor the evaluation maps in its separate degrees
+as in Lemma~\ref{lem:cell}. If the points in the class detected all those
+degrees, their product would detect the form, a contradiction.
+\end{proof}
+
+For instance on a surface with $a=1$ a single prime power of norm just
+above $B^{1/2+\eta}$ yields $O(B^{1+2\eta})$ residue classes covered by
+bounded-degree curves. This does not bound the number of points on the
+curves. The purpose of moving the primes and studying the relative field
+is to handle exactly that remaining count.
+
+\paragraph{Numerical choice of the product length.}
+For $n=2$, $a=1$ and $t=1/2+\eta$, the exact inequality is
+$(2m-3)(1/2+\eta)>m$, equivalently $m>3/(4\eta)+3/2$.
+Taking $\eta=1/20$ allows $m=17$, where the left side exceeds $m$
+by $1/20$. This also shows why the argument with fixed product length
+stops short of the critical scale $t=1/2$.
+
+\clearpage
+\section{Consequences and the remaining estimate}
+
+For a smooth cubic surface in $\PP^3$ the anticanonical height is the
+usual projective height up to bounded factors. The proposed implication
+therefore gives, off the lines, the following concrete test over $\Q$.
+For a cubic form $F$ defining the smooth surface, the number of
+primitive integer solutions up to simultaneous sign, with
+$\max_i |x_i|\le B$ and $[x]$ on none of the geometric lines, would be
+$O_{F,\epsilon}(B^{1+\epsilon})$. This is a consequence of the conditional
+argument above.
+
+\begin{cor}[Consequence if the proposed upper bound holds]
+\label{cor:frei}
+Assume the proposed upper bound of Theorem~\ref{thm:main}. Let $X/k$ be a
+smooth cubic surface containing two skew lines defined over $k$. Remove
+all geometric lines to form $U$. Then
+\[
+ B(\log B)^{\rho(X/k)-1}\ll_{X,k} N(U,B)
+ \ll_{X,k,\epsilon}B^{1+\epsilon},
+ \qquad
+ \lim_{B\to\infty}\frac{\log N(U,B)}{\log B}=1 .
+\]
+\end{cor}
+\begin{proof}
+The first inequality is Frei--Sofos \cite[Theorem 1.2]{FS}. The second is
+the proposed upper bound. Take logarithms, divide by $\log B$ and then
+let the fixed $\epsilon$ decrease to zero. By \cite[Theorem 1.1]{FS} the
+same conclusion applies to any smooth cubic surface over a suitable
+extension of degree at most $432$, provided \Voj\ is used over that field.
+The height is then normalized relative to that field.
+\end{proof}
+
+\paragraph{An explicit surface.}
+Take $X$ over $\Q$ given by
+\[
+ x_0 x_2(x_0+x_2)+x_1 x_3(x_1+x_3)=0.
+\]
+The lines $x_0=x_1=0$ and $x_2=x_3=0$ lie on $X$ and are skew.
+For the binary cubic $uv(u+v)$, the equations $v(2u+v)=0$ and
+$u(u+2v)=0$ force $u=v=0$ in characteristic zero. Applying this to both
+pairs shows smoothness. Corollary~\ref{cor:frei} therefore gives a
+concrete conditional prediction for the logarithmic growth rate with
+the sup height.
+
+\paragraph{Regional estimates.}
+For a Fano surface one can also constrain the normalized log-height vector to
+a fixed compact region $P$ in the dual Picard space. Suppose, for example,
+$h_A\le R$, the height vector divided by $R$ belongs to $P$, and
+$a_P=\sup_{u\in P}\langle -K_X,u\rangle\ge0$. The same argument yields
+$\exp((a_P+\epsilon)R)$ as an upper bound up to a constant off the
+exceptional set of Theorem~\ref{thm:main}. Fixed bounded changes of
+height representatives are absorbed by increasing the exponent by
+an arbitrarily small amount. This expresses the dependence on a
+Picard direction, with an exponential error in $R$.
+
+For comparison, suppose the parameters of a product of two projective
+lines have unequal exponents. In a box with $H_1\asymp B^\alpha$ and
+$H_2\asymp B^{1-\alpha}$, $0<\alpha<1/2$, there are of order $B$ points.
+The two tangent factors have very different heights. A proof using just
+one isotropic separation scale and excluding all points on unbalanced
+fibers would discard an entire box. The stable curves in
+Lemma~\ref{lem:stable} explain why both a fiber estimate and an estimate
+for the distinct parameters enter the argument.
+
+\clearpage
+\paragraph{What would give the sharp logarithm.}
+With $N_u$ the counts in Proposition~\ref{prop:box}, it would suffice to
+prove
+\[
+ \sum_{j\le\ell(u)<j+1}e^{-\ell(u)}N_u
+       \ll (1+j)^{\rho-1}
+\]
+uniformly on the chosen complement. This averaged estimate permits some
+individual boxes to be larger. Our proof uses an arbitrary fixed excess
+in the exponent in choosing the number of prime pools, the number of
+points in a product and the exceptional sets in \Voj. Those choices give
+no uniform control as the excess tends to zero. In particular the proof
+cannot insert $\epsilon=1/\log B$ in the final estimate. Even the
+displayed averaged bound alone would leave lower bounds and the leading
+constant to determine.
+
+\paragraph{Why a scalar weight does not close the argument.}
+Let $D_S(m_u)$ denote the shared label for $m_u=N_u$ points and
+omit empty boxes. Multiplying it by a nonzero scalar $a_u$ leaves
+its tensor value unchanged. In particular
+\[
+ 2^{H_{\rm ten}(\bigoplus_u a_uD_S(m_u))/w}
+   =\sum_u m_u
+\]
+for every finite collection, independently of the intended weights.
+A height-sensitive upper bound would need a separate construction
+controlling the dimension or the local norms of the spaces into which
+these labels map. The estimates above use only \Voj\ as their
+Diophantine input. The direct sum identity explains the outer sum.
+
+\paragraph{Checks for a reader.}
+The finite-place determinant argument uses a single truncated cost,
+including at crossings. The marked congruences use large prime powers
+whose underlying primes have log norm $o(R_i)$. The order of choices in
+Lemma~\ref{lem:relative} is essential. The new unit conditions are imposed
+only after stabilizing the curve, and a second choice of prime estimates
+the full fiber size. Finally, the recurrence \eqref{eq:recur} keeps both
+successive line degrees before telescoping. It uses the fact that the
+vertical tangent at each transcendental step has rank one. The same
+proof does not handle arbitrary higher-dimensional Fano varieties.
+
+\paragraph{Provenance.}
+AI assisted with research development, drafting and editing. The
+covering argument is conditional on a stated height input; we do not
+verify that input here. The proposed surface count is not formally
+verified or peer reviewed. No priority claim is made.
+
+\begingroup\small\begin{thebibliography}{10}
+\small
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, December 11, 2026 edition,
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{OpenAI Math Release}.
+\bibitem{ABC}
+OpenAI, \emph{The abc conjecture}, December 11, 2026 edition,
+\href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{tensor calculation rules and comparison theorem}.
+\bibitem{OAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+December 11, 2026 edition,
+\href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{preprint}
+and \href{https://github.com/openai/math/blob/main/lean/docs/383.md}{scope of the formal statements}.
+\bibitem{Peyre}
+E. Peyre, \emph{Beyond heights}, Section 4,
+\href{https://www-fourier.univ-grenoble-alpes.fr/~peyre/publications/textes/beyond.pdf}{author's manuscript}.
+\bibitem{Bong}
+N. Bongiorno, \emph{The multi-height distribution implies the
+Batyrev--Manin principle}, \href{https://arxiv.org/abs/2603.13938}{arXiv:2603.13938}.
+\bibitem{LT}
+B. Lehmann and S. Tanimoto, \emph{On the geometry of thin exceptional
+sets in Manin's conjecture}, \href{https://arxiv.org/abs/1607.03499}{arXiv:1607.03499}.
+\bibitem{Temkin}
+M. Temkin, \emph{Metrization of differential pluriforms on Berkovich
+analytic spaces}, \href{https://arxiv.org/abs/1410.3079}{arXiv:1410.3079},
+Sections 5.5--5.6.
+\bibitem{McK}
+D. McKinnon, \emph{Vojta's conjecture implies the Batyrev--Manin
+conjecture for K3 surfaces}, \href{https://arxiv.org/abs/1011.5825}{\mbox{arXiv:1011.5825}}.
+\bibitem{Tani}
+S. Tanimoto, \emph{On upper bounds of Manin type},
+\href{https://arxiv.org/abs/1812.03423}{arXiv:1812.03423}.
+\bibitem{FS}
+C. Frei and E. Sofos, \emph{Counting rational points on smooth cubic
+surfaces}, Math. Res. Lett. 23 (2016), 127--143,
+\href{https://arxiv.org/abs/1409.6224}{arXiv:1409.6224}.
+\end{thebibliography}\endgroup
+\end{document}
+

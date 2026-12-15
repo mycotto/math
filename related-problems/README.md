@@ -26,4 +26,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Brocard–Ramanujan spectral cutoff](brocard-spectral-cutoff/): research note using a published spectral height comparison and an external search; no priority claim.
 
+- [Congruence covers and a proposed del Pezzo Manin bound](del-pezzo-manin/): conditional bounded-degree cover and a separate unverified point-counting argument.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
