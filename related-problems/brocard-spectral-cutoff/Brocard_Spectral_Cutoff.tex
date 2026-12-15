@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00675E}
+\definecolor{navy}{HTML}{193654}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A spectral cutoff for the Brocard--Ramanujan equation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{navy}DIOPHANTINE EQUATIONS \quad / \quad RESEARCH NOTE}
+\rhead{\small\sffamily\color{sea}16 DECEMBER 2026}
+\lfoot{\small\sffamily\color{navy}Brocard--Ramanujan \quad / \quad Spectral cutoff}
+\rfoot{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\heading}[2]{\par\noindent{\color{sea}\sffamily\bfseries #1}\quad{\color{navy}\Large\bfseries #2}\par\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{navy}#1}\enspace}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\htop}{\mathcal T}
+\newcommand{\simexp}{b_{\rm sim}}
+\newcommand{\note}[1]{\par\smallskip\noindent{\color{sea}\sffamily\bfseries #1}\par}
+\linespread{1.045}\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength\emergencystretch{2em}\raggedbottom
+\begin{document}
+{\LARGE\color{navy}\bfseries A spectral cutoff for the Brocard--Ramanujan equation\par}
+\medskip
+\textbf{Claim and scope.} Using the dihedral spectral comparison in OpenAI [1], we derive
+\[
+ \boxed{n!+1=m^2,\quad n,m\in\Z_{>0}\quad\Longrightarrow\quad n<10^8.}
+\]
+The reported search through $10^{15}$ [2] then leaves only $(4,5),(5,11),(7,71)$. We use that search as an external input. This note gives an upper bound only. The derivation is unformalized and makes no priority claim. Other recent approaches include [3,4].
+
+\sub{The spectral input.} Suppose $n\ge10^8$. Set $x=(m-1)/2$, $y=x+1$, $H=\log y$. Then $xy=n!/4$ and $\gcd(x,y)=1$. Apply [1, Section 4, height comparison over a fibre] on the degree-six dihedral cover
+\[
+ A=B+C=1,\qquad (B,C)=(y,-x)\text{ or }(-x,y),
+ \quad r^2=-B/C,\qquad U^3=(1+r)/(1-r).
+\]
+The input here is the comparison for a primitive sum with $|A|\le\min(|B|,|C|)$. The later theorem on three 3-full terms would require extra hypotheses. For either orientation the comparison gives
+\[
+ t_0\log|B|+t_1\log|C|<H/6+R_D+\tfrac14\log3+f_D+\sum_p\lambda_p\log p ,
+\]
+where $t_0=.146745$, $t_1=.0537725$ are half the respective increments in [1, Lemma 5.1]. Here $R_D<.313$ by the root estimate of [1, Lemma 7.2], $f_D<0$, and $\lambda_p$ is the target $t_j h$ minus the corrected mean gain at order $h$ in term $j$ ($B$ or $C$ respectively). Places over each $p$ are averaged with normalized local degree weights.
+
+\sub{Low orders and the two orientations.} For $p>3$ dividing $xy$ put $h=v_p(xy)$. Every point above the given sum has contact $h/2$ with a flag of the measured type. At $h=1,2$ the tame first-order bound gives derivative valuation at least $h/2-1$ for either flag type. With zero weight [1, Lemmas 4.1, 5.2 and the proof of 5.3] this gives gain at least $-5(1-h/2)/13$. In particular the short-flag case at low orders follows from the chart calculation, without imposing fullness on $B$.
+
+At $h=3$ the gain is at least $3G_j(3)$, and for $h\ge4$ it is at least $4G_j(4)+(h-4)t_j$ by [1, Lemma 5.3]. The pairs of rates at orders three and four are $(.09989,.04202)$ and $(.12199,.05112)$. Thus with $t=(t_0+t_1)/2=.10025875$, averaging both orientations gives
+\[
+\begin{array}{c|c|c}
+ h&\text{upper bound for mean loss}&\text{rounded up}\\ \hline
+1&t+5/26&.293\\
+2&2t&.201\\
+3&3t-1.5(.09989+.04202)&.088\\
+\ge4&4t-2(.12199+.05112)&.055
+\end{array}
+\]
+\newpage
+\heading{02}{A binomial bound for the total loss}
+At $2$ and $3$ the orders in $xy$ exceed four. With the targets $t_jh$, the losses in [1, Lemmas 6.1 and 6.4] increase by $4(t_j-G_j(4))\le .09902$ compared to the targets there. The resulting loss is negative at $2$ and at most $7/78+.09902<.19$ at $3$. Primes outside $xy$ cost zero here. Since $\log x\ge H-\log 2$, putting $\delta=2t-1/6>.03385$ gives
+\[
+ \delta H<1+\sum_{p\ge5,\ p\mid xy}\overline\lambda_p\log p.
+ \tag{1}
+\]
+Indeed $.313+\tfrac14\log3+.19\log3+t\log2<1$.
+
+\sub{Three ranges.} For $p\ge5$, $h=v_p(n!)\ge\lfloor n/p\rfloor$. Let $u=\lfloor n/2\rfloor$ and $\theta(v)=\sum_{p\le v}\log p$. The three ranges $p>u$, $\lfloor u/2\rfloor<p\le u$ and $p\le\lfloor u/2\rfloor$ therefore cost at most $.293,.201,.055$ per unit of $\log p$, respectively. We use
+\[
+ \theta(v)-\theta(\lfloor v/2\rfloor)\le v\log2+\log v,\qquad
+ \theta(v)\le 2v\log 2\quad(v\in\Z_{\ge1}).
+\]
+The central binomial coefficient contains every prime in the top half except possibly $(v+1)/2$ for odd $v$, proving the first bound. For the second, induct on $v$. At $v=2a$ use $\binom{2a}{a}\le 2^{2a}$ and the bound for $a$. At $v=2a+1\ge3$ use the bound for $a+1$ and $\binom{2a+1}{a}\le2^{2a}$ since the two central coefficients coincide.
+
+Inserting these bounds in (1) yields
+\[
+ .03385 H<1+(.293+.201/2+.055/2)n\log2+.494\log n
+ <1+.292n+.494\log n .
+\]
+On the other hand $y>\sqrt{n!}/2$ and integration gives
+\[
+ .03385H>.016925\,n(\log n-1)-.03385\log2.
+\]
+For $n\ge10^8$, $\log n>18.42$ and $.016925(18.42-1)>.2948$. Since $(1+.494\log n+.03385\log2)/n$ decreases there and starts below $.0001$, these estimates contradict one another. This proves the claimed cutoff.\hfill$\square$
+
+\sub{Sources and scope of verification.} The spectral estimates are imported from the written preprint. Its Lean proof of Beal follows a different route. No new finite enumeration or Lean replay is claimed here.
+
+{\small [1] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex}{\emph{Beal's conjecture and primes of order three}}, 14 Dec 2026, Sections 3--7.\par
+[2] \href{https://oeis.org/A146968}{OEIS A146968}, reporting the Epstein--Glickman search (2020).\par
+[3] F. Tariolle, \href{https://github.com/Tariolle/brocard-ramanujan}{\emph{A Lean Proof of the Brocard--Ramanujan Conjecture}}.\par
+[4] D. Bingham, \href{https://github.com/DaxtonBingham/brocard-problem-lean}{\emph{Brocard's problem and triangular factorials}}, also giving a $10^8$ cutoff.}
+\end{document}

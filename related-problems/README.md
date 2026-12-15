@@ -24,4 +24,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Squarefree values in rectangular boxes](squarefree-values-rectangular-boxes/): power-saving Euler-product density conditional on the truncated Vojta inequality.
 
+- [Brocard–Ramanujan spectral cutoff](brocard-spectral-cutoff/): research note using a published spectral height comparison and an external search; no priority claim.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
