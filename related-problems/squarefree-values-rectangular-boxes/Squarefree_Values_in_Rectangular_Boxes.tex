@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{assumption}{Hypothesis}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\divi}{\operatorname{div}}
+\title{Squarefree Values of Multivariable Polynomials\\in Rectangular Boxes}
+\author{Ma Yicen}
+\date{16 December 2026\\[3pt]\small Conditional research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the rational-point form of the truncated Vojta inequality, we
+obtain a power-saving asymptotic for squarefree values of a fixed
+squarefree polynomial on rectangular integer boxes, without restrictions
+on the side-length ratios. To treat large prime-square divisors, we group
+nearby points into configurations and use a log-canonical height
+comparison to force configurations of bad points into a proper closed
+set. A separate one-coordinate lifting estimate handles intermediate
+primes in boxes with unequal sides.
+\end{abstract}
+
+\section{Statement}
+Let $F\in\Z[x_1,\ldots,x_m]$ be nonconstant and squarefree over $\Q$.
+For positive integers $X_i$ write
+\[
+ \mathcal B=\prod_i[1,X_i]_{\Z},\qquad V=\prod_iX_i,\qquad
+ B=\min_i X_i,\quad X=\max_iX_i.
+\]
+Let $\rho_F(q)$ be the number of zeros of $F$ in $(\Z/q\Z)^m$.
+Squarefree values may have either sign, but exclude zero.
+
+\begin{assumption}[Truncated Vojta inequality for rational points]\label{hyp}
+For a smooth projective geometrically integral variety $Z/\Q$, a
+reduced simple normal-crossings boundary $D$, a big line bundle $M$,
+and fixed $\epsilon>0$ and finite $S$ containing the infinite place,
+there is a proper closed set $W\subset Z$ such that on
+$(Z\setminus(D\cup W))(\Q)$,
+\[
+ h_{K_Z+D}\le N^{(1)}_S(D,\cdot)+\epsilon h_M+O(1).
+\]
+Heights are logarithmic; at good primes outside $S$ the truncated
+count contributes $\log p$ when a rational point specializes into $D$,
+independently of intersection multiplicity.
+\end{assumption}
+
+\begin{theorem}\label{main}
+Assume Hypothesis~\ref{hyp}. There is $c_F>0$ such that, uniformly in
+the side lengths,
+\[
+ \#\{x\in\mathcal B:F(x)\text{ is squarefree}\}
+ = V\prod_p\left(1-\frac{\rho_F(p^2)}{p^{2m}}\right)+O_F(VB^{-c_F}).
+\]
+For any fixed $\eta>0$, the number of $x\in\mathcal B$ with $F(x)\ne0$
+and $p^2\mid F(x)$ for some prime $p>X^\eta$ is
+$O_{F,\eta}(VB^{-c_{F,\eta}})$ for some $c_{F,\eta}>0$.
+\end{theorem}
+
+Poonen~\cite{poonen}, Theorem 3.2 and Corollary 3.3, finds the local
+product under $abc$ for a weak rectangular density. Section 2 and the
+remark after Lemma 6.2 there distinguish that limit from the simultaneous
+rectangular limit. Theorem~\ref{main} gives a quantitative simultaneous
+limit under a stronger hypothesis. The cube case of its large-prime
+bound addresses Bernert's question~\cite{bernert} in the squarefree
+polynomial setting; signed cubes follow by coordinate reflections and
+discarding coordinate hyperplanes. The input is stated explicitly;
+see \cite{vojta} for a recent preprint on the underlying inequality.
+We do not verify that preprint here.
+
+\section{Grid estimates}
+Probabilities and expectations below are for independent uniform
+coordinates in the indicated box. The zero proportion of a nonzero
+polynomial of degree at most $d$ on any product grid of shortest side
+$B$ is at most $d/B$. Indeed, for a polynomial of last-variable degree
+$r$, its leading coefficient has base degree at most $d-r$; outside
+the exceptional base fibers there are at most $r$ roots.
+
+Writing $F=\sum_\alpha c_\alpha x^\alpha$, put
+$L=\log\max_{c_\alpha\ne0}\prod_i X_i^{\alpha_i}$ and $d=\deg F$.
+For each fixed $\delta>0$,
+\begin{equation}\label{small}
+ \Pr(|F(x)|<e^L B^{-\delta})
+ \ll_{F,\delta} B^{-\delta/(md)}+B^{-1}.
+\end{equation}
+To see this, scale the grid to $[0,1]^m$ and the values by $e^{-L}$.
+The resulting polynomial has some coefficient of modulus at least
+one. If a fraction $\theta$ of points is bad, at least a fraction
+$\theta/2$ of base fibers have bad fraction at least $\theta/2$.
+If $\theta>C_{m,d}/B$, each such fiber has $d+1$ bad nodes separated
+by $\gg_d\theta$, by the grid mesh bound. Interpolation bounds all
+last-variable coefficients by $O_d(\theta^{-d}B^{-\delta})$ on that
+base set. Iterating for the remaining variables bounds every
+coefficient by $O_{m,d}(\theta^{-md}B^{-\delta})$. The finite losses of
+factors two in the selected fractions are absorbed by $C_{m,d}$.
+This proves \eqref{small}.
+
+\begin{lemma}\label{common}
+For fixed coprime integral polynomials $F,G$ and $2\le M_0\le B$,
+\[
+ \Pr(\exists p>M_0:\ p\mid F(x),\ p\mid G(x))
+ \ll_{F,G} M_0^{-1}+B^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+For any fixed nonzero integral polynomial $R$,
+\[
+ \mathbb E\left[\mathbf 1_{R(x)\ne0}
+                 \sum_{\substack{p>M_0\\p\mid R(x)}}p^{-1}\right]
+ \ll_R M_0^{-1}.
+\]
+Induct on dimension, taking a longest coordinate of length $T$.
+For $p>T$ each nonzero value has $O_R(1)$ such divisors because
+$|R(x)|\ll_R T^{\deg R}$ (constants are treated directly).
+For $p\le T$ a nonzero reduction in that coordinate has conditional
+root fraction $O_R(1/p)$. If the reduction is identically zero but
+the value is nonzero, some evaluated coefficient is nonzero and a
+multiple of $p$. Sum the weighted bounds for these coefficient
+polynomials by induction.
+
+For the lemma, eliminate a longest coordinate of length $T$ by a
+B\'ezout identity over the fraction field in the other variables.
+Clearing denominators gives a nonzero base polynomial $R$ in $(F,G)$
+over the integers. Fibers with $R=0$ cost $O(B^{-1})$. For the other
+fibers any common prime divides $R$. If at least one reduction in
+the last coordinate is nonzero, its root fraction is
+$O(1/p+1/T)$; the weighted estimate handles $p\le T$, while the
+$O(1)$ possibilities above $T$ cost $O(T^{-1})$. If both reductions
+are identically zero, all evaluated coefficients vanish modulo $p$.
+The coefficient polynomials have no common nonconstant factor, so
+two fixed integral linear combinations of them can be chosen
+coprime: having fixed one nonzero combination, avoid the proper
+subspaces corresponding to its irreducible factors. Apply induction
+to the pair on the base. The dimension-zero case is immediate.
+\end{proof}
+
+\begin{lemma}\label{gcd}
+For fixed coprime nonzero integral polynomials $F,G$ and fixed
+$0<\delta<1/2$, the fraction with both values nonzero and
+$\gcd(F(x),G(x))>B^\delta$ is $O_{F,G,\delta}(B^{-c})$ for some $c>0$.
+\end{lemma}
+\begin{proof}
+The constant case is immediate. Otherwise let $d$ bound their
+degrees and let $r(e)$ denote the fraction of common zeros modulo
+$e$. For prime powers,
+\[
+ r(p^k)\ll_{F,G}\min(p^{-2},p^{-k/d}).
+\]
+Use a fixed unimodular change of coordinates whose last column is a
+primitive vector on which the top form of $F$ is nonzero. Then $F$
+has a constant nonzero leading coefficient $a$ in the last
+variable. Outside finitely many primes elimination restricts the
+base modulo $p$ to $O(p^{m-2})$ values, and each fiber has at most
+$d$ roots. In dimension one sufficiently large primes have no common
+roots. This gives the first bound. For the second, factor in the
+last variable over an algebraic closure of $\Q_p$ for each fixed base.
+A solution modulo $p^k$ is within valuation at least
+$(k-v_p(a))/\deg F$ of some root. Integral points in each such ball
+lie in a single congruence class at the ceiling precision (or have
+no restriction at nonpositive precision). The finitely many
+exceptional primes only change constants in these two bounds.
+
+The Chinese remainder theorem now gives
+$\sum_{e\ge1} e^{1/(4d)}r(e)<\infty$: the weighted terms for $k\le2d$
+are $O(p^{-3/2})$ and the rest are $O(p^{-3k/(4d)})$.
+Use Lemma~\ref{common} with $M_0=B^{\delta/2}$. If the gcd exceeds
+$M_0^2$ and has no prime factor above $M_0$, multiplying its prime
+factors one at a time produces a divisor $M_0<e\le M_0^2$.
+Here $e\le B$, so the simultaneous zero probability is at most
+$2^m r(e)$. The weighted series supplies the saving.
+\end{proof}
+
+\section{The configuration compactification}
+To prove the large-prime part of Theorem~\ref{main}, omit any unused
+variables: the shortest relevant side can only increase and the
+longest can only decrease. Choose an integral directional derivative
+$G$ coprime to $F$. For each irreducible factor of $F$ in characteristic
+zero the directions annihilating its derivative form a proper subspace;
+avoid these finitely many subspaces and use squarefreeness.
+
+Fix an integer $t\ge2$ with $t\eta>m+2$. For $t$ points $y_j$ use the
+independent affine coordinates $u=(x,a_2,\ldots,a_t)$ with $x=y_1$,
+$a_j=y_j-y_1$ and $a_1=0$. Set $A_j=F(x+a_j)$,
+$G_j=G(x+a_j)$, and $U=\A^{mt}\setminus\{\prod_j A_j=0\}$.
+Form the monomial map to projective space using $1$, all coordinates,
+all monomials of the $A_j$, and all their monomial divisors.
+Take the closure of its graph together with the coordinate maps to
+$(\PP^1)^{mt}$. The first projective coordinate is nonzero precisely
+on the affine graph: in that chart the monomial and coordinate
+relations are closed and recover the affine coordinates. Resolve
+the complement of $U$, preserving $U$, to obtain a smooth projective
+$Z$ with reduced simple normal-crossings boundary $D=Z\setminus U$.
+The pullback $M$ of the projective hyperplane bundle is big, since the
+monomial map is birational onto its image.
+
+Let $s_0,s_j,r_j$ be the sections corresponding to $1,A_j,G_j$;
+the derivative monomials are present among the monomial divisors.
+Denote by $E_j$ the coefficientwise minimum of the zero divisors
+of $s_j,s_0$, and by $J_j$ the corresponding minimum for $s_j,r_j$.
+Write $P_i$ for the polar divisor of the $i$th coordinate. With
+$K_Z=\divi(\bigwedge_i du_i)$, for a fixed $C>0$ we have
+\begin{equation}\label{div}
+ K_Z+D\ \ge\ \sum_j\divi(s_j)-\sum_iP_i-C\sum_j(E_j+J_j).
+\end{equation}
+Indeed, above infinity $s_0$ vanishes. Writing the volume form as
+$(\prod_i u_i)\bigwedge_i d\log u_i$ shows
+$K_Z+D\ge-\sum_iP_i$ there: a wedge of logarithmic differentials
+has at most a simple pole at any prime divisor because a uniformizer
+can occur at most once in the wedge. Additional positive orders of
+$s_j$ above infinity are supported on $E_j$. Over the affine chart,
+where each vanishing $A_j$ has $G_j\ne0$, these vanishing functions
+are local parameters in distinct $y_j$-blocks. The pullback of
+$(\bigwedge_i du_i)/\prod_j A_j$ has at most a simple pole along
+each divisor there, by the same logarithmic differential argument.
+All remaining failures of the inequality without the correction
+are supported on the $J_j$. Finitely many divisor coefficients
+therefore determine a suitable $C$. The effective difference in
+\eqref{div} is supported in $D$.
+
+At $u\in U(\Q)$ and with $H=h_M(u)$, we also have
+\begin{equation}\label{pair}
+ h_{E_j}(u)\le H-h([A_j:1])+O(1),\qquad
+ h_{J_j}(u)\le H-h([A_j:G_j])+O(1).
+\end{equation}
+Divide each pair of sections by its common divisor. The resulting
+ratio height is at most the height of the residual line bundle
+plus $O(1)$ off the base locus. For instance, tensor the pair by
+a basis of a very ample bundle $T$ with the residual bundle tensored
+by $T$ very ample, bound by the height from a complete basis, then
+subtract $h_T$ by the Segre height formula. The pairs are defined
+on all of $U$ because $s_j$ is nonzero there. The effective difference
+in \eqref{div} has a height bounded below on $U$.
+
+\section{Excluding large prime squares}
+Call a point regular if $|F(y)|\ge e^L B^{-\delta}$ and
+$\gcd(F(y),G(y))\le B^\delta$, discarding also zeros of $G$.
+By \eqref{small} and Lemma~\ref{gcd}, the discarded fraction
+is $O(B^{-c})$. Let $\kappa,\delta,\epsilon>0$ be small constants.
+Suppose a tuple of regular points has $\|a_j\|_\infty\le X^\kappa$
+and $p_j^2\mid A_j$ for chosen primes $p_j>X^\eta$, not necessarily
+distinct. All monomial coordinates are integral and include $1$.
+The $x$-part of each monomial divides an original monomial and the
+$a$-part has degree at most $d$. Hence
+\[
+ L-\delta\log X-O(1)\le H\le L+d\kappa\log X+O(1),
+ \qquad \log X\le L\le d\log X.
+\]
+The lower bound uses $A_1$; the lower bound on $L$ uses that every
+remaining variable occurs. The projective heights in \eqref{pair}
+are at least $\log|A_j|$ and
+$\log|A_j|-\log\gcd(A_j,G_j)$, respectively. The divisor heights thus
+cost at most $(d\kappa+2\delta)\log X+O(1)$ each. The polar heights
+sum to at most $(m+m(t-1)\kappa)\log X+O(1)$ by evaluating the
+coordinate maps to $\PP^1$.
+
+Choose a fixed set of bad primes by spreading out the open immersion
+and the affine presentation of $U$. Outside that set an integral
+tuple with no $A_j$ divisible by $p$ reduces into $U$ and contributes
+nothing. Therefore
+\[
+ N^{(1)}_S(D,u)\le \log\rad|\prod_j A_j|
+ \le \sum_j(\log|A_j|-\log p_j)\le tL-t\eta\log X+O(1).
+\]
+The radical of a product is bounded by the product of the radicals,
+so repetition of the $p_j$ causes no problem. On the other hand,
+\eqref{div}, \eqref{pair} and Hypothesis~\ref{hyp} give off a proper
+closed set
+\[
+ N^{(1)}_S(D,u)\ge
+ tL-\bigl(m+O_{F,t}(\kappa+\delta+\epsilon)\bigr)\log X-O(1).
+\]
+Choose the three small parameters so that the coefficient in
+parentheses is less than $m+1$. The inequalities are incompatible for
+large $X$. The tuples in question consequently lie in the exceptional
+set, whose restriction to $U$ is contained in the zero locus of a
+fixed nonzero polynomial in the $y_j$.
+
+Partition each side of the box into balanced intervals of length
+comparable to $\min(X_i,\lfloor X^\kappa\rfloor)$ and no longer than
+$\lfloor X^\kappa\rfloor$. If the regular bad fraction in a cell is
+$\beta$, the $t$-fold product of its regular bad set occupies a
+fraction $\beta^t$ of the $t$-fold cell and lies entirely in the
+exceptional zero set. The shortest side of this product grid is
+$\gg B^\kappa$. The grid zero estimate gives
+$\beta^t\ll B^{-\kappa}$, even allowing repeated points. Summing the
+cell counts and restoring the nonregular points gives the second
+assertion of Theorem~\ref{main}.
+
+\section{The sieve in unequal boxes}
+Put $R=B^{1/4}$. Ignore fixed constant factors for primes $p>R$ as
+$B$ grows. Lemma~\ref{common} handles $p>R$ dividing two distinct
+irreducible factors of $F$ at cost $O(R^{-1}+B^{-1})$ in proportion.
+For one factor $f$, let $T$ be its longest relevant side. The
+large-prime estimate handles $p>T^{1/4}$. For $R<p\le T^{1/4}$ the
+partial derivative in the longest coordinate is coprime to $f$;
+Lemma~\ref{common} removes primes dividing both. The remaining
+roots on each fiber are simple modulo $p$ and lift uniquely to
+modulo $p^2$. Their total proportion is bounded by
+\[
+ \ll_f\sum_{R<p\le T^{1/4}}(p^{-2}+T^{-1})\ll_f R^{-1}.
+\]
+Thus squares with prime above $R$ have a power-saving total cost
+uniformly in the ratios of the sides.
+
+For all primes $\rho_F(p^2)\ll_F p^{2m-2}$. For good primes smooth
+zeros modulo $p$ give $O(p^{m-1})$ choices with $p^{m-1}$ lifts
+each; singular ones are among the $O(p^{m-2})$ common zeros of
+$F,G$ (none for large $p$ in one variable) and have at most $p^m$
+lifts. Finitely many other primes are absorbed by the constant.
+
+For completeness, set $b_p=\mathbf1_{p^2\mid F(x)}$. Expand
+$\prod_{p\le R}(1-b_p)$ recursively using the telescoping identity
+$1-\prod_p(1-b_p)=\sum_p b_p\prod_{q>p}(1-b_q)$ on each remaining
+ordered list. Stop each branch when the selected prime product
+exceeds $R$. Completed terms are the M\"obius terms with index
+$e\le R$, while stopped branches have distinct squarefree indices
+$R<e\le R^2$ and modulus at most $\mathbf1_{e^2\mid F(x)}$.
+Each index has only one increasing sequence of selected primes.
+For these indices $e^2\le B$, so residue counting gives
+\[
+ \Pr(e^2\mid F(x))
+ =\frac{\rho_F(e^2)}{e^{2m}}\bigl(1+O_m(e^2/B)\bigr),
+ \qquad \frac{\rho_F(e^2)}{e^{2m}}\ll_{F,\xi}e^{-2+\xi}
+\]
+for any fixed $\xi>0$ by multiplicativity and the prime bound.
+The total stopped-branch contribution and the omitted Euler-product
+tail are $O_{F,\xi}(R^{-1+\xi})$ for $0<\xi<1$, and the completed
+residue-counting error is $O_{F,\xi}(R^{1+\xi}/B)$.
+Together with the bound for $p>R$ this proves Theorem~\ref{main}.
+A vanishing local factor precludes squarefree values; otherwise the
+convergent product is positive. For $R\ge2$ the finite-prime
+conditions already exclude zero values.
+
+\section*{Scope and provenance}
+The theorem concerns input density in boxes anchored at $1$, not
+arbitrary translated boxes or counts of distinct square classes.
+It is extracted from the squarefree-value part of the author's
+research note \emph{Squarefree Values and Elliptic Progressions};
+the elliptic progression results are not needed here.
+AI assisted with drafting and checks. The height hypothesis is
+not proved here, and the deductions have not been peer reviewed
+or formally verified. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{poonen} B. Poonen, \emph{Squarefree values of multivariable
+polynomials}, Duke Math. J. \textbf{118} (2003), 353--373.
+\href{https://arxiv.org/abs/math/0203292}{arXiv:math/0203292}.
+\bibitem{bernert} C. Bernert, \emph{Do polynomial values rarely have
+large multiple prime factors?}, MathOverflow (2022).
+\href{https://mathoverflow.net/questions/423504}{Question 423504}.
+\bibitem{vojta} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, 11 December 2026.
+\href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Manuscript and verification notes}.
+\end{thebibliography}
+\end{document}
+
