@@ -1,0 +1,637 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=22pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{163249}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{dim}{HTML}{43576B}
+\definecolor{pale}{HTML}{ECF5F4}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={A quadratic bound for logarithmic conjugates and two hedgehog problems},pdfauthor={Ma Yicen}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\sffamily\bfseries\color{ink} LEHMER'S PROBLEM}
+\rhead{\footnotesize\sffamily\color{dim} CAPACITY AND ARC MAXIMA}
+\lfoot{\footnotesize\sffamily\color{dim} Ma Yicen\qquad Research note\enspace/\enspace 16 December 2026}
+\rfoot{\footnotesize\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height 0.65pt\hfill}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\titleformat{\section}{\color{ink}\Large\sffamily\bfseries}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{1.1ex}{1.1ex}
+\titleformat{\subsection}{\color{sea}\large\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.4ex}
+\newcommand{\lead}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bL}{b_L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ab}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\lcm}{lcm}
+\newtheoremstyle{notestyle}{5pt}{5pt}{\normalfont}{}{\color{ink}\sffamily\bfseries}{.}{.4em}{}
+\theoremstyle{notestyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\caplog}{cap}
+\DeclareMathOperator{\arcosh}{arcosh}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand\proofname{\textcolor{sea}{\sffamily\bfseries Proof}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{sea}\small NUMBER THEORY\quad / \quad RESEARCH NOTE}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+A quadratic bound for logarithmic\\conjugates and two hedgehog problems\par}
+\vspace{2mm}
+{\large Ma Yicen}\hfill{\color{dim}\sffamily 16 December 2026}\par
+\vspace{2mm}
+Let $\alpha$ be a nonzero algebraic integer of degree $d$ which is not a
+root of unity. Let $\alpha_i$ run through its conjugates. With natural
+logarithms put
+\[
+ x_i=\log|\alpha_i|,\qquad h=\log M(\alpha)=\sum_i x_i^+,
+ \qquad M_r=\left(\frac1d\sum_i|x_i|^r\right)^{1/r}.
+\]
+For a unit, $dM_1=2h$. The problem of a uniform lower bound on $dM_r$
+interpolates between Lehmer's question and the symmetric form of the
+Schinzel--Zassenhaus problem \cite{Dub,BD}. We treat the quadratic case.
+
+\panel{\begin{theorem}\label{quadratic}
+One has
+\[
+ \boxed{\displaystyle d\sum_{i=1}^d(\log|\alpha_i|)^2\ge\frac1{10}}
+ \qquad\text{and hence}\qquad dM_r\ge\frac1{\sqrt{10}}\quad(r\ge2).
+\]
+For units, with $x_*=\max_i x_i$, one also has
+$\displaystyle 10dhx_*\ge (1-3h)_+^2$.
+\end{theorem}}
+
+The proof combines Dimitrov's integer series \cite{Dim} with an estimate
+for the capacity of a disk with radial segments attached. It implies
+$h\ge 1/(\sqrt{10d}+3)$ for units. This particular first-moment bound
+is weaker asymptotically than Dobrowolski's \cite{Dob}. The sharper
+information concerns the distribution of the $x_i$.
+
+\subsection*{Two related geometric results}
+For a union of $n$ radial segments from zero of logarithmic capacity
+at least one, the infimum of the sum of the positive logarithms of the
+lengths is $(2\sqrt{\log 4}+o(1))/\sqrt n$ (Theorem~\ref{geom}).
+We also give a reciprocal configuration showing why the geometric
+condition alone does not imply a uniform lower bound on $dM_r$ for $r<2$.
+
+The equal-weight arc problem of van Ittersum, Ringeling and Zudilin
+\cite[Question 2]{IRZ} has a different parameter $n$. In their notation
+we obtain the exact identity $C_n=T_n(2^{1/n})^{1/n}$,
+where $T_n$ is the Chebyshev polynomial of the first kind
+(Theorem~\ref{arc}). We prove a version with a variable truncation threshold.
+
+\lead{Status} These are research arguments for verification. No claim is
+made here of a degree-independent lower bound for $h$, a uniform change
+to the Dobrowolski exponent, or priority over all earlier work.
+
+\newpage
+\section{An integer Laurent series and capacity}\label{rational}
+For a compact set $K$ that is a finite radial star or a closed disk with
+finitely many radial extensions, let $g_K$ be the Green function of its
+exterior with pole at infinity. It is zero on the boundary and
+\[
+ g_K(z)=\log|z|-\log\caplog K+o(1)\qquad(z\to\infty),
+\]
+where $\caplog K$ denotes logarithmic capacity. These exteriors, with
+infinity included, are simply connected and have regular boundary.
+One may take $g_K=\log|\Phi_K|$ for the normalized exterior Riemann map
+$\Phi_K(z)=z/\caplog K+O(1)$ onto the exterior of the unit disk.
+The standard normalization is reviewed in \cite{Dim,IRZ}.
+Capacity is monotone under inclusion, and scaling all lengths by $a>0$
+multiplies it by $a$.
+
+\begin{lemma}[P\'olya's criterion in the case used here]\label{polya}
+If $\caplog K<1$ and $F(z)=\sum_{j\ge0}a_j z^{-j}$ with integer
+coefficients is holomorphic throughout the exterior including infinity,
+then $F$ is rational.
+\end{lemma}
+\begin{proof}
+We include details of this special case of \cite[Corollary 5]{DimPre}.
+Choose $1<r<R<1/\caplog K$ and write $\Gamma_s=\{|\Phi_K|=s\}$.
+For $j\ge0$ let $P_j$ be the polynomial part at infinity of
+$(\caplog K\,\Phi_K(z))^j$. It is monic of degree $j$.
+For $z\in\Gamma_r$, Cauchy's formula for the polynomial part gives
+\[
+ P_j(z)=\frac1{2\pi i}\int_{\Gamma_R}
+ \frac{(\caplog K\,\Phi_K(w))^j}{w-z}\,dw,
+ \qquad |P_j(z)|\le C(R\caplog K)^j .
+\]
+The integral can be moved to a large circle and evaluated by Laurent
+expansion. Both level curves are smooth, disjoint and compact.
+
+Define $\Lambda(P)=(2\pi i)^{-1}\int_{\Gamma_r}P(z)F(z)\,dz$ with
+positive orientation. We have $\Lambda(z^j)=a_{j+1}$. A unit triangular
+change of basis gives
+\[
+ D_N=\det(a_{i+j+1})_{0\le i,j<N}
+     =\det(\Lambda(P_iP_j))_{0\le i,j<N}.
+\]
+Each entry on the right has modulus at most $C'(R\caplog K)^{i+j}$.
+The integer $D_N$ is thus bounded in modulus by
+$N!(C')^N(R\caplog K)^{N(N-1)}$, which tends to zero.
+
+Let $N$ be the largest index with $D_N\ne0$, setting $D_0=1$.
+There is a monic $P$ of degree $N$ with $\Lambda(z^jP)=0$ for $j<N$.
+If $m\ge N$ were the first index with $\Lambda(z^m P)\ne0$, use the
+basis $1,\ldots,z^{N-1},P,zP,\ldots,z^{m-N}P$ in $D_{m+1}$.
+The cross blocks vanish and the last block is anti-triangular with
+nonzero anti-diagonal $\Lambda(z^mP)$. This contradicts maximality.
+Thus $PF$ has no negative Laurent coefficients and is a polynomial.
+\end{proof}
+
+\newpage
+\section{Why the radial star has capacity at least one}\label{series}
+Here we recall Dimitrov's construction \cite{Dim,DimPre} and its
+interpretation in \cite{IRZ}. We give the argument to specify precisely
+when the capacity inequality is used. Write
+\[
+ P_j(u)=\prod_{i=1}^d(1-\alpha_i^j u),\qquad
+ K=\bigcup_{i=1}^d\big([0,\alpha_i^2]\cup[0,\alpha_i^4]\big).
+\]
+Each $P_j$ is in $\Z[u]$. For now suppose $\deg(\alpha^2)=d$.
+
+\begin{proposition}\label{spines}
+Under this degree hypothesis, $\caplog K\ge1$.
+\end{proposition}
+\begin{proof}
+First $P_4\equiv P_2\pmod 4$. Indeed, any integer matrix $A$ satisfies
+$\tr(A^4)\equiv\tr(A^2)\pmod4$. Expand each trace in closed index
+words. Primitive cycles of length four contribute a multiple of four.
+A cycle of length two of edge product $v$ contributes $2(v^2-v)$
+to the difference. A cycle of length one contributes $v^4-v^2$.
+These are multiples of four. Applying this congruence to every exterior
+power of the companion matrix gives the coefficient congruence.
+
+The series
+\[
+ F(z)=\sqrt{P_2(1/z)P_4(1/z)},\qquad F(\infty)=1,
+\]
+has integral Laurent coefficients. To see this, put
+$T=(P_4-P_2)/(4P_2)\in u\Z[[u]]$ and write the square root as
+$P_2\sqrt{1+4T}$. The coefficients of $\sqrt{1+4T}$ in positive
+degrees $j$ are $2(-1)^{j-1}\binom{2j-2}{j-1}/j$, signed doubles
+of Catalan numbers.
+
+The branch is single valued on the exterior of $K$ since the exterior
+is simply connected on the sphere and the radicand has no zeros or
+poles there. Moreover $P_2$ has simple zeros and shares none with
+$P_4$. An equality $\alpha_i^2=\alpha_j^4$ would give equality of
+the heights $2h/d$ and $4h/d$, impossible by Kronecker's theorem.
+The radicand has a simple zero, so $F$ cannot be rational.
+Lemma~\ref{polya} proves the claim.
+\end{proof}
+
+\subsection*{Descent when two conjugates have the same square}
+If $\deg(\alpha^2)<d$, then $\beta=\alpha^2$ has degree $d/2$.
+Each conjugate of $\beta$ arises twice as a square. Passing from
+$\alpha$ to $\beta$ therefore preserves
+\[
+ h,\qquad dM_r,\qquad d\,x_*,\qquad d\sum_i(x_i^+)^2,
+ \qquad d\sum_i x_i^2
+\]
+when each quantity is calculated in its own degree. The property of
+being a unit is preserved as well. Repeat until squaring preserves
+the degree. We shall apply Proposition~\ref{spines} only at that stage.
+\newpage
+\section{A disk with attached segments}\label{slits}
+Let $D$ be the closed disk of radius $e^{-t}$ centered at zero.
+Write $S_j=[0,\beta_j]$ with $\beta_j\ne0$ and
+$u_j=(t+\log|\beta_j|)_+$. The next estimate uses the common disk.
+
+\begin{lemma}\label{slitlemma}
+For a disk with finitely many radial extensions $E\supset D$, we have
+\[
+ \log\caplog\Big(E\cup\bigcup_j S_j\Big)-\log\caplog E
+ \le\sum_j 2\log\cosh(u_j/2)\le\frac14\sum_j u_j^2 .
+\]
+\end{lemma}
+\begin{proof}
+For one segment and $E=D$, normalize the disk to radius one and rotate.
+The map $z\mapsto z+z^{-1}$ takes the exterior of the disk with the
+extension $[1,e^{u_j}]$ conformally onto the exterior of
+$[-2,2\cosh u_j]$. Its leading coefficient at infinity is one.
+The capacity of an interval is one quarter of its length, by the same
+map and scaling. The capacity ratio is
+$(2+2\cosh u_j)/4=\cosh^2(u_j/2)$.
+
+Set $K'=E\cup\bigcup_j S_j$. In its exterior compare the bounded harmonic
+functions $g_E-g_{K'}$ and $\sum_j(g_D-g_{D\cup S_j})$, including their
+removable values at infinity. Each summand is nonnegative by domain
+monotonicity. On the boundary in $E$ the left function is zero.
+At a boundary point on $S_i$ outside $E$ it equals $g_E\le g_D$,
+and the $i$th summand is $g_D$. The maximum principle gives the comparison
+throughout the exterior. Evaluating at infinity proves the first bound.
+The second follows by integrating $\tanh v\le v$ for $v\ge0$.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{quadratic}}
+A nonunit has $d M_2\ge|\sum_i x_i|\ge\log2$. For a unit, use the
+descent of Section~\ref{series} so that Proposition~\ref{spines} applies.
+Enlarge $K$ by the disk $D$, take $E=D$ in Lemma~\ref{slitlemma}, and
+use $\sum_i x_i=0$. For every $t>0$,
+\begin{align}
+ 0&\le\log\caplog K\le
+ -t+\frac14\sum_i\big((t+2x_i)_+^2+(t+4x_i)_+^2\big)\notag\\
+ &\le -t+\frac{dt^2}{2}+5\sum_i x_i^2 .
+ \label{firstbound}
+\end{align}
+Here the last step replaces positive-part squares by full squares.
+Taking $t=1/d$ proves the quadratic assertion.
+Alternatively, when $x_i<0$ bound each positive-part square by $t^2$.
+This yields
+\[
+ 0\le -(1-3h)t+dt^2/2+5\sum_i(x_i^+)^2 .
+\]
+For $h<1/3$ take $t=(1-3h)/d$. For $h\ge1/3$ the next inequality is
+automatic. In both cases
+$10d h x_*\ge10d\sum_i(x_i^+)^2\ge (1-3h)_+^2$.
+This completes the proof. \hfill$\square$
+
+\newpage
+\section{What the quadratic bound says about Mahler measure}
+For units $x_*\le h$, so Theorem~\ref{quadratic} gives
+\[
+ h\ge\frac1{\sqrt{10d}+3},\qquad h\ge\frac1{6+10d x_*}.
+\]
+For the second inequality use $(1-3h)_+^2\ge1-6h$.
+In particular if $d x_*\le B$ in a family, then $h\ge1/(6+10B)$
+throughout that family. For a sequence with $h\to0$ both the original
+unit and its inverse satisfy
+\[
+ d\,h\,\max_i x_i\ge1/10-o(1),\qquad
+ d\,h\,\max_i(-x_i)\ge1/10-o(1).
+\]
+Thus a small first moment forces a comparatively large extreme log radius
+on each side. The argument places no uniform upper bound on $dx_*$.
+
+\subsection*{A precise concentration criterion}
+Define
+\[
+ R=\frac{M_2}{M_1}=\frac{\sqrt{d\sum_i x_i^2}}{2h}.
+\]
+For every non-torsion unit $R\ge1$ and
+\begin{equation}\label{criterion}
+ h\ge \frac1{2\sqrt{10}\,R}.
+\end{equation}
+For example, a bound $R=O((\log d/\log\log d)^{5/2})$ would imply a
+lower bound of order $(\log\log d/\log d)^{5/2}$ on that family.
+There is no distribution-free bound of this strength on $R$.
+A reciprocal list with just two nonzero logarithms $h,-h$ has
+$R=\sqrt{d/2}$, independently of $h$. Consequently an argument using
+\eqref{criterion} alone cannot handle a potential sequence of Salem
+numbers approaching one.
+
+\subsection*{An application to unit lattices}
+For a number field $F$ of degree $D$, count all $D$ embeddings in the
+logarithmic vector of a unit $\epsilon$. If the unit has degree $d$,
+each of its conjugates occurs $D/d$ times. Therefore every nonzero
+logarithmic vector satisfies
+\[
+ \left(\sum_{\sigma:F\hookrightarrow\C}
+       \log^2|\sigma\epsilon|\right)^{1/2}
+ \ \ge\ \frac{\sqrt D}{\sqrt{10}\,d}\ \ge\ \frac1{\sqrt{10D}} .
+\]
+The same last inequality holds if each complex conjugate pair is replaced
+by a single coordinate twice its logarithm, since this increases the
+squared Euclidean contribution of that pair.
+
+\panel{\lead{Two distinct questions}
+In Sections~\ref{many}--\ref{example}, $n$ counts geometric radii with no
+integrality data. In Section~\ref{arcsection}, $n$ counts equal weights on
+the preimage circle. A conformal map can relate these descriptions,
+but a fixed number of spokes need not have equal weights.}
+
+\newpage
+\section{Many radii and a small central disk}\label{many}
+For $n\ge2$ let $K$ be the union of a closed disk of radius $e^{-s}$
+and $n$ segments from zero of length one. We need an estimate uniform
+in their directions. Set $b=\log 4$.
+
+\begin{lemma}\label{fold}
+For $s>0$ one has
+\[
+ \log\caplog K\le -\frac b n+\frac4n\operatorname{arsinh}(e^{-ns/2}).
+\]
+\end{lemma}
+\begin{proof}
+For the regular star of $n$ unit segments at the $n$th roots of unity,
+the Green function $G$ equals $1/n$ times that of $[0,1]$ at $z^n$.
+Thus
+\[
+ G(z)=\frac1n\log\left|2z^n-1+2\sqrt{z^n(z^n-1)}\right|,
+ \qquad |\nabla G|^2=\frac{r^{n-2}}{|r^n e^{in\theta}-1|}.
+\]
+The square root is chosen asymptotic to $z^n$. The expansion at infinity
+is $\log r+b/n+O(r^{-n})$ for fixed $n$. On $r\le e^{-s}$,
+$G\le c_s=2\operatorname{arsinh}(e^{-ns/2})/n$, by bounding the
+modulus inside the logarithm by $(r^{n/2}+\sqrt{1+r^n})^2$.
+
+Let $\delta(\theta)$ be angular distance to the nearest chosen direction,
+capped at $\pi/n$. The function
+$v(re^{i\theta})=(G(re^{i\delta(\theta)})-c_s)_+$ vanishes on $K$.
+Its Dirichlet energy in $|z|<R$ is at most that of $G$ there.
+Indeed the angular map has derivative of absolute value at most one
+almost everywhere. For fixed $r\ne1$ the displayed squared gradient
+$f_r(u)$ decreases on $[0,\pi/n]$. A gap of angle $a$ contributes at
+most $2\int_0^{a/2} f_r(\min(u,\pi/n))\,du$ to the angular integral.
+This is concave in $a$, so Jensen's inequality bounds the sum by the
+regular-star integral. Integrate in $r$ with weight $r$. The functions
+are piecewise smooth with matching traces and integrable gradient
+squares, including at the finitely many slit tips.
+
+By Green's identity, writing $T=\log R$, the energy of $G$ in this disk
+is $2\pi(T+b/n)+o(1)$ as $R\to\infty$. For $g_K$ it is
+$2\pi(T-\log\caplog K)+o(1)$. Moreover
+\[
+ \int_{\{|z|<R\}\setminus K}\nabla v\cdot\nabla g_K\,dA
+ =\int_{|z|=R}v\,\partial_r g_K\,|dz|
+ =2\pi(T+b/n-c_s)+o(1).
+\]
+The identities also follow by cutting at a positive Green level and
+letting it decrease to zero. The inner flux has mass $2\pi$, and the
+vanishing boundary values make its contribution tend to zero.
+Cauchy--Schwarz and comparison of the coefficients of $T$ after squaring
+give $\log\caplog K\le-b/n+2c_s$.
+\end{proof}
+\newpage
+\section{The infimum for a fixed number of geometric radii}\label{example}
+For a star $K=\bigcup_{j=1}^n[0,\beta_j]$ put $u_j=\log^+|\beta_j|$,
+$S=\sum_j u_j$, taking $u_j=0$ for a zero endpoint.
+Repeated directions are allowed. Write $b=\log 4$.
+
+\begin{theorem}\label{geom}
+Along any sequence with $n\to\infty$, $\caplog K\ge1$ and $S=o(1)$,
+\begin{equation}\label{geomineq}
+ n\sum_j u_j^2\ge 4b-o(1).
+\end{equation}
+In particular $\displaystyle\inf_{\caplog K\ge1}S=(2\sqrt b+o(1))/\sqrt n$,
+where the infimum is over stars with $n$ radii.
+\end{theorem}
+\begin{proof}
+Put $a=\max(S,1/n)$, $t=a^{1/4}/n$, $s=a^{-1/4}/n$. Form a base
+$E$ from a disk of radius $e^{-s}$ and all $n$ rays extended or shortened
+to length $e^t$. Scaling Lemma~\ref{fold} gives
+$\log\caplog E\le t-b/n+4\operatorname{arsinh}(e^{-n(s+t)/2})/n
+=-b/n+o(1/n)$.
+At most $S/t$ segments protrude beyond $E$. Adjoin them using
+Lemma~\ref{slitlemma} with the disk of radius $e^{-s}$ to obtain
+\[
+ 0\le\log\caplog K\le-\frac b n+o(1/n)
+ +\frac14\left(\sum_j u_j^2+2sS+s^2 S/t\right).
+\]
+Here $2sS\le 2a^{3/4}/n$ and $s^2S/t\le a^{1/4}/n$.
+This proves \eqref{geomineq}, and $S^2\ge\sum u_j^2$ gives the lower
+bound for any sequence on the stated scale.
+
+For the upper bound use $N=n-1$ regular unit rays at the $N$th roots
+of $-1$, and one ray of length $e^u$ on the positive axis. The regular
+star has capacity $4^{-1/N}$. Its normalized exterior map sends a
+positive real $r$ to
+\[
+ \Phi_N(r)=\left(2r^N+1+2\sqrt{r^N(r^N+1)}\right)^{1/N}.
+\]
+Indeed take the $N$th root of the normalized exterior map of $[-1,0]$
+at $z^N$, choosing the branch positive on the positive real axis.
+It is single valued since the winding number on a large circle is $N$,
+and is one-to-one by rotation covariance. The additional ray maps to a
+radial slit of logarithmic length $\log\Phi_N(e^u)\ge u$.
+The one-slit calculation in Lemma~\ref{slitlemma} gives
+\[
+ \log\caplog K=-b/N+2\log\cosh\big(\tfrac12\log\Phi_N(e^u)\big).
+\]
+Taking $u=2\arcosh(e^{b/(2N)})\sim 2\sqrt{b/N}$ gives capacity at least
+one. The resulting $S=u$ proves the upper bound.
+\end{proof}
+The scaled parameter $s$ in this proof allows the short segments to retain
+the regular-star deficit while only the exceptional segments pay the
+quadratic extension cost.
+
+\newpage
+\section{The role of concentration in the capacity argument}
+\subsection*{Sharper consequences if the Mahler measures tend to one}
+Suppose $h\to0$ along a sequence of non-torsion units. Pass to the
+degree-preserving squaring stage of Section~\ref{series}. Its degree
+still tends to infinity by Northcott finiteness, since $h$ is preserved.
+Use $n=2d$ and endpoints $\alpha_i^2,\alpha_i^4$. Here $S=6h$ and
+$\sum_j u_j^2=20\sum_i(x_i^+)^2$. Theorem~\ref{geom} gives
+\[
+ d\sum_i(x_i^+)^2\ge\frac{\log 4}{10}-o(1).
+\]
+This product is invariant under the descent. Applying the same argument
+to the inverse gives the corresponding negative-part estimate. In the
+original degree we therefore have
+\[
+ d\sum_i x_i^2\ge \frac{\log4}{5}-o(1),
+ \qquad dh\,x_*\ge\frac{\log4}{10}-o(1).
+\]
+The second assertion uses $\sum_i(x_i^+)^2\le h x_*$.
+
+\subsection*{A reciprocal list with small lower moments}
+The following example tests the geometric input of
+Proposition~\ref{spines} without imposing integrality. Let $N$ be even.
+For $0\le j<N/2$ take the two conjugate points
+$\exp(\pm\pi i(j+1/2)/N)$ and add $e^x,e^{-x}$, with
+\[
+ x=\tfrac12\arcosh(e^{(\log4)/(2N)})\sim\tfrac12\sqrt{(\log4)/N}.
+\]
+The $N$ squared unit points are exactly the $N$th roots of $-1$.
+The fourth power of the positive outlier is $e^{4x}$. The union of
+the square and fourth-power rays therefore contains the example at the
+end of Theorem~\ref{geom}. It has capacity at least one.
+For this list of $d=N+2$ entries, $h=x$ and
+\[
+ dM_r=2^{1/r}d^{1-1/r}x\ \longrightarrow\ 0
+ \qquad (1\le r<2).
+\]
+The logarithms sum to zero and only one inverse pair leaves the circle.
+This example concerns real reciprocal polynomials, with no arithmetic
+irreducibility or integrality assumption. It is not an algebraic
+counterexample to Lehmer's conjecture.
+
+\panel{\lead{Conclusion about this route} The capacity condition, the
+square and fourth-power structure, and reciprocal symmetry allow all the
+normalized moments below order two to tend to zero. To improve the first
+moment uniformly one needs additional information about the conjugates.}
+
+\newpage
+\section{The equal-weight arc problem}\label{arcsection}
+Let $\theta_1\le\cdots\le\theta_n\le\theta_1+2\pi$, with
+$\theta_{n+1}=\theta_1+2\pi$. For the monic polynomial
+$Q(z)=\prod_j(z-e^{i\theta_j})$ put
+\[
+ m_j=\max_{\theta_j\le t\le\theta_{j+1}}|Q(e^{it})|,
+ \qquad C_n(\tau)=\min_\theta
+ \left(\prod_{j=1}^n\max(1,m_j/\tau)\right)^{1/n}.
+\]
+A collapsed gap contributes $m_j=0$. We use the consecutive arcs of
+\cite[Question 2]{IRZ}. If arbitrary orders are permitted with positively
+oriented arcs, cyclic order minimizes for each fixed multiset. Indeed,
+at each distinct point some outgoing arc reaches a different point,
+hence contains the next consecutive gap. These selected arcs have
+different starting points. A list supported at a single point is
+understood to traverse the circle once.
+
+\begin{theorem}\label{arc}
+For $0<\tau<2$,
+\[
+ \boxed{\displaystyle C_n(\tau)=
+ \left[T_n\big((2/\tau)^{1/n}\big)\right]^{1/n}} .
+\]
+In cyclic order the minimizing multiset is unique up to rotation.
+For $\tau\ge2$ the minimum is one.
+\end{theorem}
+
+At $\tau=1$ the construction in \cite[Theorem 3]{IRZ} gives the upper
+bound. We prove the reverse inequality by comparing all arc maxima
+simultaneously. The comparison is related to the moving-point argument
+of Hardin, Kendall and Saff \cite{HKS} and to non-majorization for
+concave kernels in Farkas, Nagy and R\'ev\'esz \cite{FNR}.
+We give the comparison directly for the logarithmic kernel.
+
+\subsection*{A maximum on each gap is log-concave in the gaps}
+Let $g_j=\theta_{j+1}-\theta_j$, so $g_j\ge0$ and $\sum g_j=2\pi$.
+Set $H_j(g)=\log(m_j/\tau)$, using $-\infty$ for a collapsed gap.
+For $g_j>0$ measure position $t$ from the left end of gap $j$. Then
+\[
+ H_j(g)+\log\tau=\max_{0<t<g_j}
+ \sum_{k=0}^{n-1} K\left(t+\sum_{a=1}^k g_{j-a}\right),
+ \qquad K(s)=\log(2\sin(s/2)).
+\]
+Use cyclic indices and the empty sum zero. The arguments are in
+$(0,2\pi)$ and $K''(s)=-1/(4\sin^2(s/2))<0$.
+For two gap vectors interpolate their maximizing positions in the
+same proportions as the gaps. This gives concavity of $H_j$.
+It is strict for distinct gap vectors with positive $j$th gaps,
+since equality would force every argument to agree. Successive
+differences then determine all the other gaps and hence the last one.
+
+\newpage
+\section{Comparison and the Chebyshev configuration}\label{comparison}
+\begin{lemma}\label{comparisonlemma}
+If a gap vector $g'$ is strictly positive and differs from $g$, then
+$H_k(g')<H_k(g)$ for at least one index $k$.
+\end{lemma}
+\begin{proof}
+Rotate the lifts of the second configuration so that
+$\delta_j=\theta'_j-\theta_j$ has sum zero. Solve
+$\delta_j=\Delta_{j-1}-\Delta_j$ cyclically and normalize
+$\min_j\Delta_j=0$. Choose $k$ with $\Delta_k=0$.
+Then $\theta'_k\ge\theta_k$ and $\theta'_{k+1}\le\theta_{k+1}$.
+The new gap is contained in the old and has positive length.
+
+Fix $t$ in its interior, and write $u_j(s)=\theta_j+s\delta_j$.
+For $0<s<1$ the intermediate configuration has distinct points.
+The derivative of its log product at $t$ is
+\[
+ \frac12\sum_j\Delta_j
+ \left(\cot\frac{t-u_j(s)}2-\cot\frac{t-u_{j+1}(s)}2\right).
+\]
+The term for $k$ vanishes. On every other intervening gap the function
+$u\mapsto\cot((t-u)/2)$ is strictly increasing with no pole.
+At least one $\Delta_j$ is positive, so the derivative is negative.
+Use the maximizing $t$ for the new gap and integrate to prove the claim.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{arc}}
+For $\tau\ge2$ use $z^n-1$. Otherwise let
+$a=(2/\tau)^{1/n}$ and $A=\log T_n(a)>0$. Consider
+\[
+ Q_*(z)=\tau z^{n/2}T_n\left(a\,\frac{z+1}{2\sqrt z}\right).
+\]
+The parity of $T_n$ makes this a polynomial and its leading coefficient
+is $\tau a^n/2=1$. On $z=e^{it}$ its modulus is
+$\tau |T_n(a\cos(t/2))|$. As $t$ runs from $0$ to $2\pi$ the argument
+decreases from $a$ to $-a$, crossing the $n$ simple Chebyshev zeros.
+The $n-1$ interior maxima have value $\tau$, and the wrapping gap has
+maximum $\tau T_n(a)$. Thus there are cyclic shifts $g^{(j)}$ of this
+gap vector with $H_i(g^{(j)})=A{\bf1}_{i=j}$.
+
+Suppose $S=\sum_i H_i(g)^+\le A$, with $(-\infty)^+=0$. Set
+$\lambda_i=(H_i(g)^++(A-S)/n)/A$. These nonnegative numbers sum to one.
+The positive gap vector $g'=\sum_j\lambda_j g^{(j)}$ satisfies
+\[
+ H_i(g')\ge A\lambda_i\ge H_i(g)\qquad\text{for every }i.
+\]
+Lemma~\ref{comparisonlemma} forces $g'=g$. Hence $S=A$, and strict
+concavity excludes two different shifts with positive weight.
+This proves both the value and uniqueness, with $n=1$ immediate.
+\hfill$\square$
+
+\newpage
+\section{Implications and sources}
+At the original threshold $\tau=1$, Theorem~\ref{arc} yields
+\[
+ \log C_n=\frac1n\log\cosh\big(n\arcosh(2^{1/n})\big)
+ =\sqrt{\frac{\log4}{n}}-\frac{\log 2}{n}+O(n^{-3/2}).
+\]
+In particular the minimum tends to one. In the equal-weight conformal
+representation in \cite{IRZ}, the logarithmic sum over the geometric
+spine lengths is twice the corresponding sum of truncated logarithmic
+arc maxima divided by $n$. This explains the factor of two between the
+leading constant here and the geometric infimum in Theorem~\ref{geom}.
+The geometric lower bound was proved for arbitrary angular directions,
+without a prescribed weight for each sector.
+
+\lead{A small check} For $n=2$ and $\tau=1$,
+$Q_*(z)=z^2+z+1$ and the two maxima are $1$ and $3$.
+Thus $C_2=\sqrt3$. For $n=3$, $Q_*(e^{it})$ has modulus
+$|T_3(2^{1/3}\cos(t/2))|$, giving two maxima of one and
+one of $8-3\cdot 2^{1/3}$. The argument applies also to coincident
+input points, since the comparison vector has strictly positive gaps.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}
+\bibitem{Dob} E. Dobrowolski, \emph{On a question of Lehmer and the number of
+irreducible factors of a polynomial}, Acta Arith. \textbf{34} (1979), 391--401.
+\bibitem{Dub} A. Dubickas, \emph{The mean values of logarithms of algebraic
+integers}, J. Th\'eor. Nombres Bordeaux \textbf{10} (1998), 301--313.
+\href{https://doi.org/10.5802/jtnb.230}{doi:10.5802/jtnb.230}.
+\bibitem{BD} V. Bentkus and A. Dubickas, \emph{Some isoperimetric inequalities
+and their application to problems on polynomials}, Anal. Math. \textbf{29} (2003),
+259--279. \href{https://doi.org/10.1023/B:ANAM.0000005369.36336.8e}{Article}.
+\bibitem{Dim} V. Dimitrov, \emph{The Schinzel--Zassenhaus conjecture},
+\href{https://annals.math.princeton.edu/articles/22975}{Annals of Mathematics, accepted manuscript}.
+\bibitem{DimPre} V. Dimitrov, \emph{A proof of the Schinzel--Zassenhaus
+conjecture on polynomials}, \href{https://arxiv.org/abs/1912.12545}{arXiv:1912.12545}.
+\bibitem{IRZ} J.-W. M. van Ittersum, B. Ringeling and W. Zudilin,
+\emph{Hedgehogs in Lehmer's problem}, Bull. Aust. Math. Soc.
+\textbf{105} (2022), 236--242.
+\href{https://doi.org/10.1017/S0004972721000654}{Published version},
+\href{https://arxiv.org/abs/2105.14837}{arXiv:2105.14837}.
+\bibitem{HKS} D. P. Hardin, A. P. Kendall and E. B. Saff,
+\emph{Polarization optimality of equally spaced points on the circle for discrete
+potentials}, \href{https://arxiv.org/abs/1208.5261}{arXiv:1208.5261}.
+\bibitem{FNR} B. Farkas, B. Nagy and Sz. Gy. R\'ev\'esz, \emph{A minimax problem
+for sums of translates on the torus},
+\href{https://doi.org/10.1112/tlm3.12010}{Trans. London Math. Soc. (2018)}.
+\end{thebibliography}
+\endgroup
+\end{document}

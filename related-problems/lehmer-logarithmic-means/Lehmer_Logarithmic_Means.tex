@@ -1,0 +1,896 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=22pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{163249}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{dim}{HTML}{43576B}
+\definecolor{pale}{HTML}{ECF5F4}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Logarithmic means of conjugates and a sharp Frobenius model},pdfauthor={Ma Yicen}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\sffamily\bfseries\color{ink} LEHMER'S PROBLEM}
+\rhead{\footnotesize\sffamily\color{dim} RADIAL DISTRIBUTION AND RESULTANTS}
+\lfoot{\footnotesize\sffamily\color{dim} Ma Yicen\qquad Research note\enspace/\enspace 16 December 2026}
+\rfoot{\footnotesize\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height 0.65pt\hfill}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\titleformat{\section}{\color{ink}\Large\sffamily\bfseries}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{1.1ex}{1.1ex}
+\titleformat{\subsection}{\color{sea}\large\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.4ex}
+\newcommand{\lead}[1]{\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bL}{b_L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ab}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\lcm}{lcm}
+\newtheoremstyle{notestyle}{5pt}{5pt}{\normalfont}{}{\color{ink}\sffamily\bfseries}{.}{.4em}{}
+\theoremstyle{notestyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand\proofname{\textcolor{sea}{\sffamily\bfseries Proof}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{sea}\small NUMBER THEORY\quad / \quad RESEARCH NOTE}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Logarithmic means of conjugates\\and a sharp Frobenius model\par}
+\vspace{2mm}
+{\large Ma Yicen}\hfill{\color{dim}\sffamily 16 December 2026}\par
+\vspace{2mm}
+Let $f\in\Z[X]$ be monic and irreducible of degree $d$ with nonzero roots
+$\alpha_i$ that are not roots of unity. Set $x_i=\log|\alpha_i|$ and
+$h=\log M(f)=\sum_i x_i^+$. Use natural logarithms and write
+\[
+ L=\log d,\quad \ell=\log L,\quad b_L=(\ell/L)^3,\qquad
+ M_r=\left(\frac1d\sum_i|x_i|^r\right)^{1/r}\quad (1\le r<\infty).
+\]
+Here $M_\infty=\max_i|x_i|$. If $|f(0)|=1$, then $dM_1=2h$. In general
+the absolute logarithmic Weil height of a root is $h/d$.
+The lower bound of Dobrowolski \cite{Dob}, refined by Louboutin
+\cite{Lou,Vou}, has the form $h\ge(9/4-o(1))b_L$.
+
+\panel{\begin{theorem}[Logarithmic means]\label{means}
+For every fixed $1<r<\infty$, put $q=r/(r-1)$. As $d\to\infty$,
+\[
+ dM_r\ge\left(\frac{2r+1}{r+1}(2r+1)^{1/r}(q+1)^{1/q}-o(1)\right)b_L .
+\]
+For all $r\ge r_0=\pi/(8-2\pi)=1.82989\ldots$, including infinity,
+\[
+ dM_r\ge\left(\frac{64}{\pi^2}-o(1)\right)b_L .
+\]
+\end{theorem}}
+
+At $r=3/2$ the first coefficient is $6.4$. At $r=2$ the second is
+$6.484555\ldots$. The corresponding values tabulated for the earlier
+variational problem by Bentkus and Dubickas \cite{BD} are $6.099467\ldots$
+and $6.275342\ldots$. We retain the full double sum of radial differences
+between different powers before estimating a moment. This changes the
+optimization problem. No claim of priority is made.
+
+\lead{A stronger result for the second moment} The companion note
+\emph{A quadratic bound for logarithmic conjugates and two hedgehog problems}
+derives $dM_2\ge1/\sqrt{10}$ by a separate capacity argument.
+Here the coefficient $64/\pi^2$ is of particular interest for $r_0\le r<2$.
+
+\lead{The remaining gap} The exponent in this argument is still three. An estimate for $M_r$
+with $r>1$ alone loses a factor $d^{1-1/r}$ on passing to $M_1$.
+For one reciprocal pair off the unit circle, $dM_r=(2/d)^{1/r-1}2h$.
+This is precisely the concentration that makes the first moment difficult.
+
+\lead{Organization} Sections~\ref{tensor}--\ref{adelic} examine the original
+tensor proposal. The proofs from Section~\ref{powers} onward are independent
+of the tensor preprints. Theorem~\ref{main} concerns a specified relaxation.
+Sections~\ref{quantile}--\ref{cosproof} prove Theorem~\ref{means}.
+Section~\ref{gain} gives a conditional exponent of $5/2$.
+\newpage
+\section{What a companion matrix detects}\label{tensor}
+If $|f(0)|\ge2$, then $h\ge\log 2$ and $dM_r\ge dM_1\ge\log 2$.
+Thus we assume $|f(0)|=1$ for the rest of the note. The companion matrix $C$ lies in $\GL_d(\Z)$ with
+$\det C=(-1)^d f(0)$. The exact identities are
+\[
+ \sum_i x_i=0,\qquad \sum_i |x_i|=2h,\qquad \max_i|x_i|\le h .
+\]
+An estimate $\max_i x_i\le A h/d$ with an absolute $A$ in the small-measure
+range would already give $h\ge(\log 2)/(4A)$. Indeed, Dimitrov's theorem
+\cite{Dim} applied to $X^df(1/X)$ gives $\max_i x_i\ge(\log 2)/(4d)$.
+
+\subsection*{Two different norms}
+A unimodular integral matrix of size $d$ with squared Frobenius norm $d$
+must be a signed permutation matrix. Such a matrix has finite order, so
+$\norm C_F^2\ge d+1$. For every unitary $U$ of size $d^k$, the reverse
+triangle inequality gives
+\begin{equation}\label{Frob}
+ \frac{\norm{C^{\otimes k}-U}_F}{d^{k/2}}
+ \ge \left(\frac{\norm C_F^2}{d}\right)^{k/2}-1
+ \ge (1+1/d)^{k/2}-1 .
+\end{equation}
+At $k=\lfloor d\log d\rfloor$ the last expression is
+$(1+o(1))\sqrt d-1$. The same lower bound holds after any unimodular integral change of basis.
+
+In an eigenbasis put $D=\diag(\alpha_i)$ and $V=\diag(\alpha_i/|\alpha_i|)$.
+The operator distance between their $k$-fold tensor powers is
+$\max\{e^{k\max x_i}-1,1-e^{k\min x_i}\}$. By contrast the squared relative
+Frobenius distance is exactly
+\[
+ \frac{\norm{D^{\otimes k}-V^{\otimes k}}_F^2}{d^k}
+ =\left(\frac1d\sum_i e^{2x_i}\right)^k
+   -2\left(\frac1d\sum_i e^{x_i}\right)^k+1 .
+\]
+This follows by summing over all index tuples. Jensen's inequality and
+$e^{2x}\le1+2x+2e^{2h}x^2$ on $[-h,h]$ bound this by
+$\exp(2e^{2h}k\sum_i x_i^2/d)-1$. Thus a relative approximation is possible
+in this basis, for instance if $k\sim d\log d$ and $h=o(L^{-1/2})$.
+
+\subsection*{A uniform alternative to repeated indices}
+For $A^{\wedge}=\bigoplus_{j=0}^d\bigwedge^j A$, each eigenvalue of
+$D^\wedge$ uses a subset of the roots. The positive $x_i$ attain the maximal
+subset sum $h$. Consequently
+\[
+ \norm{D^\wedge}_{\rm op}=e^h,\qquad
+ \norm{D^\wedge-V^\wedge}_{\rm op}=e^h-1 .
+\]
+The next calculation explains why this exact repair of the approximation
+still leaves the comparison inequality without a positive lower bound for $h$.
+
+\lead{Example} For Lehmer's degree-ten polynomial in Section~\ref{powers},
+$\norm{C}_F^2=17$. With $k=23$, \eqref{Frob} gives
+$1.7^{23/2}-1=445.8508\ldots$. The eigenbasis formula gives a relative
+Frobenius distance of approximately $0.388$ for the same eigenvalues.
+The denominator in both comparisons is the Frobenius norm of the unitary target.
+\newpage
+\section{The two-point adelic comparison}\label{adelic}
+Use the conventions of the adelic comparison preprint \cite[Theorem 1.1]{Adel}.
+We use its stated local rules only to analyze this proposed application.
+The arithmetic theorems below are independent of the preprint. Place the two
+legs of an invertible $r\times r$ matrix $A$ at distance $s>0$. Denote its
+geometric value by $H_{\rm geo}$, its local functionals by $P_v$, and the
+coefficient parameter by $\lambda>0$. Put $a=s+\lambda/2$.
+
+\begin{proposition}\label{wire}
+If $A\in\GL_r(\Z)$, then $P_p(A)=H_{\rm geo}(A)=s\log r$ at every
+finite prime, and at infinity, with singular values $\sigma_i$,
+\begin{equation}\label{comp}
+ P_\infty(A)-H_{\rm geo}(A)=
+ \frac{\lambda}{2}\log r+
+ a\log\left(\frac1r\sum_{i=1}^r \sigma_i^{\lambda/a}\right)
+ \ \ge\ \frac{\lambda}{2}\log r .
+\end{equation}
+The inequality also holds at each infinite place for the diagonal matrix
+of algebraic unit eigenvalues of $A$.
+\end{proposition}
+\begin{proof}
+Invertible local maps give the geometric value of the identity. At finite
+places $A$ and $A^{-1}$ are integral contractions, hence they preserve the
+identity's local value in this calculation. At infinity the same reasoning
+applies to the unitary factors of the singular value decomposition.
+The direct sum rule for the resulting diagonal matrix gives
+$a\log\sum_i\sigma_i^{\lambda/a}$. Its geometric mean factor is one since
+$\prod_i\sigma_i=|\det A|=1$. Apply AM--GM. For the diagonal of eigenvalues,
+each eigenvalue is a unit at every finite place and their product is
+$\pm1$ at each embedding. The same calculation applies directly.
+\end{proof}
+
+For a product of matrix tensors the three functionals add, even when legs
+are grouped at the same site. The product inequality
+$\sum_v n_v(\mathbb E P_v-H_{\rm geo})\ge0$ is therefore automatic.
+Here $n_v$ are the local degree weights, with infinite weights summing to one.
+One may extend the base field by $i$ to meet the field hypothesis in \cite{Adel}.
+Equation~\eqref{comp} also applies to $C^\wedge$. A tensor involving sums,
+additional constraints or contractions requires a separate analysis.
+
+\subsection*{Why the trace step needs another input}
+The geometric comparison in \cite{ATG} uses a product of shared indices
+and controls both a norm error and a divisibility error. An invertible
+diagonal matrix has exactly the geometric value of the identity.
+Replacing the diagonal entries by phases produces no strict drop.
+Moreover, for the rational tensor $T=C^{\otimes k}$ and a scalar $\xi$
+in a number field $K$,
+\[
+ \tr_{K/\Q}(\xi T)=\tr_{K/\Q}(\xi)\,T .
+\]
+Thus the conjugates of this tensor cannot supply different geometric values
+by this trace alone. A change of basis that removes phases over $\C$ would
+also have to respect the separate arithmetic hypotheses in a trace argument.
+
+\newpage
+\section{Congruences between different powers}\label{powers}
+For $n\ge1$ set
+\[
+ F_n(X)=\det(XI-C^n)=\prod_i(X-\alpha_i^n),\qquad
+ R_{mn}=\frac1d\log|\Res(F_m,F_n)|\quad(m\ne n).
+\]
+All $F_n$ are integral. Two different exponents have disjoint root sets.
+Indeed, $\alpha_i^m=\alpha_j^n$ would give equal absolute logarithmic
+heights $mh/d=nh/d$, whereas $h>0$ by Kronecker's theorem. Call $n$
+admissible if $F_n$ has simple roots, and then put
+$\delta_n=d^{-1}\log|\disc F_n|\ge0$.
+
+\begin{lemma}\label{divis}
+If $n=mp^j$ with $p$ prime and $j\ge1$, then $R_{mn}\ge(1+v_p(m))\log p$. In particular
+$p^d$ divides $\Res(F_1,F_p)$ for every prime $p$.
+\end{lemma}
+\begin{proof}
+For any integer square matrix $A$ and prime $p$,
+\[
+ \tr(A^{p^t})\equiv\tr(A^{p^{t-1}})\pmod {p^t}\qquad (t\ge1).
+\]
+To see this, expand the trace as a sum over closed words in the matrix
+indices and group them under cyclic rotation. A primitive cycle of length
+$p^j$ and edge product $u$ contributes $p^j u^{p^{t-j}}$ when $j\le t$.
+For $j=t$ this is a multiple of $p^t$. For $j<t$ subtract its contribution
+at $t-1$, using $u^{p^b}\equiv u^{p^{b-1}}\pmod{p^b}$ for $b\ge1$.
+The scalar congruence follows from Fermat's theorem and induction by
+raising to the $p$th power.
+
+Write $m=p^e m_0$ with $p\nmid m_0$. Apply this to all matrices
+$\bigwedge^r(C^{m_0})$. Their power traces, with alternating signs, are
+the coefficients of $F_{m_0p^t}$. Telescoping gives
+$F_{mp^j}\equiv F_m\pmod {p^{e+1}}$ for $j\ge1$.
+Evaluating at all $d$ roots of $F_m$ gives the asserted divisibility,
+since the remaining product is itself an integral resultant. Other
+pairs have nonzero integral resultant.
+\end{proof}
+
+\begin{lemma}\label{bad}
+There are $O(L)$ inadmissible primes, uniformly in $f$.
+\end{lemma}
+\begin{proof}
+Set $K=\Q(\alpha_1)$, $K_0=\Q(\alpha_1^p)$.
+If $F_p$ has a repeated root, then $e=[K:K_0]$ satisfies $1<e\le p$.
+If $e=p$ then $p\mid d$. Otherwise $\gcd(e,p)=1$, and
+$N_{K/K_0}(\alpha_1)^p=(\alpha_1^p)^e$ implies by B\'ezout that
+$\alpha_1^p$ has a $p$th root in $K_0$. Dividing $\alpha_1$ by this
+root gives a primitive $p$th root of unity in $K$. For the distinct odd
+primes of this latter type the product of the $p-1$ is at most $d$ by
+the degree of the cyclotomic compositum. The two counts are $O(\log d)$.
+\end{proof}
+
+\subsection*{An exact small example}
+For $f=X^{10}+X^9-X^7-X^6-X^5-X^4-X^3+X+1$, let
+$\Delta=|\disc f|=1\,332\,031\,009$. Integer determinant computations give
+\begin{center}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$p$ & $|\Res(f,F_p)|/p^{10}$ & $|\disc F_p|/\Delta$\\
+\midrule
+2&1&9\\
+3&1&1\\
+5&9&1\\
+7&9&169\\
+11&81&529\\
+\bottomrule
+\end{tabular}
+\end{center}
+The normalized resultant can be exactly one. The next step must allow
+this equality, while retaining any surplus when it occurs.
+
+\newpage
+\section{The logarithmic kernel with the radii retained}\label{gram}
+Write $\alpha_j=\exp(x_j+i\theta_j)$. For $m,n\ge1$ put
+\[
+ A_{mn}=\frac1d\sum_{i,j}\max(mx_i,nx_j)
+       =\frac1{2d}\sum_{i,j}|mx_i-nx_j|.
+\]
+The second identity uses $\sum_i x_i=0$. For real numbers $u,v$,
+$u^++v^+-\max(u,v)$ equals $\min(|u|,|v|)$ if $uv>0$, and zero otherwise.
+Define the parameter
+\begin{equation}\label{kappa}
+ k=\kappa(f)=\frac{1}{dh}
+ \sum_{\substack{1\le i,j\le d\\x_i x_j>0}}\min(|x_i|,|x_j|).
+\end{equation}
+Pairs are ordered, including $i=j$. On each side of the unit circle
+the sum of absolute log radii is $h$. Summing first in $j$ gives $0<k\le1$.
+Consequently
+\begin{equation}\label{radloss}
+ A_{mn}=(m+n)h-\frac1d\sum_{x_i x_j>0}\min(m|x_i|,n|x_j|)
+ \le h\big(m+n-k\min(m,n)\big).
+\end{equation}
+The saving comes from pairs on the same side of the unit circle.
+
+Choose $0<r_m<1$ and write $\rho_{mn}=r_m r_n$,
+$\beta(t)=\log(2/(1+t))$. Define the real matrix
+\[
+ G_{mn}=\frac1d\sum_{i,j}\sum_{l=1}^{\infty}
+ \frac{\rho_{mn}^l}{l}
+ e^{-l|mx_i-nx_j|}\cos(l(m\theta_i-n\theta_j)).
+\]
+Every finite principal submatrix is positive semidefinite. Indeed,
+\[
+ e^{-l|a-b|}=\int_{\R}e^{it(a-b)}\frac{l\,dt}{\pi(l^2+t^2)}.
+\]
+For each $l$, substitute this identity and sum in $i,j$ to obtain the
+real part of a Gram matrix of the functions
+$r_m^l\sum_i e^{im(t x_i+l\theta_i)}$, with positive measure.
+The series is absolutely convergent on every finite set of indices.
+
+For distinct $z=e^{u+i\phi}$ and $w=e^{v+i\psi}$, the exact identity
+\[
+ \log|z-w|=\max(u,v)+
+ \log|1-e^{-|u-v|+i(\phi-\psi)}|
+\]
+holds by factoring out the larger modulus. For $|\xi|\le1$ and $0<t<1$,
+$|1-\xi|/|1-t\xi|\le2/(1+t)$ by the maximum modulus principle and
+inspection of the boundary. Apply this at $t=\rho_{mn}$, expand
+$\log|1-t\xi|$ in its convergent series, and sum over $i,j$. The result is
+\begin{align}
+ G_{mn}&\le A_{mn}-R_{mn}+d\beta(\rho_{mn})&& (m\ne n),\label{off}\\
+ G_{mm}&\le A_{mm}-\delta_m+\log\frac1{1-r_m^2}
+                        +(d-1)\beta(r_m^2) &&(m\ \text{admissible}).\label{on}
+\end{align}
+For \eqref{on} omit the terms $i=j$ before using the pairwise estimate.
+Their omitted radial terms sum to $m\sum_i x_i=0$. Restoring their
+kernel terms gives exactly $\sum_{l\ge1}r_m^{2l}/l=\log(1/(1-r_m^2))$
+after division by $d$. The discriminant is the product in absolute
+value over all ordered pairs $i\ne j$.
+
+\newpage
+\section{A matrix inequality and the model it defines}\label{model}
+For $m<n$ let $c_{mn}=(1+v_p(m))\log p$ if $n=mp^j$ for a prime $p$
+and $j\ge1$, and put $c_{mn}=0$ otherwise. Extend symmetrically with
+$c_{nn}=0$. Here $v_p(m)$ is the exponent of $p$ in $m$. Write
+$E_{mn}=R_{mn}-c_{mn}$ for $m\ne n$. Lemma~\ref{divis} gives $E_{mn}\ge0$.
+
+A test $B$ is a nonzero, finitely supported, real symmetric matrix
+indexed by positive integers with $B\succeq0$ and $B_{mn}\ge0$. Put
+\begin{align*}
+ N(B)&=\sum_{m,n} c_{mn}B_{mn}-L\tr B,\\
+ T_k(B)&=\sum_{m,n}\big(m+n-k\min(m,n)\big)B_{mn},\quad 0\le k\le1.
+\end{align*}
+Both orientations of every off-diagonal pair enter these sums.
+In particular $T_k(B)\ge\sum_{m,n}mB_{mn}>0$.
+
+\begin{proposition}[Finite inequality]\label{finitegram}
+Take $k=\kappa(f)$, $r_m^2=1-1/(dL^4)$ for every $m$, and $d$
+sufficiently large. For any test $B$ supported on admissible exponents,
+\begin{align}
+ hT_k(B)\ge\sum_{m,n}B_{mn}A_{mn} \ \ge\ &
+ N(B)-4\ell\tr B-L^{-4}\sum_{m,n}B_{mn}
+ \notag\\
+ &+\sum_m\delta_m B_{mm}+\sum_{m\ne n}E_{mn}B_{mn}+\tr(BG).
+ \label{full}
+\end{align}
+\end{proposition}
+\begin{proof}
+Multiply \eqref{off} and \eqref{on} by the nonnegative $B_{mn}$ and sum.
+Use \eqref{radloss}, $d\beta(r_m^2)\le L^{-4}$, and
+$\log(1/(1-r_m^2))=L+4\ell$. The last term satisfies
+$\tr(BG)=\tr(B^{1/2}G B^{1/2})\ge0$.
+\end{proof}
+
+The three terms on the second line of \eqref{full} are nonnegative.
+If we drop these terms, suppress the explicit regularization costs and use
+$hT_k(B)$ in place of the exact sum, we obtain the following model. Define
+\[
+ C(k)=\frac{2}{\left(\int_0^1\sqrt{2s-ks^2}\,ds\right)^2}.
+\]
+\begin{theorem}[Sharp weighted model]\label{main}
+For $L\to\infty$, uniformly for $0\le k\le1$,
+\[
+ \sup_B\frac{N(B)}{T_k(B)}=\big(C(k)+o(1)\big)b_L .
+\]
+Rank-one matrices supported on $1$ and primes attain the asymptotic value.
+\end{theorem}
+\lead{Scope} Changing the smoothing parameters alone cannot yield a larger
+leading coefficient in this relaxation. Indeed, at $s=1-r_m^2$ the
+diagonal regularization cost in \eqref{on} is at least
+$-\log s+(d-1)s/2\ge1+\log((d-1)/2)\ge L$ for large $d$.
+Off-diagonal costs are nonnegative. Information about actual discriminants,
+excess resultants, the exact radial matrix or the common origin of the
+Gram entries can go beyond the model.
+
+\lead{Dual interpretation} On a fixed finite support put
+$W_{mn}=h(m+n-k\min(m,n))+L{\bf1}_{m=n}-c_{mn}$.
+A positive semidefinite matrix $K$ with $K_{mn}\le W_{mn}$ entrywise
+exists exactly when $hT_k(B)\ge N(B)$ for every test there. Indeed, the
+sum of the positive semidefinite cone and the entrywise nonnegative cone
+is closed. Bounded diagonals bound both diagonals separately and hence
+all entries of the positive semidefinite summand. Taking the dual cone
+now gives the assertion by separation.
+\newpage
+\section{The variational problem for the prime weights}\label{variational}
+\begin{theorem}[Radial estimate]\label{radial}
+Uniformly for the units considered here,
+$h\ge(C(\kappa(f))-o(1))b_L$. For example $C(1/2)=2.65095\ldots$.
+\end{theorem}
+For reciprocal polynomials this estimate also follows from the weighted
+inequality of Dubickas \cite[Theorem 1]{Dub} by optimizing its profile.
+Indeed, for the nonnegative half $x_1\ge\cdots\ge x_{d/2}\ge0$ one has
+$k=2\sum_{j\le d/2}(2j-1)x_j/(dh)$, so his normalized weighted mean of
+$2j/d$ equals $k/2+1/d$. Related scalar variational problems were solved
+in \cite{BD}. We need a version allowing vector weights for Theorem~\ref{main}.
+
+Fix $0\le k\le1$. Define
+\[
+ V_k(s)=2s-ks^2,\quad I_k=\int_0^1\sqrt{V_k(s)}\,ds,\quad
+ c=C(k)=2/I_k^2,\qquad z_k=I_k\int_0^1\frac{ds}{\sqrt{V_k(s)}} .
+\]
+The integrals are finite since $s\le V_k(s)\le2s$ for $0\le s\le1$.
+For $0\le u\le z_k$ define $R$ implicitly by
+\[
+ u= I_k\int_{R(u)}^1\frac{ds}{\sqrt{V_k(s)}} .
+\]
+Extend $R$ by zero beyond $z_k$ and set $g=-R'$. Then $R(0)=1$,
+$R(z_k)=R'(z_k)=0$, and $g$ is a continuous probability density on
+$[0,\infty)$. On the interior,
+\[
+ R'=-\sqrt{V_k(R)}/I_k,\qquad
+ R''=\frac c2(1-kR),\qquad
+ 2\int_0^{z_k}g^2\,du+c\int_0^{z_k}V_k(R)\,du=4 .
+\]
+For the last identity each integral with its coefficient equals two by
+the substitution $s=R(u)$. For $k=0$ this gives $R=(1-3u/4)_+^2$.
+For $k>0$, writing $\psi=\arccos(1-k)$, one has
+\[
+ I_k=\frac{\psi-(1-k)\sin\psi}{2k^{3/2}},\qquad
+ z_k\sqrt{ck/2}=\psi\le\pi/2 .
+\]
+
+\begin{lemma}[Vector-valued inequality]\label{vari}
+Let $e$ be a unit vector in a finite-dimensional real Hilbert space.
+If $Y$ is absolutely continuous on $[0,z_k]$, with $Y(0)=e$ and
+square-integrable derivative, then
+\[
+ 2\int_0^{z_k}\norm{Y'}^2\,du+
+ c\int_0^{z_k}\left(2\ip{Y}{e}-k\norm{Y}^2\right)du\ \ge\ 4 .
+\]
+There is no terminal constraint on $Y$.
+\end{lemma}
+\begin{proof}
+Write $Y=Re+Z$. The cross terms vanish by integration by parts,
+using $Z(0)=0$, $R'(z_k)=0$, and the differential equation for $R$.
+The excess over four is exactly
+\[
+ 2\int_0^{z_k}\norm{Z'}^2\,du-ck\int_0^{z_k}\norm Z^2\,du.
+\]
+Reflect $Z$ evenly across $z_k$ to a function vanishing at both ends
+of $[0,2z_k]$. The Dirichlet Poincar\'e inequality gives
+$\int\norm{Z'}^2\ge(\pi/(2z_k))^2\int\norm Z^2$ on the original interval.
+The displayed relation for $z_k$ proves the result, and $k=0$ is immediate.
+\end{proof}
+This vector form is important. Projecting all weights onto the direction
+of their sum can lose control of the term with a negative sign, $-k\norm Y^2$.
+
+\newpage
+\section{Attainment and the arithmetic lower bound}\label{lower}
+Use the scales
+\[
+ X=\frac{L^2}{\ell},\qquad M=\frac{L^2}{2\ell^2},\qquad
+ \frac{X}{\log X}\sim M .
+\]
+For the profile in Section~\ref{variational} set
+\[
+ w_p=\frac{g(p/X)}{\sum_q g(q/X)},\qquad
+ A=\sum_p w_p\log p,\quad t=A/L,\quad b_1=t,\quad b_p=w_p .
+\]
+The sums use primes, allowing the deletion of any $O(L)$ of them.
+Set other entries of $b$ to zero and $B=bb^{\mathsf T}$.
+By the prime number theorem and partial summation,
+\begin{align}
+ \sum_p g(p/X)&\sim M,\qquad A\sim2\ell,\qquad
+ M\sum_p w_p^2=\int_0^{z_k}g(u)^2\,du+o(1),\label{moments}\\
+ \frac1X\sum_p p w_p&=\int_0^{z_k}R(u)\,du+o(1),\qquad
+ \frac1X\sum_{p,q}\min(p,q) w_p w_q=\int_0^{z_k}R(u)^2\,du+o(1).
+ \label{tails}
+\end{align}
+Indeed $M^{-1}\sum_{p\le z_k X}\delta_{p/X}$, with $\delta_y$ here denoting
+point mass, tends to Lebesgue measure on $[0,z_k]$. Removing $O(L)$ primes
+costs $o(1)$ in this measure. For $A$, use the corresponding prime number
+theorem with weights $\log p$, or first restrict to $p/X$ away from zero.
+The two tail formulas follow from
+$\min(u,v)=\int_0^\infty{\bf1}_{s<u}{\bf1}_{s<v}\,ds$.
+All these limits are uniform in $k$. In fact the densities are uniformly
+bounded, supported in a common compact interval, and uniformly Lipschitz
+by the equation for $R''$. Uniformity follows by approximation on a fixed
+finite mesh.
+
+There are no edges between distinct primes in $c_{mn}$. The center of the
+star contributes $2t A-Lt^2=A^2/L$ to $N(B)$. Thus
+\begin{align*}
+ N(B)&=\frac{\ell^2}{L}\left(4-2\int_0^{z_k}g^2\,du+o(1)\right),\\
+ T_k(B)&=X\left(\int_0^{z_k}V_k(R)\,du+o(1)\right).
+\end{align*}
+The center terms in the second formula are $O(tX+t^2)=o(X)$.
+Since $c\int V_k(R)=2$ and $2\int g^2=2$, the quotient is
+$(C(k)+o(1))b_L$. This proves attainment in Theorem~\ref{main}.
+
+\panel{\lead{Proof of Theorem~\ref{radial}}
+Take $k=\kappa(f)$ and delete the inadmissible primes using Lemma~\ref{bad}.
+The regularization losses in \eqref{full} are $4\ell\tr B=O(\ell^3/L^2)$
+and $L^{-4}\sum B_{mn}=O(L^{-4})$, both $o(\ell^2/L)$.
+The lower bound now follows from \eqref{full}. The coefficient is strictly
+increasing by the integral for $I_k$, with $I_0=2\sqrt{2}/3$ and $I_1=\pi/4$.
+\hfill$\square$}
+
+\newpage
+\section{Uniform upper bound for arbitrary matrix weights}\label{upper}
+We prove the other half of Theorem~\ref{main}. Represent $B_{mn}=\ip{v_m}{v_n}$
+by real vectors with all pairwise inner products nonnegative. Put
+$Q=L^{7/2}$ and $Y_0=L^{15/8}$. All estimates below are independent of
+the support and the dimension of this representation.
+
+\subsection*{Separating the large primes}
+View $m\to n=mp^j$ as a directed edge. For $n>Q$ its coefficient
+$c_{mn}$ is at most $\log n$. Hence such edges, counted in both directions,
+contribute at most
+\[
+ 2(\log Q)T_k(B)/Q=o(b_L)T_k(B).
+\]
+Among edges ending at $n\le Q$, those with $p\le Y_0$ or $j\ge2$ have
+outdegree at most $(Y_0+\sqrt Q)\log_2 Q$ and indegree at most $\log_2 Q$,
+where $\log_2$ denotes the binary logarithm. Indeed $j\ge2$ implies
+$p\le\sqrt Q$, and the number of prime powers dividing $n$ is
+$\sum_p v_p(n)$. By Cauchy--Schwarz over these edges, bounding inner
+products by products of norms, their total contribution is at most
+\[
+ 2\log Q\,\sqrt{Y_0+\sqrt Q}\,(\log_2 Q)\,\tr B=o(L)\tr B .
+\]
+Absorb this last error by writing $L_*=L-o(L)>0$ for the remaining
+coefficient of the trace.
+
+Every remaining edge is $m\to mp$, $p>Y_0$. Since $Y_0^2>Q$,
+each center $m$ is smaller than $Y_0$, each leaf has a unique center,
+and $p\nmid m$. The stars have disjoint vertex sets. On a star let $v=v_m$
+and $y_p=v_{mp}$. Completing the square gives
+\begin{equation}\label{stars}
+ 2\ip{v}{\sum_p(\log p)y_p}-L_*\left(\norm v^2+\sum_p\norm{y_p}^2\right)
+ \le \frac1{L_*}\norm{\sum_p(\log p)y_p}^2-L_*\sum_p\norm{y_p}^2 .
+\end{equation}
+Terms in the square with $\max(p,q)>L^2$ cost at most
+\[
+ \frac{2(\log Q)^2}{L_* L^2}\sum_{p,q}p\ip{y_p}{y_q}.
+\]
+Summed over stars this is $o(b_L)T_k(B)$, by disjointness and
+$m\ge1$. Drop the negative squares of the removed leaves as well.
+
+\subsection*{What remains on a single star}
+We now have $\log p\le2\ell$. By nonnegativity the remaining expression
+in \eqref{stars} is at most
+\[
+ D=\frac{4\ell^2}{L_*}\norm{\sum_p y_p}^2-L_*\sum_p\norm{y_p}^2 .
+\]
+Write $U=\sum_{p,q}(p+q-k\min(p,q))\ip{y_p}{y_q}$. Since the actual leaf
+indices are $mp$, the sum of $U$ over all stars is at most $T_k(B)$.
+We next show $D\le(C(k)+o(1))b_L U$ with a uniform error.
+
+\newpage
+\section{From a discrete star to a continuous path}\label{limit}
+We can assume $D>0$ and rescale the vectors on the star so that
+$e=\sum_p y_p$ has norm one. This implies
+$\sum_p\norm{y_p}^2\le4\ell^2/L_*^2=O(1/M)$.
+Extend $y_p$ by zero to all primes, including all primes missing from the star.
+Use $X,M$ from Section~\ref{lower} and put
+\[
+ Y_{\rm step}(u)=\sum_{p>uX}y_p,\qquad
+ F(y)=2\ip{y}{e}-k\norm{y}^2 .
+\]
+Every partial tail $y$ satisfies $\ip{y}{e}\ge\norm y^2$, since its inner
+product with the complementary sum is nonnegative. Consequently
+$F(Y_{\rm step}(u))\ge0$ and $\norm{Y_{\rm step}(u)}\le1$. The layer
+integral for the minimum gives the exact formula
+\begin{equation}\label{cost}
+ U/X=\int_0^\infty F(Y_{\rm step}(u))\,du .
+\end{equation}
+
+List all primes as $p_1<p_2<\cdots$. Define a continuous path $Y$ by
+linear interpolation of $Y(j/M)=\sum_{i>j}y_{p_i}$ for $j\ge0$.
+Then $Y(0)=e$, $\norm Y\le1$, and
+\[
+ \int_0^\infty \norm{Y'}^2\,du=M\sum_p\norm{y_p}^2=O(1).
+\]
+For bounded $u\ge0$ the prime number theorem gives
+$\pi(uX)/M=u+o(1)$ uniformly, by monotonicity and a finite mesh.
+Since $Y_{\rm step}(u)=Y(\pi(uX)/M)$, Cauchy--Schwarz gives
+\[
+ \sup_{0\le u\le z_k}\norm{Y_{\rm step}(u)-Y(u)}=o(1).
+\]
+This argument is uniform in the star, since $z_k$ stays bounded and
+the derivative estimate has an absolute constant.
+
+Apply Lemma~\ref{vari}. In the potential integral replace $Y$ by $Y_{\rm step}$
+at cost $o(1)$, using the uniform Lipschitz bound for $F$ on the unit ball.
+Extend both nonnegative integrals to infinity and use \eqref{cost} to get
+\[
+ 4\le 2M\sum_p\norm{y_p}^2+C(k)U/X+o(1).
+\]
+The error is uniform. Moreover $U/X$ is bounded below by a positive
+absolute constant. Indeed $\norm{Y(u)-e}=O(\sqrt u)$, so on a fixed
+short interval at zero, $F(Y_{\rm step})\ge1/2$ for large $L$, as
+$F(e)=2-k\ge1$. Thus $o(1)$ can be absorbed into the coefficient of $U/X$.
+
+Multiplication by $\ell^2/L$ now gives
+$D\le(C(k)+o(1))b_L U$, using $L_*/L\to1$, $2M=L^2/\ell^2$, and
+$\ell^2/(LX)=b_L$. Summing and restoring the discarded error terms from
+Section~\ref{upper} proves the upper bound of Theorem~\ref{main}.
+\hfill$\square$
+\newpage
+\section{From the exact radial cost to logarithmic means}\label{quantile}
+Let $g$ be a continuous probability density on $[0,z]$, with $z$ fixed,
+and set $J=\int_0^z g^2<2$. Use the weights of Section~\ref{lower} with
+this density and inadmissible primes deleted. Put $W=\sum b_m=1+t$,
+and let $N$ have probabilities $b_m/W$. Let $I$ be a uniform root index
+independent of $N$. A prime on a random variable denotes an independent
+copy. For this rank-one test, the middle expression of \eqref{full} is
+\begin{equation}\label{exact}
+ \sum_{m,n} b_m b_n A_{mn}
+   =\frac{dW^2}{2}\,\mathbb E|N x_I-N' x_{I'}|.
+\end{equation}
+For a fixed $r\ge1$ let $Y=x_I/M_r$. Then $\mathbb E|Y|^r=1$.
+The prime number theorem gives convergence of $N/X$ to a variable $U$
+of density $g$, with $X=L^2/\ell$ as in Section~\ref{lower}. This replacement
+costs $o(1)$ in $\mathbb E|(N/X)Y-(N'/X)Y'|$, uniformly over $f$.
+Indeed, the distributions have uniformly bounded supports, so a quantile
+coupling gives $\mathbb E|N/X-U|=o(1)$ by dominated convergence. Take it
+independent of $Y$ and use $\mathbb E|Y|\le1$. The deleted primes cost
+$o(1)$ uniformly by Lemma~\ref{bad}.
+
+By \eqref{moments}, \eqref{full} and \eqref{exact}, with $W=1+o(1)$,
+\begin{equation}\label{limitineq}
+ \frac{dM_r}{2}\left(\mathbb E|UY-U'Y'|+o(1)\right)
+ \ge (4-2J-o(1))b_L .
+\end{equation}
+This retains the interaction of different radii at different primes.
+
+\subsection*{The first bound of Theorem~\ref{means}}
+If $Q_Z$ is the quantile function of a real variable $Z$, integrating over
+two independent uniform ranks gives, for $1/r+1/q=1$,
+\[
+ \mathbb E|Z-Z'|=2\int_0^1(2u-1)Q_Z(u)\,du
+ \le 2(q+1)^{-1/q}(\mathbb E|Z|^r)^{1/r}.
+\]
+Use $Z=UY$ and the probability density
+\[
+ z=\frac{2(r+1)}{2r+1},\qquad
+ g(u)=\frac{r+1}{rz}\left(1-(u/z)^r\right)\qquad (0\le u\le z).
+\]
+Direct integration gives $J=2(r+1)/((2r+1)z)=1$ and
+$\mathbb E U^r=z^r/(2r+1)$. Substitution into \eqref{limitineq} gives
+$dM_r\ge (2(q+1)^{1/q}(2r+1)^{1/r}/z-o(1))b_L$.
+At $r=1$ the same proof with the supremum norm for $2u-1$ recovers
+$dM_1\ge(9/2-o(1))b_L$.
+
+\newpage
+\section{A sharp inequality for random scales}\label{coslemma}
+Write $\omega=\pi/2$. Let $U,V$ be independent with common density
+$f_0(u)=\omega\cos(\omega u)$ on $[0,1]$. Put
+\[
+ B(a)=\mathbb E\max(aU,V),\qquad B_0=B(0)=1-2/\pi,\quad B_1=B(1)=1/2 .
+\]
+Indeed the distribution function is $\sin(\omega u)$, and
+$B_1=\int_0^1(1-\sin^2(\omega u))\,du$. By symmetry $B'(1)=B_1/2=1/4$.
+\begin{lemma}\label{tangent}
+For all $a\ge0$,
+\[
+ B(a)\le B_0+(B_1-B_0)a^{r_0},\qquad
+ r_0=\frac{B'(1)}{B_1-B_0}=\frac{\pi}{8-2\pi}.
+\]
+\end{lemma}
+\begin{proof}
+Put $\phi(s)=\mathbb E(s-V)_+$. Integration of the distribution function gives
+\[
+ \phi(s)=
+ \begin{cases}
+ (1-\cos(\omega s))/\omega,&0\le s\le1,\\
+ s-B_0,&s\ge1 .
+ \end{cases}
+\]
+Its logarithmic derivative with respect to $\log s$ is
+$D(s)=s\phi'(s)/\phi(s)$. For $s\le1$ it equals
+$\omega s\cot(\omega s/2)$, and for $s\ge1$ it is $s/(s-B_0)$.
+These agree at one and both are decreasing. For the first expression
+this follows from $\sin t<t$ for $t>0$ in the indicated range.
+
+Write $H(a)=B(a)-B_0=\int_0^1\phi(au)f_0(u)\,du$. Differentiating and
+changing variables shows that $aH'(a)/H(a)$ is the average of $D(s)$
+under density proportional to $\phi(s)f_0(s/a)$ on $0<s<a$.
+For $b>a$, the ratio $f_0(s/b)/f_0(s/a)$ is increasing there.
+Its logarithmic derivative is
+\[
+ \frac{\omega}{a}\tan(\omega s/a)-\frac{\omega}{b}\tan(\omega s/b)>0.
+\]
+Weighting by an increasing function decreases the mean of a decreasing
+function, by integrating the product of their differences at two independent
+points. The extra interval $(a,b)$ can only decrease the mean further.
+Thus $aH'(a)/H(a)$ is decreasing. The function $t\mapsto\log H(e^t)$
+is concave, and its tangent at $t=0$ gives the result for $a>0$.
+At zero use continuity.
+\end{proof}
+The order $r_0$ is determined by the tangent at $a=1$ and the exact
+value at $a=0$. The next page shows how the tangent inequality controls
+the whole distribution of the log radii.
+
+\newpage
+\section{The endpoint coefficient and its range}\label{cosproof}
+\begin{proposition}\label{random}
+Suppose $Y,Y'$ are independent copies of a real random variable,
+independent of $U,V$ from Section~\ref{coslemma}, and
+$\mathbb E|Y|^{r_0}\le1$. Then $\mathbb E|UY-VY'|\le1/2$.
+\end{proposition}
+\begin{proof}
+Write $Z=UY$ and $Z'=VY'$. For real numbers $v,w$,
+\[
+ |v-w|=\max(|v|,|w|)-\operatorname{sgn}(v)\operatorname{sgn}(w)
+           \min(|v|,|w|).
+\]
+The expectation of the subtracted term is
+$\int_0^\infty(\mathbb E[\operatorname{sgn}(Z){\bf1}_{|Z|>s}])^2\,ds\ge0$.
+If $F$ is the distribution function of $|Z|$ and $F_0$ that of $U$, then
+\begin{align*}
+ \mathbb E\max(|Z|,|Z'|)&=\int_0^\infty(1-F^2)\,ds\\
+ &\le 2\int_0^\infty(1-FF_0)\,ds-\int_0^\infty(1-F_0^2)\,ds\\
+ &=2\mathbb E B(|Y|)-B_1\le B_1.
+\end{align*}
+The inequality discards $\int(F-F_0)^2$. The last step uses Lemma~\ref{tangent}.
+\end{proof}
+
+\lead{Proof of the second bound in Theorem~\ref{means}}
+In \eqref{limitineq} use $r=r_0$, $z=\pi^2/8$ and the density of $zU$.
+Its squared integral is $\omega^2/(2z)=1$. Proposition~\ref{random}
+bounds the mean difference by $z/2$, so $dM_{r_0}\ge(8/z-o(1))b_L$.
+Monotonicity of power means proves the claim for every $r\ge r_0$.
+\hfill$\square$
+
+\subsection*{Why the threshold is exact for this comparison}
+Equality in Proposition~\ref{random} holds for equiprobable signs.
+For $1\le r<r_0$, take $Y=0$ with probability $\epsilon$ and otherwise
+give it equiprobable signs and modulus $(1-\epsilon)^{-1/r}$.
+Then $\mathbb E|Y|^r=1$ and
+\[
+ \mathbb E|UY-VY'|
+ =(1-\epsilon)^{2-1/r}B_1
+   +2\epsilon(1-\epsilon)^{1-1/r}B_0 .
+\]
+Its derivative at zero is $(1/r-1/r_0)/2>0$. Thus the constant $1/2$
+fails for this comparison at every smaller exponent.
+
+In fact for these abstract symmetric profiles of nonzero mass $k=1-\epsilon$,
+the radial bound \eqref{radloss} is exact, since magnitudes within each
+sign agree. The sharp model coefficient for $dM_r$ is then
+$2k^{1/r-1}C(k)$. At $k=1$ it equals $64/\pi^2$, and its logarithmic
+derivative there is $1/r-1/r_0$, using $C'(1)/C(1)=3-8/\pi$.
+This is an obstruction for the model. It asserts no realization of these
+profiles by algebraic units.
+\newpage
+\section{Keeping the prime discriminants}\label{gain}
+The trace cost $L\tr B$ in Theorem~\ref{main} used $\delta_m\ge0$ only.
+The next estimate retains the variation of $\delta_p$ as the prime changes.
+Matveev's related discriminant refinement, summarized by Smyth
+\cite[\S9]{Smyth}, motivates a comparison with the discriminant of $F_1$.
+
+For $X>1$ let $\calP_X$ consist of admissible primes in $[X,2X]$.
+Assume $q_X=|\calP_X|>0$. Define
+\[
+ D_p=4\ell+\max(0,L-\delta_p),\qquad
+ J_X=\left(\sum_{p\in\calP_X}\frac1{D_p}\right)^{-1},
+ \qquad \mathcal H_X=q_X J_X .
+\]
+Here $\mathcal H_X$ is the harmonic mean of the $D_p$. Use the positive
+weights $w_p=J_X/D_p$, their mean $\bar p=\sum_p p w_p$, and
+$t=(\log X)/(L+4\ell)$.
+\begin{proposition}\label{finite}
+For sufficiently large $d$, with this notation,
+\begin{equation}\label{criteria}
+ h\ge
+ \frac{(\log X)^2/(L+4\ell)-J_X-L^{-4}(1+t)^2}
+      {2(1+t)(t+\bar p)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $B=bb^{\mathsf T}$ in \eqref{full}, supported on $b_1=t$ and
+$b_p=w_p$. The edges out of $1$ contribute at least $2t\log X$.
+The diagonal loss at $1$ is at most $(L+4\ell)t^2$, and at the primes it
+is at most $\sum D_p w_p^2=J_X$. Drop the remaining nonnegative terms.
+Use $T_{\kappa(f)}(B)\le T_0(B)=2(1+t)(t+\bar p)$ and the chosen $t$ to obtain \eqref{criteria}.
+\end{proof}
+
+\begin{corollary}\label{power}
+Fix $1<a<2$ and $0<\varepsilon<a$. Put $X=L^a/\ell$.
+Along any sequence with $\mathcal H_X\le(a-\varepsilon)L^{a-1}$,
+\[
+ h\ge\left(\frac{a\varepsilon}4-o(1)\right)\frac{\ell^3}{L^{1+a}} .
+\]
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{bad} and the prime number theorem,
+$q_X\sim L^a/(a\ell^2)$. Thus $J_X\le(a(a-\varepsilon)+o(1))\ell^2/L$,
+whereas $(\log X)^2/(L+4\ell)\sim a^2\ell^2/L$.
+Use $\bar p\le2X$ and $t=o(1)$ in \eqref{criteria}.
+\end{proof}
+
+\panel{\lead{A concrete target}
+At $X=L^{3/2}/\ell$, the hypothesis $\mathcal H_X\le\sqrt L$ would give
+$\displaystyle h\ge(3/16-o(1))\,\ell^3/L^{5/2}$.
+Conversely, $h=o(\ell^3/L^{5/2})$ forces
+$\mathcal H_X\ge(3/2-o(1))\sqrt L$.
+The hypothesis has not been established uniformly.}
+
+For example, if a proportion at least $\theta>0$ of the admissible primes
+satisfy $\delta_p\ge L-(\theta/2)\sqrt L$, their contribution alone gives
+$\mathcal H_X\le \sqrt L/2+4\ell/\theta$. This suffices in the displayed
+case, without a lower bound of comparable size for $\delta_1$.
+
+\newpage
+\section{Necessary conditions close to the classical coefficient}\label{near}
+Suppose there is a sequence with $d\to\infty$ and
+$h=(9/4+o(1))b_L$. Theorem~\ref{radial} forces $k=\kappa(f)\to0$.
+For any $\tau>0$, let $n_+$ and $n_-$ count the indices with
+$x_i>\tau h/d$ and $x_i<-\tau h/d$, respectively. Then
+\[
+ k\ge \frac{\tau(n_+^2+n_-^2)}{d^2}
+   \ge \frac{\tau(n_++n_-)^2}{2d^2}.
+\]
+Taking $\tau=k^{1/3}$ shows that a set of $o(d)$ indices carries all
+but $o(h)$ of $\sum_i |x_i|=2h$. Thus near equality requires concentration
+of the radial displacement, even though every root approaches the unit circle.
+
+For another necessary condition, take the $k=0$ weights of
+Section~\ref{lower}, deleting inadmissible primes. In \eqref{full} use
+$hT_{\kappa(f)}(B)\le hT_0(B)$. The asymptotics in that section imply
+that the sum of the last three terms is $o(\ell^2/L)$, hence
+\begin{align*}
+ &\delta_1=o(L),\qquad \sum_p w_p^2\delta_p=o(\ell^2/L),
+    \qquad \sum_p w_p(R_{1p}-\log p)=o(\ell),\\
+ &\sum_{p\ne q}w_p w_q R_{pq}=o(\ell^2/L),\qquad
+ b^{\mathsf T}G b=o(\ell^2/L).
+\end{align*}
+Here $t\sim 2\ell/L$ and all individual contributions in \eqref{full}
+are nonnegative after the explicit costs. On any fixed subinterval
+$[aX,bX]$ with $0<a<b<4/3$ and $X=L^2/\ell$, the retained primes have
+$w_p\asymp1/M$. Thus the ordinary average of $\delta_p$ on those primes
+is $o(L)$. These conclusions do not imply that such a sequence exists.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Dob} E. Dobrowolski, \emph{On a question of Lehmer and the number of
+irreducible factors of a polynomial}, Acta Arith. \textbf{34} (1979), 391--401.
+\bibitem{Lou} R. Louboutin, \emph{Sur la mesure de Mahler d'un nombre
+alg\'ebrique}, C. R. Acad. Sci. Paris S\'er. I \textbf{296} (1983), 707--708.
+\bibitem{Vou} P. M. Voutier, \emph{An effective lower bound for the height
+of algebraic numbers}, Acta Arith. \textbf{74} (1996), 81--95.
+\href{https://arxiv.org/abs/1211.3110}{arXiv:1211.3110}.
+\bibitem{Dub} A. Dubickas, \emph{The mean values of logarithms of algebraic
+integers}, J. Th\'eor. Nombres Bordeaux \textbf{10} (1998), 301--313.
+\href{https://doi.org/10.5802/jtnb.230}{doi:10.5802/jtnb.230}.
+\bibitem{BD} V. Bentkus and A. Dubickas, \emph{Some isoperimetric inequalities
+and their application to problems on polynomials}, Anal. Math. \textbf{29} (2003),
+259--279. \href{https://doi.org/10.1023/B:ANAM.0000005369.36336.8e}{doi:10.1023/B:ANAM.0000005369.36336.8e}.
+\bibitem{Dim} V. Dimitrov, \emph{The Schinzel--Zassenhaus conjecture},
+\href{https://annals.math.princeton.edu/articles/22975}{Annals of Mathematics, accepted manuscript}.
+\bibitem{Smyth} C. Smyth, \emph{The Mahler measure of algebraic numbers.
+A survey}, in \emph{Number Theory and Polynomials}, LMS Lecture Note Series
+\textbf{352} (2008), 322--349. \href{https://arxiv.org/abs/math/0701397}{Preprint}.
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{11 December 2026 preprint}, introduction and two-error comparison.
+\bibitem{Adel} OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations},
+\href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{11 December 2026 preprint}, Section 1.
+\end{thebibliography}
+\endgroup
+\end{document}
