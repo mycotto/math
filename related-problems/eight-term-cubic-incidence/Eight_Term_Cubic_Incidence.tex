@@ -1,0 +1,872 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[expansion=false,protrusion=false]{microtype}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{RGB}{28,45,75}
+\definecolor{accent}{RGB}{10,97,105}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={A Two-Term Height Asymptotic for an Eight-Term Cubic Incidence Hypersurface},pdfauthor={Ma Yicen}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}\textsc{Arithmetic geometry}}
+\rhead{\small\color{accent}Eight-term cubic incidence}
+\cfoot{\small\thepage}
+\setlength{\parskip}{2.3pt}
+\setlength{\parindent}{1.12em}
+\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\scrU}{\mathcal U}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\by}{\mathbf y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\J}{\mathfrak J}
+\newcommand{\Maj}{\mathfrak M}
+\newcommand{\Min}{\mathfrak m}
+\newcommand{\dd}{\,d}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sbr}{\operatorname{Q}}
+\newcommand{\asbr}{\widetilde{\operatorname{Q}}}
+\newcommand{\cyc}{\operatorname{Cyc}}
+\newcommand{\tr}[3]{\langle #1,#2,#3\rangle}
+\newcommand{\av}{\mathop{\mathbb E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Zp}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\CS}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\propn}{\mathrm{prop}}
+\newcommand{\full}{\mathrm{full}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eB}{\mathcal E}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bN}{\mathcal N}
+\newcommand{\val}{\mathcal P}
+\newcommand{\hs}{\mathrm F}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\er}{\operatorname{err}}
+\newcommand{\bg}{\mathsf C}
+\newcommand{\rkcost}{\mathfrak c}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\bz}{\mathbf z}
+\newcommand{\LL}{\log(2Y)}
+\newcommand{\Rbox}{R_n}
+\newcommand{\hhat}{\widehat}
+\newcommand{\tE}{\mathcal E}
+\newcommand{\vp}{\varphi}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\textbf{ARITHMETIC GEOMETRY}\hfill 16 DECEMBER 2026}\par
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\vspace{5pt}
+
+
+
+
+
+\noindent{\LARGE\bfseries\color{ink}A Two-Term Height Asymptotic for an Eight-Term Cubic Incidence Hypersurface\par}
+\vspace{6pt}
+\noindent{\large Rational points on biprojective hypersurfaces of bidegree $(1,3)$\par}
+\vspace{7pt}
+\noindent{\small Ma Yicen}
+\vspace{6pt}
+
+\begin{abstract}
+We count rational points with nonzero coordinates on the hypersurface
+$\sum_{i=1}^{8}c_i x_i y_i^3=0$ in $\PP^7\times\PP^7$, where the $c_i$
+are fixed nonzero rational numbers. For the sup-norm anticanonical
+height we obtain a leading term $cB\log B$, a secondary term $c'B$,
+and an error $O_{\mathbf c,\eps}(B(\log B)^{-3/4+1/\pi+\eps})$.
+The leading constant is Peyre's; the secondary constant is expressed
+in terms of the limits of the box counts at the two ends of the height
+range. The proof combines Boklan's eighth moment bound with Salberger's
+uniform estimate for rational points on diagonal cubic surfaces.
+A comparison using dilated Fej\'er kernels extends the fourth moment
+bound to longer sums. The coefficient-dependent error is then summed
+across the sharp height boundary without an additional logarithmic loss.
+\end{abstract}
+
+\section{Statements and scope}\label{start}
+
+For notation, define for $n\ge 4$
+\[
+ V_n:\ \sum_{i=1}^n x_i y_i^3=0
+     \ \subset\PP^{n-1}\times\PP^{n-1},\qquad
+ U_n=V_n\cap\{x_i y_i\ne0\text{ for all }i\}.
+\]
+For rational points choose separately primitive integral
+representatives. Write $\norm{\cdot}$ for the sup norm, and set
+\[
+ a=n-1,\qquad b=n-3,\qquad
+ H_n=\norm{\bx}^{a}\norm{\by}^{b},\qquad
+ N_n(B)=\#\{P\in U_n(\Q):H_n(P)\le B\}.
+\]
+Use $e(t)=\exp(2\pi it)$ and probability measure on
+$\T=\R/\Z$. For $n=6,8$ put
+\begin{equation}\label{constant}
+ \J_n=\int_\R\left|\int_{[-1,1]^2} e(txy^3)\dd x\dd y\right|^n\dd t,
+ \qquad c_n=\frac{\J_n}{4\zeta(n-1)\zeta(n)} .
+\end{equation}
+
+\begin{theorem}[Eight terms]\label{eight}
+For some real $c'_8$, with $\eta_8=3/4-1/\pi$,
+\begin{equation}\label{eqeight}
+ \boxed{\displaystyle
+ N_8(B)=c_8B\log B+c'_8 B+
+     O_\eps\big(B(\log B)^{-\eta_8+\eps}\big).}
+\end{equation}
+The constant $c_8$ is Peyre's constant for the indicated metric.
+An expression for $c'_8$ is given in \eqref{second}.
+\end{theorem}
+
+Theorem~\ref{eight} uses published classical estimates.
+It requires neither a conjectural sixth moment nor a weak
+Manin hypothesis. The logarithmic saving permits every
+exponent strictly below $\eta_8=0.431690\ldots$. The small coefficient
+range matters for the secondary term, even when a leading term is
+the main objective.
+
+Theorem~\ref{eight} treats the normalization $c_i=1$. Section~\ref{fixed}
+gives the result with arbitrary fixed nonzero rational coefficients and the
+same height in the original coordinates. Rescaling the $x_i$ identifies
+these varieties over $\Q$, but generally changes the height.
+
+\paragraph{Relation to previous work.}
+Le Boudec~\cite{LB} studies the same diagonal family in small
+dimension and obtains the order of growth in the quadric threefold case.
+The general large-variable settings of Schindler~\cite{Schindler}
+and Zhao~\cite{Zhao} address Manin--Peyre asymptotics for
+biprojective or multiprojective hypersurfaces. Blomer and
+Br\"udern~\cite{BB} develop hyperbola summation for multiprojective
+counts, and Browning and Verzobio~\cite{BV} treat upper bounds in
+small dimensions. Here the count keeps the sharp height boundary and
+uses the diagonal cubic structure to obtain a second term at eight
+summands. We make no priority claim.
+
+\section{Cubic sums and rational approximation}\label{boxsetup}
+
+Take real $X,Y\ge1$, and write
+\[
+ M=XY^3,\quad L=\log(2Y),\quad
+ f(\alpha)=\sum_{0<|y|\le Y} e(\alpha y^3),\qquad
+ S_X(\alpha)=\sum_{1\le x\le X} f(x\alpha).
+\]
+Both sums are real. For even $n$, orthogonality gives the box
+count with nonzero coordinates before primitivity,
+\begin{equation}\label{raw}
+ R_n(X,Y)=\int_{\T}|2S_X|^n .
+\end{equation}
+In the analytic estimates $X\le 2Y^5$ unless indicated otherwise.
+Let $\Maj(X,Q)$ be the union of $|q\alpha-h|\le Q/M$ around
+reduced fractions $h/q$ modulo one, $q\le Q$. Write $\Min(X,Q)$
+for the complement and take
+\[
+       \kappa=1/10,\qquad \nu=1/1000,\qquad Q=Y^\kappa .
+\]
+Define for $n=6,8$
+\begin{equation}\label{error}
+ E_n(X,Y)=\frac{1}{X^aY^b}\int_{\Min(X,Q)}|2S_X|^n .
+\end{equation}
+Letters $c,\delta$ used as unspecified positive savings may
+decrease from line to line.
+
+\subsection{The main term for a fixed coefficient cutoff}
+
+Put
+\[
+ v(t)=\int_{-1}^{1}e(tz^3)\dd z,\qquad
+ s(q,h)=q^{-1}\sum_{r\bmod q}e(hr^3/q),\qquad
+ K_n=\J_n\,\frac{\zeta(n-3)}{\zeta(n)} .
+\]
+Allow unreduced arguments in $s$. The function needed for the
+short end of the height sum is
+\begin{equation}\label{C}
+ C_n(X)=\sum_{q\ge1}\ \sum_{h\bmod q}^{*}\int_\R
+   \left|\sum_{0<|x|\le X}s(q,hx)v(tx)\right|^n\dd t ,
+\end{equation}
+where the star denotes reduced classes. Set $C_n(X)=0$ for
+$0\le X<1$.
+
+\begin{lemma}\label{maj}
+For any fixed $0<\gamma\le\kappa$, some $\delta>0$, and all $X\ge1$,
+\begin{align}
+ \int_{\Maj(X,Y^\gamma)}|2S_X|^n
+   &=Y^b C_n(X)+O(X^a Y^{b-\delta}),\label{arc}\\
+ C_n(X)&=K_n X^a+O(X^{a-\delta}).\label{Casy}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $e=3m+j$ with $0\le j\le2$ put $w(p^e)=p^{-m-j/2}$
+and extend multiplicatively. For $(h,q)=1$ we use
+\begin{equation}\label{complete}
+ |s(q,hx)|\ll 2^{\omega(q)} w(q)(q,x)^{1/2},
+ \qquad \sum_{q\ge1}q^{3/2+\eps}w(q)^6<\infty ,
+\end{equation}
+where $\omega(q)$ counts distinct prime factors and $\eps$
+is sufficiently small. At a prime other than three the unit
+coefficient estimate at exponent one follows by cubic characters
+and the Gauss sum bound. For exponent at least two, translation
+by $p^{e-1}$ cancels units, leaving $p^{-1}$ at $e=2$ and
+$p^{-1}s(p^{e-3},h)$ for $e\ge3$. At three use translation by
+$3^{e-2}$ for $e\ge3$ and an absolute constant for the two
+initial levels. Dividing out $(q,x)$ costs at most its square
+root. The Euler factors of the series differ from one by
+$O(p^{-3/2+3\eps})$.
+
+Put $Q_0=Y^\gamma$, $u=M(\alpha-h/q)$, and let
+\[
+ A_X(q,h,u)=X^{-1}\sum_{0<|x|\le X}s(q,hx)v(ux/X).
+\]
+Splitting into residue classes, the integral approximation
+error for each $x$ is $O(q(1+|u|))$. Thus
+$2S_X=XY A_X+O(XQ_0^2)$. The arcs are disjoint for large $Y$
+and have total measure $O(Q_0^2/M)$, so replacing the sum in
+the normalized integral costs $O(Q_0^4/Y)$. Also
+\[
+ |A_X(q,h,u)|\ll_\eps q^\eps w(q)(1+|u|)^{-1/3}.
+\]
+Indeed $|v(t)|\ll (1+|t|)^{-1/3}$ by splitting at
+$|t|^{-1/3}$ and integrating by parts. Majorize $(q,x)^{1/2}$
+by $\sum_{d\mid(q,x)}\sqrt d$ and sum this decreasing bound
+over positive multiples of $d$, at cost
+$O((X/d)(1+|u|)^{-1/3})$. The divisor estimate yields the claim.
+Consequently extending the $q,u$ sum from $q\le Q_0$,
+$|u|\le Q_0/q$ to the full range costs $O(Q_0^{-1/4})$
+by \eqref{complete}, splitting at $q=\sqrt{Q_0}$.
+The result of this extension is $X^{-a}C_n(X)$ on changing
+$u$ to $Xt$. This proves \eqref{arc}.
+
+To compute the limit, a second residue-class sum gives
+\[
+ A_X(q,h,u)= b(q)\int_{-1}^1 v(uz)\dd z+O(q(1+|u|)/X),
+ \quad b(q)=q^{-1}\#\{r\bmod q:q\mid r^3\}.
+\]
+First truncate $q,|u|\le X^{1/100}$. The tails for both
+integrands are $O(X^{-1/200})$ by the same estimates and
+the error on the retained region is $O(X^{5/100-1})$.
+Since $b(p^e)=p^{-\lceil e/3\rceil}$, the arithmetic multiplier is
+\[
+ \prod_p\left(1+\sum_{m\ge1}(p^{3m}-p^{3m-3})p^{-nm}\right)
+     =\prod_p\frac{1-p^{-n}}{1-p^{3-n}}.
+\]
+This proves \eqref{Casy}, including absolute convergence.
+\end{proof}
+
+\subsection{The two classical endpoint estimates}
+
+\begin{lemma}\label{single}
+For any fixed $\eps>0$ and $A=1/\pi+\eps$ one has
+\begin{align}
+ \int_{\Min(1,Y^\nu)} |f|^8&\ll_\eps Y^5 L^{-3+\eps},\label{bok}\\
+ \int_{\Min(1,Y^\nu)\cap\{|f|>C_\eps Y^{3/4}L^A\}}
+                         |f|^6&\ll_\eps Y^{3-c}.\label{vaugh}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $P=\lfloor Y\rfloor$ and take the wider arcs
+$\mathcal W$ defined using $P^3$ as the cubic scale,
+so the condition is $q\le P^{3/4}$ and
+$|q\alpha-h|\le P^{-9/4}$. On their complement Vaughan's bound,
+as stated in \cite[Lemma F]{Boklan}, is
+\[
+ \left|\sum_{1\le y\le P}e(\alpha y^3)\right|
+             \ll_\eps P^{3/4}(\log P)^{1/\pi+\eps}.
+\]
+With all eight sums equal, the theorem of \cite{Boklan} gives
+the eighth moment bound \eqref{bok} on this complement.
+Reflection changes only an absolute factor. The set of
+\eqref{vaugh} lies in $\mathcal W$ if $C_\eps$ is large.
+
+On $\mathcal W$ write $u=Y^3(\alpha-h/q)$. Direct summation on
+residue classes gives
+\[
+ f(\alpha)=Y s(q,h)v(u)+O(q(1+|u|))=Y s(q,h)v(u)+O(Y^{3/4}).
+\]
+On $\mathcal W\cap\Min(1,Y^\nu)$ we have $q>Y^{\nu/2}$
+or $|u|>Y^{\nu/2}$. By \eqref{complete} the integral of the
+$n$th power of the absolute main term on these tails is
+$O(Y^{n-3-\nu/4})$, for $n=6,8$. For the sixth moment
+in \eqref{vaugh} the main term dominates half the absolute
+sum. For the eighth moment, integrating the error to the
+eighth power costs $O(Y^{6-3/2})$ since the measure of
+$\mathcal W$ is $O(Y^{-3/2})$. This proves both estimates.
+\end{proof}
+
+
+\section{Dilation estimates and a shorter sum}\label{dilation}
+
+All dilation indices in this section are positive integers.
+First,
+\begin{equation}\label{two}
+ \int_\T|S_X|^2\ll XY,\qquad
+ \int_\T|f|^4\ll_\eps Y^{2+\eps}.
+\end{equation}
+Indeed, in $xy^3=x'(y')^3$, a reduced ratio
+$|y|/|y'|=s/t$ gives $O(XY/\max(s,t)^4)$ choices.
+For the second assertion the nonzero differences $y^3-z^3$
+each have $O_\eps(Y^\eps)$ representations by factoring out
+$y-z$ and solving a quadratic. The zero difference has $O(Y)$.
+
+\begin{lemma}[Dilation variance]\label{variance}
+If $h$ has total variation at most $Y^{16}$ and $1\le Z\le2Y^5$,
+then
+\begin{equation}\label{var}
+ \int_\T\left|\sum_{l\le Z}\left(h(l\alpha)-\int_\T h\right)\right|^2
+     \ll_\eps ZY^\eps\int_\T|h|^2+Y^{-40}.
+\end{equation}
+Consequently
+\begin{equation}\label{four0}
+             \int_\T |S_X|^4\ll_\eps X^3Y^{2+\eps}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At nonzero frequencies $m$ of size at most $Y^{110}$ the
+coefficient on the left before squaring is
+$\sum_{l\mid m,\ l\le Z}\widehat h(m/l)$. Apply Cauchy--Schwarz,
+the divisor bound and Parseval. Higher frequencies have
+coefficient $O(Y^{16}Z^2/|m|)$ by variation and their total
+square is $O(Y^{-40})$. For \eqref{four0} use \eqref{two}
+below $|S_X|=XY^{1/2+\delta}$ with $\delta>0$ small.
+Above this level $|S_X|^2\le X\sum_{x\le X}|f(x\alpha)|^2$.
+The mean of $|f|^2$ is $O(Y)$, so we may subtract the mean
+in the sum at a cost of a factor two. Square and use \eqref{var}
+with $h=|f|^2$, then take the intermediate losses small enough.
+\end{proof}
+
+\begin{lemma}[Restricting large terms]\label{large}
+Let $R\ge Y^{1/2+\delta}$ for some fixed $\delta>0$, and
+suppose that
+\begin{equation}\label{tailinput}
+ \int_{\Min(1,Y^\nu)\cap\{|f|>R\}}|f|^6\ll Y^{3-\delta'}
+\end{equation}
+for some fixed $\delta'>0$. Then for some $c>0$,
+\begin{equation}\label{high6}
+ \int_{\Min(X,Q)\cap\{|S_X|>4XR\}}|S_X|^6
+      \ll X^5Y^{3-c}.
+\end{equation}
+In particular $R=C_\eps Y^{3/4}L^{1/\pi+\eps}$ is allowed.
+\end{lemma}
+\begin{proof}
+If $\alpha\in\Min(X,Q)$ there are $O(XY^{-\nu})$ indices
+$x\le X$ with $x\alpha\in\Maj(1,Y^\nu)$. We give the detail
+since a factor is needed even for the short coefficient ranges.
+Otherwise there are $\gg XY^{-2\nu}$ such indices with a
+common $q\le Y^\nu$ and $\|qx\alpha\|_{\T}\le E=Y^{-3+\nu}$,
+where $\|\cdot\|_\T$ is distance to the nearest integer.
+For $X\le Y^{6\nu}$ one such index already forces a global
+major arc, by taking denominator $qx$ and reducing.
+For larger $X$ two indices have a difference $1\le j\ll Y^{2\nu}$
+with $\xi=\|jq\alpha\|_{\T}\le2E$. If $\xi=0$ the conclusion
+is immediate. Otherwise in each class modulo $j$ the lifted
+progression has step $\pm\xi$. Counting visits within $E$
+of integers gives
+\[
+       XY^{-2\nu}\ll (X\xi+j)(1+E/\xi).
+\]
+The terms $X\xi,XE,j$ are negligible. Hence
+$\xi\ll Y^{-3+5\nu}/X$ and $jq\ll Y^{3\nu}$, again a
+contradiction.
+
+Split $f$ into its restriction to $\Maj(1,Y^\nu)$, its
+restriction to the set in \eqref{tailinput}, and a remainder
+bounded by $R$. On the set of \eqref{high6} one of the first
+two parts $g$ satisfies $|\sum_{x\le X}g(x\alpha)|\ge |S_X|/4$.
+When at most $D_0$ terms are active, this gives
+\[
+         |S_X|^3\ll D_0^2\sum_{x\le X}|g(x\alpha)|^3 .
+\]
+As $\int|g|^3\ll_\eps Y^{3/2+\eps}$ by \eqref{two}, one can
+subtract the mean inside the sum for $\eps<\delta$.
+Apply \eqref{var} to $|g|^3$. Its variation is admissible by
+$\|f'\|_\infty\ll Y^4$, the $O(Y^3)$ possible level-set
+endpoints of the nonconstant trigonometric polynomial $|f|^2$,
+and $O(Y^{2\nu})$ rational arc endpoints. The first part has
+$D_0\ll XY^{-\nu}$ and $\int |g|^6\ll Y^3$ by Lemma~\ref{maj}.
+The second has $D_0\le X$ and \eqref{tailinput}.
+The two savings before the divisor loss are $Y^{-4\nu}$ and
+$Y^{-\delta'}$, proving the claim.
+\end{proof}
+
+\subsection{A comparison using Fej\'er kernels}
+
+\begin{lemma}\label{fejer}
+Let $0<d<1$, $D=\lfloor Y^d\rfloor$, $D\le X\le2Y^5$
+and $w>0$ with $d+w>1$. Then
+\begin{equation}\label{lift}
+ \int_{\{|S_X|>XY^w\}}|S_X|^4
+      \ll_{\eps,d,w} Y^\eps (X/D)^3\int_\T|S_D|^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $J_0=\lfloor X/D\rfloor$ and put
+\[
+ \Phi_h(t)=h^{-1}\left|\sum_{i=0}^{h-1}e(it)\right|^2,\qquad
+ U_h(\alpha)=\sum_{0<|y|\le Y}(\Phi_h(y^3\alpha)-1).
+\]
+For every $t\in\T$ one has
+\begin{equation}\label{fejker}
+ \left|\sum_{x\le X}e(xt)\right|
+   \ll\sum_{l\le J_0}\Phi_D(lt)
+      +\sum_{\substack{h=2^j\le D\\j\ge0}}\Phi_h(t).
+\end{equation}
+Indeed, if $0<z=\|t\|_\T\le1/(2D)$, each of the first
+$\min(J_0,\lfloor 1/(2Dz)\rfloor)$ terms is at least
+$4D/\pi^2$. Their sum is $\gg\min(X,1/z)$.
+The case $z=0$ is immediate. If $z>1/(2D)$ the largest dyadic
+$h\le1/(2z)$ contributes $\gg1/z$ in the second sum.
+
+After summing over $y$, all constant terms cost
+$O(Y(J_0+\log(2D)))=o(XY^w)$. On the indicated level,
+one of $\sum_{l\le J_0}|U_D(l\alpha)|$ and
+$\sum_{h=2^j\le D}|U_h(\alpha)|$ is therefore $\gg |S_X|$.
+The latter gives the required estimate by the triangle inequality
+in $L^4$ and $\int|U_h|^4\le16\int|S_D|^4$ for $h\le D$.
+This follows from orthogonality since the weights on $f(x\alpha)$
+are $2(1-x/h)$ for $1\le x<h$.
+
+For the former alternative use $H=|U_D|^2$. By \eqref{two}
+and positivity of the coefficients, $\int H\ll DY$. We have
+\[
+ \sum_{l\le J_0}H(l\alpha)\gg |S_X|^2/J_0
+                     \gg J_0 D^2 Y^{2w}.
+\]
+As $d+2w>1$, the mean is negligible. The variation is
+$O(D^3Y^5)$ by differentiation. Squaring after subtraction
+of the mean and applying \eqref{var} gives
+$O_\eps(J_0^3Y^\eps\int|U_D|^4+J_0^2Y^{-40})$,
+as required.
+\end{proof}
+
+
+\section{The eight-term box estimate}\label{eightbox}
+
+\begin{lemma}\label{sal}
+For $Z\ge1$ one has
+\begin{equation}\label{salbound}
+ \int_\T |S_Z|^4\ll_\eps Z^2Y^2+Z^4Y^{\sqrt3+\eps}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any fixed positive coefficient quadruple the solutions
+of $\sum_{i=1}^4 x_i y_i^3=0$ off pairwise cancellations
+number $O_\eps(Y^{\sqrt3+\eps})$ by Salberger
+\cite[Corollary 0.7]{Sal}. Its implied constant is independent
+of the coefficients. To pass from the projective estimate
+sum over the common divisor of the variables and include both
+signs. In a cancelling pair the coefficients must be $ku^3,kv^3$
+for coprime positive $u,v$. There are
+$O(\sum_{u,v\ge1}Z/\max(u,v)^3)=O(Z)$ choices and at most
+$O(Y)$ possible pairs of variables per choice. The other pair
+also cancels. Orthogonality now gives \eqref{salbound}.
+\end{proof}
+
+
+\begin{prop}\label{ebox}
+Uniformly for $1\le X\le2Y^5$, there exists a $c>0$ such that
+\begin{equation}\label{min8}
+ \boxed{\displaystyle
+ E_8(X,Y)\ll_\eps Y^{-c}
+     +L^\eps\min\{XL^{-3},\, X^{-1}L^{4/\pi}\}.}
+\end{equation}
+\end{prop}
+\begin{proof}
+Choose $\eps_1>0$ small in terms of $\eps$, and let
+$R=C_{\eps_1}Y^{3/4}L^{1/\pi+\eps_1}$.
+On the minor arcs with $|S_X|>4XR$ use Lemma~\ref{large}
+and $|S_X|^2\ll (XY)^2$. This contributes $O(Y^{-c})$
+to $E_8$. On the remaining set four powers cost $O((XR)^4)$.
+
+For $X\le Y^{1/10}$, \eqref{salbound} is $O(X^2Y^2)$
+since $1/5+\sqrt3<2$. The resulting bound for the remaining
+part is $O(X^{-1}L^{4/\pi+4\eps_1})$.
+For $X\le L^{3/2+2/\pi}$ there is a second bound on the
+whole minor arc integral. Indeed, $x\alpha\in\Min(1,Y^\nu)$ for
+every $1\le x\le X$ if $\alpha\in\Min(X,Q)$ and $Y$ is large.
+Otherwise $qx\le XY^\nu\le Q$ and
+$\|qx\alpha\|_\T\le Y^{-3+\nu}\le Q/M$, a contradiction.
+By H\"older and \eqref{bok},
+\[
+ \int_{\Min(X,Q)}|S_X|^8
+       \le X^7\sum_{x\le X}\int_{\Min(X,Q)}|f(x\alpha)|^8
+       \ll_{\eps_1} X^8Y^5 L^{-3+\eps_1}.
+\]
+Here $\alpha\mapsto x\alpha$ preserves Haar probability.
+The cutoff $L^{3/2+2/\pi}$ is exactly where the two displayed
+orders inside the minimum agree.
+
+Put $d=53/200$ and $D=\lfloor Y^d\rfloor$. For
+$Y^{1/10}\le X\le D$, divide \eqref{salbound} by $X^3Y^2$.
+This gives a power saving because
+\[
+ X^{-1}+XY^{\sqrt3-2+\eps_1}
+      \ll Y^{-1/10}+Y^{53/200+\sqrt3-2+\eps_1},\qquad
+ 53/200+\sqrt3<2.
+\]
+Choose $\eps_1$ small enough to preserve this saving.
+For $X\ge D$ use $w=37/50$. Below $XY^w$ use \eqref{four0}
+and four powers of that cutoff, saving $Y^{3-4w-\eps_1}$
+in the denominator of the bound for $E_8$. Above $XY^w$ and
+up to $4XR$, Lemma~\ref{fejer} applies since $d+w=201/200$.
+It transfers the fourth moment saving at $D$ to the entire
+upper range, up to an arbitrarily small loss. The logarithms
+in $R$ are absorbed by reducing the power. This proves
+\eqref{min8}.
+\end{proof}
+
+The two opposite factors of $X$ in \eqref{min8} are important.
+Writing $X_*=L^{3/2+2/\pi}$, their minimum is
+\begin{equation}\label{tent}
+      L^{-2\eta_8}\min(X/X_*,X_*/X).
+\end{equation}
+In particular its square root has summable tails on dyadic
+coefficient intervals. Replacing both factors by their
+common upper bound would lose a logarithm in the height sum.
+
+
+\section{The geometric constant and the other edge}\label{geom}
+
+For $n=6,8$ the projection $V_n\to\PP^{n-1}_{\by}$ exhibits
+the variety as the projectivization of the rank-$(n-1)$ kernel of
+$\mathcal O^n\to\mathcal O(3)$ defined by $(y_i^3)_i$.
+This works over $\Z$. Thus it is smooth and has split Picard
+group of rank two with hyperplane generators $H_x,H_y$.
+Adjunction gives $-K=aH_x+bH_y$. The effective cone is their
+nonnegative span, since the hypersurface sequence and vanishing of
+$H^1(\PP^{n-1}\times\PP^{n-1},\mathcal O(i-1,j-3))$
+lift every section of bidegree $(i,j)$ to the product.
+With Peyre's normalization \cite{Pey}, the cone factor is
+$2\,\operatorname{area}\{s,t\ge0:as+bt\le1\}=1/(ab)$.
+
+The cohomological factor is one. The projective bundle formula
+gives $\operatorname{Br}V_n=\operatorname{Br}\Q$.
+The normalized local density at a prime is
+\[
+ (1-p^{-1})^2\frac{\#\PP^{n-1}(\mathbb F_p)\#\PP^{n-2}(\mathbb F_p)}
+ {p^{2n-3}}=(1-p^{-n})(1-p^{1-n}).
+\]
+The leading coefficient of $\zeta(s)^2$ at one is one. At the
+real place choose charts by setting a coordinate of maximum
+absolute value in each vector to one. Ties are null sets.
+Restoring the two signed scale factors $r,t$ to the real
+Leray integral multiplies the chart measure by
+$|r|^{a-1}|t|^{b-1}\dd r\dd t$ by the two Jacobians and
+the bidegree of the equation. Its integral on $[-1,1]^2$
+is $4/(ab)$. On the charts both sup norms are one.
+Consequently the projective real density is $ab\J_n/4$,
+which gives \eqref{constant}. The integral identity for
+$\J_n$ is also verified below.
+
+\begin{lemma}\label{edge}
+For all $X,Y\ge1$,
+\begin{align}
+ R_n(X,Y)&=X^a D_n(Y)+O_n(X^{a-1}Y^n),\label{other}\\
+ D_n(Y)&=K_n Y^b+O_n(Y^{b-1}).\label{Dasy}
+\end{align}
+Here, writing $\mathbf v(\by)=(y_i^3)_i$ and using Euclidean
+section volume, define
+\[
+ W(\by)=\frac{\vol_{n-1}([-1,1]^n\cap\mathbf v(\by)^\perp)}
+                 {\|\mathbf v(\by)\|_2},\qquad
+ D_n(Y)=\sum_{0<|y_i|\le Y}\gcd(y_1,\ldots,y_n)^3 W(\by).
+\]
+\end{lemma}
+\begin{proof}
+For fixed $\by$ write $\mathbf v_0$ for the primitive normal.
+The integral hyperplane lattice has determinant
+$\|\mathbf v_0\|_2$. The count in the section of $[-X,X]^n$
+equals volume divided by determinant up to $O_n(X^{a-1})$
+uniformly. Indeed the section has uniformly bounded inner and
+outer radii after scaling. If its last successive minimum exceeds
+$X$, the lattice points span a proper subspace, giving the bound
+by packing, and the volume term obeys it by Minkowski's second
+theorem. Otherwise independent vectors of size at most a constant
+times the last minimum give a covering radius of that order.
+The boundary volume of the affected cells is
+$O_n(X^{a-1})$ times the last minimum. Divide by the determinant
+and use Minkowski's second theorem and the lower bound one on
+all minima in the section norm. The points with any $x_i=0$
+are in proper subspaces and satisfy the same packing bound.
+This proves \eqref{other}.
+
+The function $W$ has degree $-3$ and is Lipschitz on a compact
+annulus. Solve for a largest coefficient of the normal. Where
+the resulting slab boundary meets the other cube, one remaining
+coefficient divided by the largest is bounded away from zero,
+giving the Lipschitz bound by slicing. Else the slab is locally
+inactive. Fourier inversion with a Gaussian cutoff identifies
+the integral of $W$ on the unit cube with $\J_n$, by the
+integrable majorant $O_n(\norm{\by}^{-3})$ from slicing.
+Dyadic Riemann sums thus give
+$\J_nY^b+O(Y^{b-1})$ for the sum of $W$ alone, also omitting
+coordinate zeros. M\"obius inversion and homogeneity give
+$\J_nY^b/\zeta(n)+O(Y^{b-1})$ on primitive vectors.
+Summing this last formula at $Y/g$ for all possible common
+divisors $g$ gives \eqref{Dasy}, since $b-1>1$.
+\end{proof}
+
+
+\section{The secondary term at the sharp height}\label{height}
+
+Throughout this section $n=8$, $a=7$, $b=5$.
+Write $C=C_8$, $D=D_8$ and $K=K_8$. The function $C$ is
+nondecreasing, since \eqref{arc} and \eqref{min8} show that
+$C(X)=\lim_{Y\to\infty} Y^{-b}R_8(X,Y)$ for each fixed $X$.
+Both edge functions are step functions with jumps at integers.
+For $F=C,D$ with corresponding exponent $j=a,b$, write
+$\Delta F(m)=F(m)-F(m-1)$, setting $F(0)=0$, and put
+\[
+    \mu(F,j)=K+j\int_1^\infty (F(t)-Kt^j)t^{-j-1}\dd t .
+\]
+By \eqref{Casy}, \eqref{Dasy} and partial summation,
+\begin{equation}\label{partials}
+ \sum_{m\le T}\frac{\Delta F(m)}{m^j}
+  =j K\log T+\mu(F,j)+O(T^{-\delta})
+\end{equation}
+for some $\delta>0$.
+
+Let $R(B)$ count integral solutions at height at most $B$,
+with all coordinates nonzero, prior to either primitivity
+restriction. Choose
+\[
+             U=B^{1/8},\qquad V=B^{1/40},
+             \qquad U=V^5,\qquad U^7 V^5=B .
+\]
+The height region is covered by the parts $\norm{\bx}\le U$
+and $\norm{\by}\le V$ with overlap the whole rectangle.
+In the second part fix $\norm{\by}=m$. By \eqref{other}
+its total contribution is
+\[
+ B\sum_{m\le V}\frac{\Delta D(m)}{m^5}
+       +O\left(\sum_{m\le V}(B/m^5)^{6/7}m^8\right)
+ = B\sum_{m\le V}\frac{\Delta D(m)}{m^5}+O(B/V).
+\]
+Indeed each summand of the error divided by $B$ is
+$m^3/(B/m^5)^{1/7}\le V^{-2}$.
+The overlap contributes $KB+O(B/V)$ by the same lattice estimate.
+
+\begin{lemma}\label{sharpedge}
+The first part has size
+\[
+  B\sum_{m\le U}\frac{\Delta C(m)}{m^7}
+        +O_\eps(B(\log B)^{-\eta_8+\eps}).
+\]
+\end{lemma}
+\begin{proof}
+Let $L_B=\log B$, $T_*=L_B^{3/2+2/\pi}$, and
+$Y(t)=(B/t^7)^{1/5}$. Partition $[1,U]$ into dyadic
+intervals $[M,2M]$ with the last one shortened. Assign shared
+endpoints to only one interval, using $(M,2M]$ and counting
+$m=1$ separately. On this range $\log(2Y(t))\asymp L_B$.
+For $u,v$ in one such interval,
+\begin{equation}\label{edgebox}
+ R_8(u,Y(v))=Y(v)^5 C(u)+O_\eps(B e_M),
+ \quad e_M=B^{-c_1}+L_B^{-2\eta_8+\eps}
+         \min(M/T_*,T_*/M).
+\end{equation}
+Indeed $u\le U\le Y(v)^5$, so \eqref{arc}, \eqref{min8}
+and \eqref{tent} apply with some $c_1>0$. Take $\eps$ small.
+The estimate also counts the $m=1$ contribution with error
+$O_\eps(B e_1)$.
+
+Subdivide the interval into $\lceil e_M^{-1/2}\rceil$ equal
+parts. In a part $(u,v]$ the exact count is squeezed by the
+two rectangular differences at heights $Y(v)$ and $Y(u)$.
+Their main terms are
+\[
+           B v^{-7}(C(v)-C(u)),\qquad
+           B u^{-7}(C(v)-C(u)).
+\]
+The desired sum $B\sum_{u<m\le v}\Delta C(m)/m^7$
+is between the same two expressions by monotonicity.
+The total width on the original interval is
+$O(B\sqrt{e_M})$ since $C(2M)\ll M^7$.
+The sum of the errors in \eqref{edgebox} has the same order,
+even when some subintervals contain no integers.
+Finally
+\[
+ \sum_M\sqrt{e_M}\ll B^{-c_1/2}\log B+
+    L_B^{-\eta_8+\eps/2}
+       \sum_{M\ {\rm dyadic}}\min(M/T_*,T_*/M)^{1/2}
+ \ll_\eps L_B^{-\eta_8+\eps}.
+\]
+This proves the result for the original sharp cutoff.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{eight}]
+Use \eqref{partials}, add the two parts and subtract the overlap.
+As $7\log U+5\log V=\log B$, we get
+\begin{equation}\label{raw8}
+ R(B)=K B\log B+K' B+O_\eps(B(\log B)^{-\eta_8+\eps}),
+ \qquad K'=\mu(C,7)+\mu(D,5)-K .
+\end{equation}
+Writing $Z(s)=1/(\zeta(7s)\zeta(5s))$, the coefficients $z(m)$
+of its Dirichlet series give
+\[
+           N_8(B)=\tfrac14\sum_{m\le B}z(m)R(B/m).
+\]
+This is double M\"obius inversion followed by division by four
+for independent signs. The series is absolutely convergent
+on $\Re s\ge1/2$. For $m\le\sqrt B$ the logarithms in the
+error are comparable. For larger $m$, $R(t)\ll t\log(2t)$ on
+$t\ge1$ and absolute convergence give a power saving, also
+when extending the main sums. The leading coefficient is
+$K Z(1)/4=c_8$ and the second one is
+\begin{equation}\label{second}
+              \boxed{\displaystyle c'_8=\tfrac14(K'Z(1)+K Z'(1)).}
+\end{equation}
+This completes the proof.
+\end{proof}
+
+
+\section{Fixed nonzero coefficients}\label{fixed}
+
+There is a family version of the counting results. Fix nonzero
+integers $\mathbf c=(c_1,\ldots,c_n)$, replacing the equation by
+\[
+                 \sum_{i=1}^n c_i x_i y_i^3=0.
+\]
+Keep the original height in $x,y$ and all the coordinate cuts.
+Over $\Q$ one can rescale the first vector to identify the
+varieties. This rescaling generally changes the height metric.
+Define
+\begin{align}
+ \J_{\mathbf c}&=\int_\R \prod_{i=1}^n
+         \left(\int_{[-1,1]^2} e(tc_i x y^3)\dd x\dd y\right)\dd t,
+       \nonumber\\
+ S_p(\mathbf c)&=\sum_{e\ge0}\varphi(p^e)
+    \prod_{i=1}^n p^{-\left\lceil\max(e-v_p(c_i),0)/3\right\rceil},
+       \qquad K_{\mathbf c}=\J_{\mathbf c}\prod_p S_p(\mathbf c),
+       \label{loccoeff}\\
+ c_{n,\mathbf c}&=\frac{K_{\mathbf c}}{4\zeta(a)\zeta(b)} .
+       \nonumber
+\end{align}
+Here $\varphi$ denotes Euler's totient. For clarity the entries
+$c_i$ refer to coefficients only in this section.
+
+\begin{cor}\label{twists}
+For every fixed tuple of eight nonzero rational coefficients,
+\eqref{eqeight} holds with $c_{8,\mathbf c}$ and a secondary constant
+given by \eqref{second} using the corresponding edge functions.
+In \eqref{loccoeff} one uses integral coefficients obtained by
+clearing denominators. The leading constant is Peyre's for this
+height. The implied constants may depend on the coefficients.
+\end{cor}
+\begin{proof}
+For the box estimates replace the integrand in \eqref{raw}
+by $\prod_i 2S_X(c_i\alpha)$. On the minor arcs use H\"older
+with $n$ equal exponents. For large $Y$,
+\[
+ \alpha\in\Min(X,Y^\kappa)
+       \ \Longrightarrow\ c_i\alpha\in\Min(X,Y^{\kappa/2}).
+\]
+Indeed any approximation to the latter with denominator
+$q\le Y^{\kappa/2}$ would give one for $\alpha$ with
+denominator at most $|c_i|q\le Y^\kappa$.
+The proofs of the minor arc estimates hold with $\kappa/2$
+in place of $\kappa$ since $7\nu<\kappa/2$ and
+$X Y^\nu\le Y^{\kappa/2}$ in the respective short ranges where
+that inequality was used. Each dilation preserves Haar
+probability. This bounds the absolute minor contribution by the same order as
+in \eqref{min8}.
+
+In \eqref{C} replace the absolute $n$th power by the product of
+the $n$ sums with $hx,tx$ replaced by $hc_i x,tc_i x$ in the
+$i$th factor. The proof of Lemma~\ref{maj} is unchanged, using
+$(q,c_i x)\le |c_i|(q,x)$ and fixed $c_i$ in the integrals.
+The average over coefficient residues now equals
+$q^{-1}\#\{r\bmod q:q\mid c_i r^3\}$. Multiplying the factors
+gives exactly \eqref{loccoeff}. Outside the primes dividing
+$\prod_i c_i$ the factor is $(1-p^{-n})/(1-p^{3-n})$.
+The finitely many other factors converge geometrically.
+
+The estimate \eqref{other} uses the primitive normal in the
+direction $(c_i y_i^3)_i$. Thus $D_{\mathbf c}(Y)$ is the sum of the section volumes divided
+by the lengths of the primitive normals. Compare the lattice estimate
+with the twisted box estimate at $X=Y^5$. In \eqref{min8} use
+the second term of the minimum; the lattice error after dividing
+by $X^a Y^b$ is $O(X^{-1}Y^3)=O(Y^{-2})$. It follows that
+$D_{\mathbf c}(Y)=K_{\mathbf c}Y^b+O_{\mathbf c}(Y^{b-\delta})$
+for some $\delta>0$. The corresponding $C_{\mathbf c}$ is monotone
+by the fixed-$X$ limit of the nonnegative counts. Thus the sharp
+height argument applies with these two edge functions.
+
+Finally, at a prime $p$, before removing common factors,
+the local density is the limit of $p^k$ times the probability
+that the equation vanishes modulo $p^k$. Additive orthogonality
+and summing over the $x_i$ give \eqref{loccoeff} truncated at
+$e=k$. Removing the vectors with every $x_i$ divisible by $p$
+introduces the factor $1-p^{1-n}$. Removing the common $p$
+from $\by$ then gives $1-p^{3-n}$, by homogeneity, with the
+first primitivity restriction unchanged. This density on the
+two primitive cones equals the projective local factor after
+convergence normalization. Indeed passing to projective charts
+divides the cone integral by $(1-p^{-1})^2$ for the two
+unit scale factors, and the split Picard convergence factor
+restores it. The local integral is valid also at bad primes,
+since for primitive $\by$ some derivative $c_i y_i^3$ has
+$p$-adic order at most $\max_i v_p(c_i)$. One may solve the
+linear equation in that coordinate on each chart of the cone.
+The real calculation uses $\J_{\mathbf c}$ in the same way as
+in Section~\ref{geom}. This proves the claim.
+\end{proof}
+
+
+\section{Scope and a remaining problem}
+The theorem is specific to eight summands and the indicated open set.
+The fourth and eighth moment estimates used here do not give the
+analogous sharp-height asymptotic with six summands. In particular,
+the proof does not establish general Manin--Peyre asymptotics and does
+not invoke a conjectural point-counting or moment bound.
+
+\paragraph{Disclosure.} AI tools were used in the development and
+preparation of this preprint. It has not been peer reviewed.
+
+\begin{thebibliography}{10}
+\bibitem{Boklan} K. D. Boklan, \emph{A reduction technique in
+Waring's problem, I}, Acta Arith. \textbf{65} (1993),
+Theorem and Lemma F.
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa65/aa6524.pdf}{Article}.
+\bibitem{Vaughan} R. C. Vaughan, \emph{On Waring's problem for cubes},
+J. Reine Angew. Math. \textbf{365} (1986), 122--170.
+\bibitem{Sal} P. Salberger, \emph{Counting rational points on
+projective varieties}, Proc. Lond. Math. Soc. (2023),
+Corollary 0.7. \href{https://doi.org/10.1112/plms.12508}{DOI}.
+\bibitem{Pey} E. Peyre, \emph{Hauteurs et mesures de Tamagawa
+sur les vari\'et\'es de Fano}, Duke Math. J. \textbf{79}
+(1995), 101--218.
+\bibitem{BB} V. Blomer and J. Br\"udern, \emph{Counting in hyperbolic
+spikes}, \href{https://arxiv.org/abs/1402.1122}{arXiv:1402.1122}.
+\bibitem{BV} T. Browning and M. Verzobio,
+\emph{Towards linear growth for biprojective hypersurfaces of
+small dimension}, \href{https://arxiv.org/abs/2610.13163}{arXiv:2610.13163}.
+\bibitem{LB} P. Le Boudec, \emph{Density of rational points on a
+certain smooth bihomogeneous threefold}, Int. Math. Res. Not.
+\textbf{2015}, 10703--10715. \href{https://doi.org/10.1093/imrn/rnu255}{DOI}.
+\bibitem{Schindler} D. Schindler, \emph{Manin's conjecture for certain
+biprojective hypersurfaces}, J. Reine Angew. Math. \textbf{714}
+(2016), 209--250. \href{https://doi.org/10.1515/crelle-2014-0026}{DOI}.
+\bibitem{Zhao} X. Zhao, \emph{The Manin--Peyre conjecture for certain
+multiprojective hypersurfaces}, Int. J. Number Theory \textbf{20}
+(2024), 1265--1285.
+\end{thebibliography}
+\end{document}
