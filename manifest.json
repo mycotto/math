@@ -1,6 +1,52 @@
 {
   "records": [
     {
+      "record": "25286634",
+      "doi": "10.5281/zenodo.25286634",
+      "title": "A quadratic bound for logarithmic conjugates and two hedgehog problems",
+      "publication_date": "2026-12-16",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/lehmer-logarithmic-means/Lehmer_Quadratic_Bound_and_Hedgehogs.pdf",
+          "bytes": 411580,
+          "sha256": "549e3ce533319096dfe8bfed6b105a3243294827aa8b50861262f06fbcd2ae40"
+        },
+        {
+          "path": "related-problems/lehmer-logarithmic-means/Lehmer_Quadratic_Bound_and_Hedgehogs.tex",
+          "bytes": 28514,
+          "sha256": "2152c3e82636de6f914eaf04c084fd8ccf1063b6b3c9d9a239b70928e6dfbf80"
+        }
+      ]
+    },
+    {
+      "record": "25286713",
+      "doi": "10.5281/zenodo.25286713",
+      "title": "Logarithmic means of conjugates and a sharp Frobenius model",
+      "publication_date": "2026-12-16",
+      "type": "publication",
+      "subtype": "preprint",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/lehmer-logarithmic-means/Lehmer_Logarithmic_Means.pdf",
+          "bytes": 472895,
+          "sha256": "baaec92ceb6f2520679fa81e3891c04a3134fe54875b95f7a82b1ba2875485fa"
+        },
+        {
+          "path": "related-problems/lehmer-logarithmic-means/Lehmer_Logarithmic_Means.tex",
+          "bytes": 40296,
+          "sha256": "432f86f33c000f71d02ed429bccb521ab579431d0784bda9ab4f1f1e22188a04"
+        }
+      ]
+    },
+    {
       "record": "25141024",
       "doi": "10.5281/zenodo.25141024",
       "title": "The Rank-One Case of Lowry-Duda's Same-Hypotenuse Conjecture",
