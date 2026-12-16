@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 288 indexed entries in 32 groups. |
+| [Lean sources by problem](SOURCES.md) | 289 indexed entries in 33 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -50,6 +50,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 
 | Original problem | Exact coverage | Lean evidence |
 | --- | --- | --- |
+| Weak Manin upper bound for rational points | **Lemmas only.** Lean 4.33.1 compiled 16 audited auxiliary declarations; the original file contains nine `sorry` placeholders. The count and main theorem are not formalized. | [Source and audit](weak-manin/) · [paper](../related-problems/manin-mazur-vojta/) |
 | Audenaert’s two-row Schatten norm compression conjecture | **Partial result.** The full trace-norm endpoint p = 1, including equality. The p = 3/4/6 block estimates and the weighted Gram and scalar fourth-moment statements are restricted results or lemmas, not the all-p conjecture. | [p = 1 archive](Audenaert_TraceNorm_Endpoint_Lean4331.zip) · [weighted Gram equality](AudenaertGramWeightedScalarEquality.lean) · [fourth-moment bound](AudenaertRankOneFourthMomentSquare.lean) · [fourth-moment equality](AudenaertRankOneFourthMomentEquality.lean) |
 | Abrikosov triangular-lattice optimality and near-critical Ginzburg–Landau crystallization | **Lemmas only in the public index.** Periodic-cell, magnetic, LLL density, energy and prism statements. The public modules listed here do not assemble the periodic triangular minimizer theorem, the global GL comparison, or the two-band optimum. | [Single-band module notes](#abrikosov-triangular-states-revised-preprint) · [Two-band paper and separate certificates](../related-problems/abrikosov-half-coupling/) |
 | Generalized Strohmer–Beaver / Faulhuber, Gaussian Gabor optimality | **Lemmas only.** Shell counts and index-three lattice algebra. The all-density claim is a separate computer-assisted preprint, not a fully Lean-checked theorem here. | [Hexagonal shell](HexagonalShell.lean) · [index three](GaborIndexThree.lean) · [paper](../Gaussian_Gabor_Hexagonal_Optimality.pdf) |

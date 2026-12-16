@@ -2,10 +2,11 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 288 entries in 32 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 289 entries in 33 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
+- [Weak Manin upper bound](#weak-manin-upper-bound) (1)
 - [ACL and DKK rational recurrence problems](#acl-and-dkk-rational-recurrence-problems) (8)
 - [Goebel–Kirk Hilbert-space threshold and midpoint iteration](#goebelkirk-hilbert-space-threshold-and-midpoint-iteration) (42)
 - [Goebel's thresholds in real c₀](#goebels-thresholds-in-real-c₀) (1)
@@ -422,3 +423,7 @@ This catalog contains 288 entries in 32 groups. Each standalone Lean file or arc
 ## Graffiti.pc Conjecture 321: total domination
 
 - [`Graffiti321.lean`](Graffiti321.lean)
+
+## Weak Manin upper bound
+
+- [`WeakManinDeepened.lean`](weak-manin/WeakManinDeepened.lean) · [build and scope audit](weak-manin/README.md). Lemmas only; the original source includes nine `sorry` placeholders and does not state the actual counting theorem in Lean.
