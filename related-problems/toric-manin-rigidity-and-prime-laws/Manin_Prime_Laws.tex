@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152D43}\definecolor{teal}{HTML}{00635D}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Prime factors in the Manin count},pdfauthor={Ma Yicen, research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{teal}{Arithmetic geometry}}\rhead{\small\textcolor{ink}{Prime factors in the Manin count}}\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.2ex}{1.6ex \@plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.3ex \@plus -1ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\large\bfseries\color{teal}}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\A}{\mathbb A}
+\newcommand{\N}{\mathcal N}\newcommand{\I}{\mathcal I}\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}\newcommand{\ds}{\displaystyle}
+\newcommand{\one}{\mathbf 1}\newcommand{\av}{\mathop{\mathbb E}}
+\newcommand{\pr}{\mathrm{prim}}\newcommand{\rr}{\mathrm{rad}}
+\newcommand{\adj}{\operatorname{adj}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\htx}{H_x}\newcommand{\htv}{H_v}
+\newcommand{\sm}{\mathfrak S}
+\newcommand{\bn}{\mathbf n}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Llog}{\mathcal L}
+\newcommand{\Jlog}{\mathcal J}
+\newcommand{\T}{\mathsf t}
+\newcommand{\pin}{\mathop{\prod}\limits}
+\newcommand{\vip}{\vspace{2pt}}
+\setlength{\emergencystretch}{2.2em}
+\allowdisplaybreaks[2]\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cC}{\mathcal C}
+
+
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\res}{\operatorname{Res}}
+
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Of}{\mathcal O}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Sg}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\hexn}{\Phi}
+\newcommand{\Dloc}{\mathcal D}
+\newcommand{\ssigma}{\sigma}
+\newcommand{\Phic}{\mathfrak C}
+\newcommand{\bfx}{\mathbf X}
+\newcommand{\Rsc}{\operatorname{Res}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\bm}{\mathbf m}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\Sig}{\Sigma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal} RESEARCH DRAFT\hfill 17 DECEMBER 2026}\par
+\vspace{4mm}
+\noindent{\color{ink}\LARGE\bfseries Prime factors and the Manin count\\[3pt] on compact torus isogeny images\par}
+\vspace{3mm}
+\noindent Ma Yicen \quad{\small\color{teal} AI-assisted manuscript for independent review}\par
+\vspace{3mm}
+\noindent\textbf{Abstract.}
+We study the prime ideals contributing to the height of a random rational point on an isogeny image of a torus compact at infinity. Let $b$ count the Galois orbits of shortest cocharacters for the pulled-back height. The logarithmic sizes of the primes in these orbits have a Poisson--Dirichlet limit with parameter $b$, with independent uniform orbit labels. The centered prime counts in the $b$ orbits have independent Gaussian limits. We prove joint independence of these two limits, the logarithmic gap to the cutoff, and the entire configuration of remaining valuations. For that configuration we obtain a sharp counting polynomial with a power-saving error summed in absolute value over all configurations. The proof uses a finite class obstruction, a signed convolution with ideals of the orbit fields, and elementary counting with a product bound.
+
+\section{What a point of bounded height records}
+Let $F$ be a totally real number field, $T/F$ a positive-dimensional torus compact at all real places, and $A:T'\to T$ an isogeny. Fix a nonempty finite union $\Omega$ of distinct cosets $t A(T'(F))$ in $T(F)$, with one representative for each coset. Use the standard fan metric of a Galois-invariant ample real divisor on a smooth projective toric compactification. We assume that its support function $\Phi$ is even, positive off the origin and linear on each cone. These hypotheses include the anticanonical fan height on a smooth toric Fano variety in this setting. All data are fixed. We do not count boundary points.
+
+Let $E/F$ be a common finite Galois splitting field with group $G$, and let $M$ be the image of the source cocharacter lattice in the target lattice. Identify the former with $M$. Write
+\[
+ r=\min_{0\ne u\in M}\Phi(u),\qquad r_2=\min_{\Phi(u)>r,\ u\in M}\Phi(u).
+\]
+There is a gap since the norm has bounded balls. Let $O_1,\ldots,O_b$ be the $G$-orbits on the vectors of length $r$. For representatives $u_i$ and stabilizers $G_i$ put
+\begin{equation}\label{eq:fields}
+ K_i=E^{G_i},\qquad d_i=[K_i:\Q],\qquad D_0=\sum_i d_i.
+\end{equation}
+In particular $D_0=[F:\Q]\sum_i |O_i|$. Each orbit has size at least two, since real conjugation acts by inversion.
+
+Choose a prime of $E$ above each finite prime $\fp$ of $F$. Use $q_\fp=\Nm\fp$, $e_\fp$ for its ramification index, and $G_\fp$ for the decomposition group. Let $S$ be a fixed finite set containing the ramified primes and the supports of the valuations $b_\fp(t)$ of the coset representatives. For a point $P=tA(y)$ let $u_\fp\in M^{G_\fp}$ be the valuation of $y$ transported to the target. It is independent of the choice of $y$ since the isogeny kernel is finite. The relative height over $F$ is
+\begin{equation}\label{eq:height}
+ H(P)=\prod_{\fp} q_\fp^{\Phi(u_\fp+b_\fp(t))/e_\fp}.
+\end{equation}
+Indeed all infinite local factors are one, and the product of fan metrics over $E$, raised to the power $1/[E:F]$, gives the displayed exponent by invariance and the local residue degrees.
+
+For $\fp\notin S$, call $\fp$ a prime of label $i$ when $u_\fp\in O_i$. Write $\mathfrak n_i(P)$ for the product of all primes of label $i$. These $b$ ideals of $F$ are squarefree and pairwise coprime. Define a record $D(P)$ consisting of the coset tag, all $u_\fp$ at $S$, and the positions and exact nonzero vectors outside $S$ with $\Phi(u_\fp)>r$. We call it the residual configuration. Unlisted good primes are left unspecified, so each can be zero or carry a label. The possible records before the global class condition form a countable set $\mathfrak D$. Let $Y_D$ be the product in \eqref{eq:height} restricted to the recorded primes and raised to the power $1/r$. In particular $Y_D\ge1$. We have the exact identity
+\begin{equation}\label{eq:product}
+ H(P)^{1/r}=Y_{D(P)}\prod_i\Nm\mathfrak n_i(P).
+\end{equation}
+
+\subsection{Results}
+Choose a target point uniformly from $\Omega$ with $H(P)\le B$, and set
+\[
+ X=B^{1/r},\quad L=\log X,\quad L_2=\log\log X,\qquad
+ U=\log\left(X/H(P)^{1/r}\right).
+\]
+Each labelled prime has mass $\log q_\fp/L$ and its orbit label. Order these masses in descending order, breaking ties arbitrarily. Denote the resulting list by $\mathcal P_X$. Formally a labelled mass $x$ of label $i$ is the vector $x e_i\in\R^b$. Pad by zeros and use the $\ell^1$ topology on these sequences. Write $k_i(P)$ for the number of primes of label $i$.
+
+\begin{theorem}[Joint prime law]\label{th:joint}
+As $B\to\infty$, the four random objects
+\begin{equation}\label{eq:objects}
+ D(P),\qquad U,\qquad
+ \mathcal P_X,\qquad
+ \left(\frac{k_i(P)-L_2}{\sqrt{L_2}}\right)_{i=1}^b
+\end{equation}
+converge jointly to independent limits. Their respective laws are the probability $\pi$ in \eqref{eq:pi} on the discrete set $\mathfrak D$, an exponential of mean one, a $\PD(b)$ partition with independent uniform labels in $\{1,\ldots,b\}$, and $b$ independent standard normal variables.
+\end{theorem}
+
+Our convention for $\PD(b)$ is the decreasing rearrangement of
+\[
+ V_1,\quad (1-V_1)V_2,\quad (1-V_1)(1-V_2)V_3,\quad\ldots
+\]
+for independent $V_j$ of density $b(1-v)^{b-1}$ on $0<v<1$. The labels are independent of these variables. Thus the limit has total mass one.
+
+\begin{theorem}[Sharp count with all residual configurations]\label{th:tv}
+For $N_D(X)=\#\{P\in\Omega:D(P)=D,\ H(P)\le X^r\}$ there are real polynomials $P_D$ of degree at most $b-1$ with absolutely summable coefficient vectors. For every
+\begin{equation}\label{eq:eta}
+ 0<\eta<\min\left(\frac1{D_0},\ 1-\frac r{r_2}\right)
+\end{equation}
+we have
+\begin{equation}\label{eq:tv}
+ \sum_{D\in\mathfrak D}|N_D(X)-X P_D(\log X)|\ll_\eta X^{1-\eta}.
+\end{equation}
+The coefficient of degree $b-1$ is $c_*\pi(D)$, where $c_*>0$ is given in \eqref{eq:constant}. The record law converges in total variation with error $O(1/\log X)$, improved to $O_\eta(X^{-\eta})$ if $b=1$.
+\end{theorem}
+
+This gives the same absolute power bound for a sum over any subset of the records, even if the subset varies with the cutoff. In particular the bound applies to restrictions on large primes with nonminimal valuations.
+
+\begin{cor}[Logarithmic shares]\label{cor:shares}
+The vector $W_X=(\log\Nm\mathfrak n_i(P)/L)_i$ tends to the uniform probability $\sigma_b$ on the simplex $\sum_i x_i=1$, $x_i\ge0$, independently of the limiting record, gap and Gaussian vector. For $b=1$ this means mass at one. More precisely, for any $u\ge0$ and $f$ of absolute value and Lipschitz constant at most one on $[0,1]^b$,
+\begin{equation}\label{eq:lip}
+ \sum_D\left|\Ex\!\left[\one_{D(P)=D,\ U\ge u} f(W_X)\right]
+       -\pi(D)e^{-u}\int f\,d\sigma_b\right|\ll\frac1L .
+\end{equation}
+For $b\ge2$ the same bound holds for indicators of axis-parallel boxes, uniformly in the box.
+\end{cor}
+The limiting simplex vector is obtained by summing the limiting partition by label and is therefore coupled to that partition.
+
+\paragraph{Motivation and precedents.}
+Batyrev and Tschinkel proved the ambient toric Manin asymptotic \cite{BT}. For split varieties see Huang \cite{Hua} on adelic equidistribution and Bongiorno \cite{Bon} on multi-heights. The prime-count law is related to the multivariate Erd\H{o}s--Kac theory of El-Baz, Loughran and Sofos \cite{ELS}. Our argument for the large prime factors uses the multi-intensity approach to Billingsley's theorem of Arratia, Kochman and Miller \cite{AKM}. The combination here keeps the orbit label, the residual valuation record and the rational lifting obstruction. All counts have a sharp cutoff. The proofs require no zero hypotheses. This is a research draft for independent review and we make no priority claim.
+
+\section{A probability on the other valuations}\label{sec:prob}
+Consider the componentwise divisor map
+\[
+ T'(F)=(M\otimes E^\times)^G
+   \longrightarrow \mathcal V=(M\otimes\operatorname{Div}(E))^G
+   =\bigoplus_{\fp}M^{G_\fp}.
+\]
+The final equality reads the coefficient at each chosen prime. Its kernel is finite by compactness and Kronecker's theorem for units. Its cokernel $\cB$ is finite since principal divisors have finite index and the remaining obstruction on invariants injects into the finite group $H^1(G,M\otimes\Of_E^\times)$. Here the unit module is finitely generated and the cohomology group is killed by $|G|$. Let $c$ be the size of the image of the kernel under $A$. Each tuple of class zero in $\cB$ gives $c$ different targets per coset, by injectivity on the lattice.
+
+For each orbit define a homomorphism $\rho_i:\Cl(K_i)\to\cB$ by the invariant divisor
+\begin{equation}\label{eq:rho}
+ \fa\longmapsto
+ \sum_{gG_i\in G/G_i} g u_i\otimes g(\fa\Of_E).
+\end{equation}
+Principal ideals map to zero by using the generator in the same expression. Put $\mathcal H=\sum_i\im(\rho_i)$ and let $[D]$ be the class of the recorded source tuple, extended by zero, in $\cB$. If a good prime is labelled $i$, its vector is fixed by Frobenius. It corresponds to a singleton cycle on $G/G_i$, thus to a relative degree-one prime of $K_i$ via \eqref{eq:rho}. Its class belongs to $\mathcal H$. In particular $[D]\in\mathcal H$ is necessary for an actual record.
+
+Write $J_D$ for the recorded primes outside $S$, and at each good prime set
+\[
+ h_\fp=\sum_i |O_i^{G_\fp}|.
+\]
+Define
+\begin{equation}\label{eq:pi}
+ w(D)=\frac{\one_{[D]\in\mathcal H}}{Y_D}
+  \prod_{\fp\in J_D}(1+h_\fp/q_\fp)^{-1},\qquad
+ Z_0=\sum_D w(D),\qquad \pi(D)=w(D)/Z_0.
+\end{equation}
+These sums converge. At each good prime the sum of $q_\fp^{-\Phi(u)/r}$ over the longer vectors is $O(q_\fp^{-r_2/r})$ by polynomial growth of shells, and there are only finitely many bad places with exponentially summable tails. The zero source tuple gives positive weight. Equivalently one samples independent local choices with a common coset tag, giving an unrecorded good prime weight $1+h_\fp/q_\fp$ and each longer vector weight $q_\fp^{-\Phi(u)/r}$. At $S$ use the shifted factors of $Y_D^{-1}$. The tag is weighted by its total unconditioned mass. Normalize locally and condition on the class lying in $\mathcal H$. Almost surely the recorded set outside $S$ is finite.
+
+For a good prime define
+\[
+ d_\fp=\prod_i\prod_{\mathfrak q\mid\fp\text{ in }K_i}
+                  (1-(\Nm\mathfrak q)^{-1}),\qquad
+ G_0=\prod_{\fp\notin S}(1+h_\fp/q_\fp)d_\fp.
+\]
+This product is positive since each local factor is $1+O(q_\fp^{-2})$. Let $\kappa_i$ be the residue at one of the Dedekind zeta function of $K_i$ with all primes above $S$ removed. The constant in Theorem~\ref{th:tv} is
+\begin{equation}\label{eq:constant}
+ c_*=\frac{c\,G_0 Z_0}{|\mathcal H|(b-1)!}\prod_i\kappa_i .
+\end{equation}
+
+
+\section{Convolution retaining the record and all prime labels}\label{sec:conv}
+We make a coefficient identity before taking any averages. For $\chi\in\widehat{\cB}$ write $\chi_\fp$ for its restriction to the prime summand and $\psi_i=\chi\circ\rho_i$. For a record $D$, give its fixed source vectors the character value $\chi([D])$. For $\fp\notin S$ write
+$h_{\chi,i,\fp}=\sum_{u\in O_i^{G_\fp}}\chi_\fp(u)$.
+Use a separate formal variable $z_{i,\fp}$ for each label at each good prime. In the monoid of $b$-tuples of nonzero integral ideals supported away from $S$, denote a monomial by $z^{\bm}$ for $\bm=(\mathfrak m_1,\ldots,\mathfrak m_b)$. Only nonnegative exponents are used. Put $N(\bm)=\prod_i\Nm\mathfrak m_i$.
+
+For a fixed record the generating series of the unrecorded choices, with their phases, is
+\[
+ \chi([D])\prod_{\fp\notin S\cup J_D}
+ \left(1+\sum_i h_{\chi,i,\fp} z_{i,\fp}\right).
+\]
+Factor it as a product of the ideal series of the fields $K_i$ and a remainder, using the following identity below.
+\begin{equation}\label{eq:residual}
+\begin{aligned}
+ \sum_{\bm} R_\chi(D,\bm)z^{\bm}
+  ={}&\chi([D])\prod_{\fp\notin S\cup J_D}
+       \left(1+\sum_i h_{\chi,i,\fp} z_{i,\fp}\right)\\
+     &\cdot\prod_{\fp\notin S}\prod_i\prod_{\mathfrak q\mid\fp\text{ in }K_i}
+     \left(1-\psi_i(\mathfrak q)z_{i,\fp}^{f(\mathfrak q/\fp)}\right).
+\end{aligned}
+\end{equation}
+The exponent $f$ is relative residue degree. The linear terms cancel outside $S\cup J_D$ by the singleton-cycle correspondence. All coefficients there have uniformly bounded local absolute sum, since the local degrees are bounded. Consequently for
+\begin{equation}\label{eq:abs}
+ \sigma>\max(1/2,r/r_2),\qquad
+ \sum_{D,\bm}|R_\chi(D,\bm)|\, (Y_D N(\bm))^{-\sigma}<\infty .
+\end{equation}
+Indeed the unrecorded residual factors cost $1+O(q_\fp^{-2\sigma})$ in absolute coefficient norm, while a recorded choice including its inverse ideal factors costs $O(q_\fp^{-\sigma r_2/r})$ after summing over longer vectors. The factors at $S$ are summable as in Section~\ref{sec:prob}. The same convergence holds after inserting a fixed power of $\log(2Y_D N(\bm))$, by reducing $\sigma$ slightly.
+
+Let $\fa=(\fa_i)_i$ run over integral ideals in the fields $K_i$, away from $S$. Write $n(\fa)=\prod_i\Nm\fa_i$ and let $\mathfrak a_i^\downarrow$ denote the ideal norm to $F$. For any bounded test $f$ of the record and the labelled ideals, character orthogonality and \eqref{eq:residual} give
+\begin{equation}\label{eq:transfer}
+\begin{aligned}
+ &\sum_{H(P)\le X^r,\ P\in\Omega} f(D(P),\mathbf n(P))\\
+ &\quad=\frac{c}{|\cB|}\sum_{\chi}\sum_{D,\bm}R_\chi(D,\bm)
+   \sum_{n(\fa)\le X/(Y_D N(\bm))}
+     \prod_i\psi_i(\fa_i)\,
+        f\big(D,(\mathfrak m_i\mathfrak a_i^\downarrow)_i\big).
+\end{aligned}
+\end{equation}
+Here $\mathbf n(P)=(\mathfrak n_i(P))_i$. On the right extend the test to arbitrary integral ideals, for instance counting prime powers with multiplicity. The left side is unaffected by this extension, since the initial local factors permit at most one label once at a prime. This detail permits tests of the full prime partition. It would be lost by keeping only ordinary integer norms.
+
+\section{Sharp polynomials in total variation}\label{sec:sharp}
+\subsection{Fixed ideal classes}
+For a number field of degree $d_i$ and a prescribed ordinary ideal class, with the primes over $S$ excluded, one has
+\begin{equation}\label{eq:ideal}
+ \#\{\fa_i\text{ in the class}:\Nm\fa_i\le x\}
+  =\alpha_i x+O(x^{1-1/d_i}),\qquad
+ \alpha_i=\kappa_i/|\Cl(K_i)|,\qquad x\ge1 .
+\end{equation}
+We recall the argument to specify uniformity in the class. Without the exclusions multiply by a fixed integral ideal in the inverse class. Principal generators lie in this fixed ideal lattice. In logarithmic absolute values subtract the common norm direction and use a bounded half-open parallelepiped for the unit lattice, counting the finite roots of unity separately. In the Minkowski space the resulting region is a dilation by $(x\Nm\mathfrak b)^{1/d_i}$ of a fixed bounded region, where $\mathfrak b$ is the multiplying ideal. Its boundary has finitely many Lipschitz charts. In fact the parameters are the norm radius between zero and one, logarithmic parameters in the fixed parallelepiped, finitely many real signs and bounded angular parameters at complex places. Coordinates are radius times smooth bounded functions of the other parameters with bounded derivatives. Taking boundary faces and the origin gives the required charts. The usual lattice volume estimate follows by covering the boundary by $O(1+R^{d_i-1})$ bounded pieces at scale $R$ and counting fundamental cells. The norm of the multiplying ideal cancels in the main coefficient against its lattice covolume. Summing over classes identifies the coefficient by the zeta residue. Finite inclusion-exclusion for the removed primes changes the classes and gives \eqref{eq:ideal}. See also \cite{Suth}.
+
+\begin{lemma}\label{lem:idealprod}
+For any fixed tuple of classes the number of the ideal tuples of Section~\ref{sec:conv} with $n(\fa)\le y$ is
+\begin{equation}\label{eq:polyclass}
+ y Q(\log y)+O_{\eps}(y^{1-1/D_0+\eps}),\qquad y\ge1.
+\end{equation}
+The polynomial may depend on the classes but has degree $b-1$ and leading coefficient $\prod\alpha_i/(b-1)!$. Weighting by $\prod\psi_i(\fa_i)$ instead of specifying classes gives a polynomial $Q_\chi$ whose coefficient at degree $b-1$ is zero unless all $\psi_i$ are trivial. In that case it is $\prod\kappa_i/(b-1)!$.
+\end{lemma}
+\begin{proof}
+We give the hyperbola calculation. Combine nonnegative counting sequences with summatory functions $xP_j(\log x)+O_\eps(x^{1-1/D_j+\eps})$, $j=1,2$. Here $D_j$ are the degrees summed within the two smaller groups. Take $U=y^{D_1/(D_1+D_2)}$, $V=y/U$. Sum first over the first variable up to $U$ and then over the second up to $V$, subtracting the rectangle. For example the error made on the first arm is at most
+\[
+ \ll_\eps y^{1-1/D_2+\eps} U^{1/D_2+\eps}
+   \ll_\eps y^{1-1/(D_1+D_2)+2\eps},
+\]
+by partial summation. The second arm and rectangle have the analogous bound. The main terms on the first arm require sums of $a_n(\log n)^k/n$ up to $U$. Partial summation of the first sequence gives a polynomial in $\log U$ including a constant, with error $O_\eps(U^{-1/D_1+\eps})$. Indeed the tail of the integral of the old error against the differentiated weight has this bound after absorbing powers of the logarithm. The second arm works the same way. This proves a polynomial with the claimed error by induction starting at \eqref{eq:ideal}. Its degree and top coefficient follow by multiplying the Dirichlet series at one. A term $y(\log y)^j$ contributes $j!$ at pole order $j+1$ by partial summation, and each series in \eqref{eq:ideal} has simple residue $\alpha_i$. Summing over classes with the given characters proves the last assertion.
+\end{proof}
+
+\subsection{Summing over all records}
+With $R=Y_D N(\bm)$, define the polynomial
+\begin{equation}\label{eq:PD}
+ P_D(V)=\frac c{|\cB|}\sum_{\chi,\bm}
+        \frac{R_\chi(D,\bm)}{R}\, Q_\chi(V-\log R).
+\end{equation}
+Complex conjugation pairs the summands. Absolute summability of all coefficients over $D$ follows from \eqref{eq:abs}. Apply Lemma~\ref{lem:idealprod} to \eqref{eq:transfer} for each $D$. With $\eta$ as in \eqref{eq:eta}, choose $\eta'$ strictly between it and the upper bound there. The sum of errors for $R\le X$ is $O(X^{1-\eta'})$ by \eqref{eq:abs}. For $R>X$ one can bound $(X/R)(1+|\log(X/R)|^{b-1})$ by $O((X/R)^{1-\eta'})$. Thus extending the polynomial sum costs the same order in absolute norm. This proves \eqref{eq:tv}.
+
+For the top coefficient only characters trivial on $\mathcal H$ contribute. Their good-prime phases on shortest vectors are all one by \eqref{eq:rho}. At $z_{i,\fp}=q_\fp^{-1}$ in \eqref{eq:residual} the value is
+\[
+ \chi([D])G_0\prod_{\fp\in J_D}(1+h_\fp/q_\fp)^{-1}.
+\]
+The sum of $\chi([D])$ over these characters is $|\cB|/|\mathcal H|$ on $[D]\in\mathcal H$ and zero otherwise. This gives \eqref{eq:constant} and the claimed leading measure. In particular every record satisfying this class condition actually occurs for all sufficiently large cutoffs depending on the record. Dividing by the count summed over $D$ gives the two total variation estimates, completing Theorem~\ref{th:tv}.
+
+\begin{cor}[A tail uniform in height]\label{cor:tail}
+For $0<\delta<\min(1/2,1-r/r_2)$ we have
+\[
+ \sup_{X\ \mathrm{sufficiently\ large}}\Ex\,Y_{D(P)}^\delta<\infty.
+\]
+In particular the probability of a recorded prime outside $S$ of norm exceeding $Z\ge1$ is $O_\delta(Z^{-\delta r_2/r})$.
+\end{cor}
+\begin{proof}
+The inner unweighted tuple count in \eqref{eq:transfer} is $O(y(1+\log y)^{b-1})$ for $y\ge1$. Take absolute values, divide by the total count, and sum $|R_\chi(D,\bm)|Y_D^\delta/R$ using \eqref{eq:abs}. A prime as in the statement makes $Y_D>Z^{r_2/r}$.
+\end{proof}
+
+
+\section{The simplex estimate}\label{sec:simplex}
+We prove \eqref{eq:lip} with uniformity in the set of records. Fix $\bm,D$ and a tuple of classes in \eqref{eq:transfer}. Put $R=Y_D N(\bm)$, $y=Xe^{-u}/R$ and $c_i=\log\Nm\mathfrak m_i$. For $y\ge1$, let the test on the norm variables $t_i$ be
+\[
+ \one_{\prod t_i\le y}\, f\left(\big((\log t_i+c_i)/L\big)_i\right),\qquad t_i\ge1 .
+\]
+For fixed other coordinates this has bounded variation with an absolute bound, also for a box indicator. Replacing one ideal counting measure at a time by $\alpha_i\,dt_i$ costs, by \eqref{eq:ideal}, at most a constant times $(y/\prod_{j\ne i}t_j)^{1-1/d_i}$ when the other product is at most $y$. For $b\ge2$ the integrated error is
+\[
+ O\big(y(1+\log y)^{b-2}\big).
+\]
+Indeed the remaining $b-1$ measures, discrete or continuous, have product count $O(v(1+\log v)^{b-2})$ by successive partial summation using the linear bounds. Apply partial summation once more with exponent $-1+1/d_i$. For $b=1$ the error is $O(y^{1-1/d_1})$.
+
+In the resulting continuous integral put $l_i=\log t_i$, $\tau=\sum l_i$. Up to the constant $\prod_i\alpha_i$ the integral is
+\[
+ \int_0^{\log y} e^\tau\frac{\tau^{b-1}}{(b-1)!}
+     \int f\big((\tau x+\mathbf c)/L\big)\,d\sigma_b(x)\,d\tau .
+\]
+For a Lipschitz test, replacing the argument by $x$ costs
+$O((L-\tau+\log R)/L)$ in the inner integral. For boxes and $b\ge2$ the same bound follows since every marginal has density $(b-1)(1-x)^{b-2}$ on $[0,1]$. Replacing $\tau^{b-1}$ by $L^{b-1}$ for $b\ge2$ costs $O(L^{b-2}(L-\tau))$. Since $\log y=L-u-\log R$, the resulting formula for the discrete test is
+\begin{equation}\label{eq:volumeerr}
+ y\,\frac{L^{b-1}}{(b-1)!}\prod_i\alpha_i\int f\,d\sigma_b
+ +O\big(y L^{b-2}(1+u+\log R)\big).
+\end{equation}
+For $b=1$ absorb the earlier error and the lower endpoint using
+$L y^{-1/d_1}\ll 1+u+\log R$. This follows by splitting at $\log y=L/2$. For $y<1$ the zero count obeys the same formula since $u+\log R>L$. Sum \eqref{eq:volumeerr} over the classes and the signed coefficients in \eqref{eq:transfer}. The main term gives exactly the top measure from \eqref{eq:PD}. The error is summable uniformly by \eqref{eq:abs} and $(1+u)e^{-u}\ll1$. Normalization by the total count proves \eqref{eq:lip}.
+
+\section{The prime law for a product of ideal classes}\label{sec:idealprob}
+We now establish the probabilistic input needed for the full partition. Throughout this section prescribe arbitrary ideal classes in the fields $K_i$, exclude primes above $S$, and choose a uniform tuple subject to $n(\fa)\le y$. The estimates are uniform over the finitely many class tuples. Use $L_y=\log y$, $l_y=\log\log y$ and $U_y=\log(y/n(\fa))$. A prime ideal $\mathfrak q$ in the $i$-th copy has label $i$, even when two fields happen to be equal. Give it mass $\log\Nm\mathfrak q/L_y$ for each occurrence in $\fa_i$.
+
+\subsection{Divisibility in fixed classes}
+For a prescribed tuple of ideal divisors with product norm $a\le y$, prime to the exclusions, division gives a tuple in shifted classes at cutoff $y/a$. Thus \eqref{eq:polyclass} gives probability $O(1/a)$ for divisibility. For any fixed $u\ge0$ and $a\le y^{1-\delta}$, $\delta>0$, including the event $U_y\ge u$ gives
+\begin{equation}\label{eq:div}
+ \frac{e^{-u}}a\left[
+ \left(1-\frac{\log a}{L_y}\right)^{b-1}
+          +O_{\delta,u}(1/L_y)\right]
+\end{equation}
+as $y\to\infty$. In particular the estimate is uniform in the ideals and not only their classes. The coefficient of the top polynomial is the same in all shifted classes. We use the fixed-field Mertens estimate \cite{GL}
+\begin{equation}\label{eq:mertens}
+ \sum_{\Nm\mathfrak q\le t}\frac1{\Nm\mathfrak q}
+   =\log\log t+C_i+o(1)
+\end{equation}
+in each copy, with a changed constant for the finite exclusions.
+
+\subsection{Small primes and the normal variables}
+Let $\omega_i$ be the number of distinct prime ideals dividing $\fa_i$. For now let $\omega_i'$ count just those with norm at most
+\[
+ z_y=y^{\exp(-l_y^{1/3})}.
+\]
+We claim that $(\omega_i-l_y)/\sqrt{l_y}$ jointly converge to independent standard normals. For any fixed total moment order $k$, a selection of at most $k$ small prime ideals has distinct product norm $a\le z_y^k$. Formula \eqref{eq:div} with $u=0$ gives its joint divisibility probability
+\[
+ a^{-1}\left(1+O_k(e^{-l_y^{1/3}}+1/L_y)\right).
+\]
+Compare the joint raw moments to those of independent Bernoulli variables of means $1/\Nm\mathfrak q$, summing within each label. Repeated selections collapse to a single divisibility event. Grouping selections by their equality patterns shows that the sum of the Bernoulli weights is $O_k((1+l_y)^k)$ by \eqref{eq:mertens}. After centering and scaling, the difference of each fixed joint moment still tends to zero since the comparison error beats every power of $l_y$.
+
+For the independent model the total mean in each label is $l_y-l_y^{1/3}+O(1)$ and the variance differs from that mean by $O(1)$. Its cumulant of any fixed positive order is $O_k(1+l_y)$ by expanding $\log(1+p(e^t-1))$ for a Bernoulli of mean $p$. Hence the normalized joint moments converge to those of independent normals. Moment determinacy yields convergence in law. The expected number omitted in each label is $O(1+l_y^{1/3})$ by the uniform divisibility bound and \eqref{eq:mertens}. This is $o(\sqrt{l_y})$. Prime repetitions have bounded expectation by summing the probabilities $O((\Nm\mathfrak q)^{-j})$ for $j\ge2$. Thus the same convergence holds for counts with multiplicity, denoted by $\Omega_i(\fa_i)$. Write $Z_y$ for their normalized vector.
+
+\subsection{Macroscopic prime factors with their labels}
+Take $k\ge1$ and the open simplex
+\[
+ \mathcal A_k=\{(x_1,\ldots,x_k):x_j>0,\ \sum x_j<1\}.
+\]
+Prescribe labels $i_1,\ldots,i_k$, a continuous function $g$ compactly supported in $\mathcal A_k$, a bounded continuous function $h$ on $\R^b$, and fixed $u\ge0$. Let $\sum^*$ denote the sum over ordered distinct prime ideals dividing the tuple with these labels. Write $x_j=\log\Nm\mathfrak q_j/L_y$. For a standard $b$-dimensional normal $Z$ we have
+\begin{equation}\label{eq:intensity}
+\begin{aligned}
+ &\Ex\left[\one_{U_y\ge u}h(Z_y)\sum\nolimits^*g(x_1,\ldots,x_k)\right]\\
+ &\quad\longrightarrow e^{-u}\Ex h(Z)
+ \int_{\mathcal A_k}g(\bx)(1-\textstyle\sum x_j)^{b-1}
+       \prod_{j=1}^k\frac{dx_j}{x_j}.
+\end{aligned}
+\end{equation}
+Indeed for a fixed selection in the support we may divide out the prescribed primes, obtaining uniform tuples at cutoff $y'=ye^{-u}/a$ in shifted classes. This cutoff is at least $y^{\delta/2}$ for some $\delta>0$ and all large $y$. Thus $\log\log y'=l_y+O_{\delta,u}(1)$, and the prescribed primes change the counts with multiplicity by bounded amounts. The normal limit just proved applies uniformly to these tuples. Uniformity follows by taking arbitrary sequences of cutoffs tending to infinity and using the finite set of classes. This gives the factor $\Ex h(Z)+o(1)$ uniformly. Apply \eqref{eq:div} to the remaining probabilities. On every fixed compact interval of positive normalized log sizes the measures $\sum_{\mathfrak q}(\Nm\mathfrak q)^{-1}\delta_{\log\Nm\mathfrak q/L_y}$ converge weakly to $dx/x$ by \eqref{eq:mertens}, with negligible diagonal by summability of inverse squares. This proves \eqref{eq:intensity}. For $k=0$ the corresponding assertion follows by changing the cutoff to $ye^{-u}$ and using the normal limit. The probability of repetition of a prime of norm at least $y^\delta$ tends to zero for every $\delta>0$, so using distinct occurrences instead gives the same limits.
+
+\subsection{Recovering the entire partition}
+Choose occurrences successively without replacement, at each step with probability proportional to their mass. Missing entries are given mass zero. The total mass initially is $T_y=1-U_y/L_y$, which tends to one in probability by the case $k=0$. For any selection in the support of $g$ its sampling probability is
+\[
+ \prod_{j=1}^k\frac{x_j}{T_y-\sum_{h<j}x_h}.
+\]
+The denominators are bounded below by the mass of the remaining selected terms, hence by a positive constant on this support. The number of candidate selections there is bounded too. Replacing $T_y$ by one therefore costs $o(1)$ in expectation. Apply \eqref{eq:intensity} with the resulting multiplier. For each prescribed list of labels the limiting density of the sampled masses is
+\[
+ (1-\textstyle\sum x_j)^{b-1}
+     \prod_{j=1}^k(1-\textstyle\sum_{h<j}x_h)^{-1}.
+\]
+Change variables to $v_j=x_j/(1-\sum_{h<j}x_h)$. The Jacobian cancels the denominator product, giving $\prod_j(1-v_j)^{b-1}dv_j$ on the unit cube. It has integral $b^{-k}$, and summing over all $b^k$ label lists gives total mass one. Thus no boundary mass was lost by restricting to compact subsets of $\mathcal A_k$. The factors $e^{-u}\Ex h(Z)$ show simultaneous independence of the gap and the normal vector.
+
+After the first $k$ size-biased picks the expected limiting remaining mass is $(b/(b+1))^k$. This follows by convergence for fixed $k$ and boundedness of the total mass. Markov's inequality and then $k\to\infty$ give the tail control for convergence in $\ell^1$. Ranking by mass is continuous at sequences with distinct positive masses, in the sense needed here. For finitely many leading masses use their positive separation and then bound the remaining error by the two tail masses. The limiting positive masses have no ties almost surely. The labels remain independent uniform after ranking, since reordering depends only on the masses. We have proved the desired joint law for fixed classes of ideals.
+
+
+\section{Return to rational points}\label{sec:return}
+\subsection{Norms, fixed shifts and summable errors}
+In the ideal law, replacing a prime $\mathfrak q$ of $K_i$ by its ideal norm to $F$ replaces it by $f(\mathfrak q/\fp)$ occurrences of $\fp$. This has no limiting effect. Indeed prime ideals of relative degree greater than one have
+\[
+ \sum_{f(\mathfrak q/\fp)>1}
+   \frac{1+\log\Nm\mathfrak q}{\Nm\mathfrak q}
+   \ll \sum_\fp\frac{1+\log q_\fp}{q_\fp^2}<\infty .
+\]
+Using the uniform divisibility bound also for powers, the expected change in the count is $O(1)$ and the expected mass affected is $O(1/L_y)$. The changes vanish in the normalized counts and in the mass partition, using the tail and no-tie argument above.
+
+Fix $D,\bm$ in \eqref{eq:transfer} and put $y=X/R$ with $R=Y_D N(\bm)$. Under the ideal model the marked primes of the extra ideals $\mathfrak m_i$ have bounded count and mass $O_{\bm}(1/L)$. The ratios $L_y/L$ and $\log\log y/\log\log X$ tend to one, with $\log\log y-\log\log X=o(1)$. The gap in \eqref{eq:product} is exactly $U_y$. Consequently for each fixed class tuple, record and extra ideals, the three nonrecord variables have the same joint limit as in Section~\ref{sec:idealprob}. Tests on arbitrary ideals use occurrences counted with multiplicity. This agrees with the required test on the squarefree labelled ideals of the points.
+
+Divide \eqref{eq:transfer} by $X L^{b-1}$ and first restrict to finitely many $(D,\bm)$. Decompose $\prod_i\psi_i$ into its values on the finitely many tuples of ideal classes. The joint limit just obtained is common to all classes, and the total mass for each tuple tends to $(\prod_i\alpha_i)/((b-1)!R)$. Hence the class sum keeps precisely the same characters as in the leading coefficient of \eqref{eq:PD}. For bounded continuous tests the discarded terms are bounded in absolute value by a constant times the tail of $\sum |R_\chi(D,\bm)|/R$, uniformly for large $X$. This tends to zero by \eqref{eq:abs}. Normalizing by $c_*$ proves Theorem~\ref{th:joint}. Summing the ranked masses by label is a continuous operation in the chosen topology. Equation \eqref{eq:lip} identifies that marginal as the uniform simplex law. This proves all of Corollary~\ref{cor:shares}.
+
+\subsection{A large-prime probability}
+\begin{cor}\label{cor:largest}
+For $1/2\le a<1$ the limiting probability that some single finite prime contributes more than $a\log B$ to $\log H(P)$ is
+\begin{equation}\label{eq:large}
+ b\int_a^1\frac{(1-x)^{b-1}}x\,dx
+  =b\left(-\log a-\sum_{j=1}^{b-1}\frac{(1-a)^j}{j}\right).
+\end{equation}
+The probability with a particular shortest orbit required is $1/b$ times this number.
+\end{cor}
+\begin{proof}
+The recorded contributions together have size $r\log Y_D=o_{\Prob}(\log B)$ by Corollary~\ref{cor:tail}. At most one mass can be strictly larger than $a$. In the limiting ranked law, a mass chosen proportionally to its size has density $b(1-x)^{b-1}$ by the construction in Section~\ref{sec:idealprob}. To justify the passage from the finite sample, for any bounded continuous test on $[0,1]$ its size-weighted sum is continuous under $\ell^1$ convergence of the masses, and their limiting total is one. Integrating the size-biased density against $\one_{x>a}/x$ gives the probability, with no atom at the threshold. Integrating after expanding $(1-x)^{b-1}/x$ gives the last formula. Uniform marking gives the refinement.
+\end{proof}
+
+
+\subsection{Lower-order terms for the large-prime probability}\label{sec:lower}
+The limit in \eqref{eq:large} can take effect very slowly. We derive a correction from the height polynomials. This also distinguishes the role of each orbit in the presence of a class obstruction.
+
+For label $i$ write $\mathcal H_i=\im\rho_i$. Define $N^{(i)}(y)$ by counting all valuation tuples of height at most $y^r$ in \eqref{eq:height} with class in $\mathcal H_i$ instead of class zero. Give each tuple weight $c/|\mathcal H_i|$ per coset tag. It is the character expression with only characters trivial on $\mathcal H_i$ retained and the original factor $c/|\cB|$. By the proof of Theorem~\ref{th:tv},
+\[
+ N^{(i)}(y)=y P^{(i)}(\log y)+O_\eta(y^{1-\eta}),\qquad
+ P^{(i)}(v)=\sum_{j=0}^{b-1}p_{ij}v^j,\qquad p_{i,b-1}=c_*.
+\]
+All the characters contributing to the leading coefficient are retained. Lower coefficients may change. Define
+\[
+ E_i(v)=e^{-v}N^{(i)}(e^v)-P^{(i)}(v),\qquad
+ \mu_{ik}=\int_0^\infty v^k E_i(v)\,dv,\qquad
+ F_j(a)=\int_0^{1-a}\frac{x^j}{1-x}\,dx .
+\]
+These moments exist by the power saving. For fixed $1/2\le a<1$, let $M_i(X,a)$ be the number of points in our cutoff with some prime of label $i$ having $q_\fp>X^a$.
+\begin{prop}\label{prop:lower}
+For every integer $m\ge0$ one has
+\begin{equation}\label{eq:asym}
+ \frac{M_i(X,a)}X
+   =\sum_{j=0}^{b-1} p_{ij}L^j F_j(a)
+        +\sum_{k=0}^{m-1}\frac{\mu_{ik}}{L^{k+1}}
+        +O_{m,a}(L^{-m-1}).
+\end{equation}
+For the probability in \eqref{eq:large}, sum these expansions over $i$ and divide by $P(L)=\sum_D P_D(L)$. The contribution of recorded primes is smaller than every inverse power of $L$.
+\end{prop}
+\begin{proof}
+For each such large prime remove its shortest vector. The remaining tuple has size at most $X/q_\fp<q_\fp$, so is automatically zero at that good prime. At most one such prime exists. For a fixed remaining tuple of size $t=H^{1/r}$, the prime sum required for character $\chi$ is the sum of $h_{\chi,i,\fp}$ over $X^a<q_\fp\le X/t$. By the fixed-field prime ideal theorem in ideal classes, or effective Chebotarev for the Hilbert class field \cite{LO},
+\[
+ \sum_{q_\fp\le z,\ \fp\notin S} h_{\chi,i,\fp}
+  =\one_{\psi_i=1}\operatorname{Li}(z)+O(z e^{-c_1\sqrt{\log z}}).
+\]
+Indeed it sums exactly the relative degree-one prime ideals with the class phase $\psi_i$. Higher relative degrees cost $O(\sqrt z)$ by the linear bound on ideals of $F$. The fields are fixed, so a possible fixed exceptional real zero is absorbed in the error.
+
+One sums over $t\le X^{1-a}$, including tuples before imposing any class condition. Their unrestricted count up to $t$ is $O(t(1+\log t)^{b-1})$ by the trivial-character convolution, so the total prime theorem error is $O(X e^{-c_2\sqrt L})$ after partial summation and a decrease of $c_2>0$. The main term keeps $\psi_i=1$ and integrates the relaxed count. Dividing by $X$ gives
+\[
+ \frac1X\int_{X^a}^X N^{(i)}(X/t)\,\frac{dt}{\log t}
+ =\int_0^{(1-a)L}\frac{P^{(i)}(v)+E_i(v)}{L-v}\,dv .
+\]
+The polynomial gives the first sum in \eqref{eq:asym}. Expand the denominator against $E_i$ to $m$ terms. The remainder is bounded by $v^m/(a L^{m+1})$ on the interval and the moment tails are exponentially small. This proves the expansion. Corollary~\ref{cor:tail} bounds the probability that the recorded factors together exceed $X^a$ by $O(X^{-a\delta})$. Finally the denominator error in Theorem~\ref{th:tv} is also negligible to every logarithmic order.
+\end{proof}
+
+
+\section{Changes of the height at logarithmic scale}\label{sec:tilt}
+Write $\Phi_w$ for the support function in \eqref{eq:height}, with $w$ its ray values. Let $v$ be a fixed invariant real perturbation, linear on the same cones via its support function $\Phi_v$. Assume $w+v/\log B$ is admissible for all large $B$, and write $H_B'$ for the corresponding fan height. The shortest orbits and their labels are always those at the reference $w$. Put
+\[
+ \gamma_i=\Phi_v(u_i)/r^2,\qquad
+ J(\gamma)=\int_{\sum x_i=1,\ x_i\ge0}e^{-\gamma\cdot x}\,d\sigma_b(x).
+\]
+\begin{theorem}\label{th:tilt}
+With $X=B^{1/r}$ as before, one has
+\[
+ \#\{P\in\Omega:H_B'(P)\le B\}
+     \sim c_* X(\log X)^{b-1} J(\gamma).
+\]
+For the perturbed samples, keeping the original prime labels and masses, the limiting partition law of Theorem~\ref{th:joint} is multiplied by the density $e^{-\gamma\cdot W}/J(\gamma)$, where $W$ is its vector of label shares. The record, the normal vector and the perturbed gap $\log(X/(H_B')^{1/r})$ retain their original independent limits and are independent of the tilted partition. The count equivalence is uniform on compact sets of perturbations for which admissibility holds uniformly.
+\end{theorem}
+\begin{proof}
+We have $|\Phi_v|\le C_v\Phi_w$ by checking rays. There is a fixed $c_0>0$ such that every point in the perturbed cutoff is in the reference sample at $X'=Xe^{c_0}$. Indeed $\log H_B'\ge(1-C_v/\log B)\log H$. Increase $c_0$ so $c_0+\gamma\cdot x>0$ throughout the simplex. For the enlarged sample let $U'$ and $W'$ denote the gap and shares defined with $X'$. By linearity and \eqref{eq:product},
+\[
+ \frac1r\log\frac{H_B'(P)}{H(P)}
+   =\frac{\log X'}{\log X}\,\gamma\cdot W'
+       +O_v\left(\frac{\log Y_D}{\log B}\right).
+\]
+The last term tends to zero in probability by Corollary~\ref{cor:tail}. Inclusion in the new sample is exactly the inequality that $U'$ exceed or equal $c_0$ plus this log ratio. The limiting boundary has measure zero by the independent continuous exponential law. The limiting acceptance probability conditional on the partition is $e^{-c_0-\gamma\cdot W}$. The reference count at $X'$ contributes a factor $e^{c_0}$ relative to the leading scale at $X$. Conditional on acceptance the excess of the exponential over the threshold is again an independent exponential. Replacing the enlarged normalizations by the original ones has vanishing effect. This proves the assertions, including uniformity by applying the same reasoning to any convergent sequence in a compact parameter set.
+\end{proof}
+
+\section{Explicit examples and checks}\label{sec:examples}
+Let $K=\Q(i)$ and write $T$ for the square of its norm-one torus. Choose the hexagonal fan with three opposite pairs generated by $(1,0)$, $(0,1)$ and $(1,1)$. Its support function is
+\[
+ \Phi(k,l)=\max(|k|,|l|,|k-l|).
+\]
+Count all points of $T(\Q)$, take $S=\{2\}$, and first use the identity map. Only split primes $p\equiv1\bmod4$ carry nonzero valuations. For $j\ge1$ there are $6j$ vectors of length $j$, by the six edges of a hexagon of side $j$. There are three shortest orbits, each an antipodal pair. The class obstruction is trivial and the torsion factor is $16$. Thus $r=1$, $b=3$, $r_2=2$, $D_0=6$. Theorem~\ref{th:tv} gives an error $O_\eps(B^{5/6+\eps})$ summed over \emph{all} records. For this example the probability of having no valuation of length two or more tends to
+\begin{equation}\label{eq:nodefect}
+ \prod_{p\equiv1\bmod4}
+ \frac{1+6/p}{1+6p^{-1}/(1-p^{-1})^2}.
+\end{equation}
+The limiting probability of one prime supplying more than half of $\log B$ is $3(\log 2-5/8)$. The logarithmic share of a particular shortest orbit has density $2(1-x)$ on $[0,1]$. The same marginal applies to a mark that agrees with the orbit indicator on the shortest vectors and is bounded by a constant times the length on the other vectors. This follows since the difference in normalized marks is $O(\log Y_D/\log X)$.
+
+For comparison use the isogeny $(u,v)\mapsto(u^2v,v^2)$ on the same torus. Its image lattice is $\{(2a+c,2c):a,c\in\Z\}$. The shortest pairs have representatives $(2,0),(1,2)$ of length two. Thus $r=2$, $b=2$, and the limit in \eqref{eq:large} at $a=1/2$ is $2(\log 2-1/2)$. The change in this probability is governed by $b$ even though the dimension has stayed fixed. Under the map $(u,v)\mapsto(u^4,v)$ only the vertical pair is shortest and the corresponding probability is $\log 2$.
+
+The companion script computes the exact multiplicities for the first example by a prime-factor recurrence. At each height the number of labelled primes of a chosen label can also be tested by a binomial distribution conditional on the total number of primes of exponent one, since all three labels have two choices. The script compares the recurrence with direct valuation enumeration at small bounds. These are arithmetic checks at finite height. In particular a numerical normal approximation at feasible bounds would be a weak test because $\log\log X$ grows slowly.
+
+
+\subsection{A class obstruction that remains visible}
+Take $K=\Q(\sqrt{-23})$, the square fan on a product of two norm-one tori and $A(u,v)=(u^2,v)$. Only the vertical pair is shortest. Use $S=\{23\}$ and the identity coset. Write $\alpha=(1+\sqrt{-23})/2$. The prime $2$ splits, and either ideal over it has order three in the class group. Indeed the norm $a^2+ab+6b^2$ cannot be two, while $1+\alpha$ has norm eight and is not divisible by the rational integer two. Its ideal must be a cube of one of the two primes. The first-coordinate source valuation $k$ at a chosen prime over two has ideal class contribution $[\mathfrak p]^{2k}$, because the conjugate valuation is $-k$.
+
+Compare records with all bad vectors zero and just one nonzero recorded vector at two. The target vector $(2,0)$ has source exponent one and is impossible, since unrecorded primes only affect the second coordinate. The target vector $(6,0)$ is admissible. Relative to the empty record its limiting weight is $2^{-6}/(1+2/2)=1/128$ by \eqref{eq:pi}. The record law therefore contains information that would be lost by discarding ideal classes.
+
+\subsection{Why the limit is difficult to see in finite counts}
+Return to the Gaussian identity example. Put $P(L)=c_2 L^2+c_1 L+c_0$. All relaxed polynomials equal $P$. By Proposition~\ref{prop:lower}, for $a=1/2$ the probability of a prime contributing more than half the logarithmic cutoff equals
+\begin{equation}\label{eq:approx}
+ \frac{3\left[(\log2-5/8)c_2 L^2+(\log2-1/2)c_1 L+(\log2)c_0\right]}
+      {c_2 L^2+c_1 L+c_0} + O(L^{-3}).
+\end{equation}
+The coefficients here can be computed without using any counts. Let $Z(s)=\sum_P H(P)^{-s}$ for this example. Write
+\[
+ G(s)=(s-1)^3 Z(s)/s,\qquad Z(s)=16\zeta_K(s)^3 E(s).
+\]
+Then $c_1/c_2=2G'(1)/G(1)$ and $c_0/c_2=G''(1)/G(1)$ by partial summation of Theorem~\ref{th:tv}. For $x=p^{-s}$ the factors of $E$ are
+\[
+ E_p(s)=
+ \begin{cases}
+ (1+4x+x^2)(1-x)^4,& p\equiv1\bmod4,\\
+ (1-x^2)^3,&p\equiv3\bmod4,\\
+ (1-x)^3,&p=2 .
+ \end{cases}
+\]
+The first two logarithmic derivatives converge absolutely near one. Using primes up to $10^7$ and the Euler transform of the Dirichlet beta series gives the indicative ratios $12.908$ and $26.475$. The tail of derivative order $j=1,2$ after $T$ is $O((1+\log T)^j/T)$ by comparison with the sum over all integers. The displayed approximations are floating-point illustrations, without interval certification or fitted parameters.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$B$ & Point count & Large prime & Formula \eqref{eq:approx} & No long vector\\
+\midrule
+$10^3$&32\,752&0.77088&0.71300&0.78017\\
+$10^4$&473\,008&0.68680&0.61376&0.80191\\
+$10^5$&6\,305\,008&0.56528&0.54696&0.77289\\
+$10^6$&80\,799\,664&0.51946&0.49891&0.76301\\
+$10^7$&1\,010\,206\,672&0.47218&0.46270&0.75335\\
+\midrule
+Limit&&0.20444&0.20444&$\approx0.66851$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column is the exact-count ratio rounded for display. The fourth omits the error in \eqref{eq:approx}. The final column concerns \eqref{eq:nodefect}. The slow approach of these statistics is compatible with logarithmic lower-order terms. The table gives no effective threshold for a prescribed relative error.
+
+
+\paragraph{Limits of the results.}
+The proof uses compactness at infinity to obtain a finite class obstruction with finite kernel. We have not treated general branched covers, noncompact archimedean tori or arbitrary changes of the local metric. The power rate in \eqref{eq:tv} concerns the counting polynomial for the records. We do not assert that rate for the normal or Poisson--Dirichlet law. The joint limit and its scope require independent review.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AKM} R. Arratia, F. Kochman and V. S. Miller, \emph{Extensions of Billingsley's theorem via multi-intensities}, \href{https://arxiv.org/abs/1401.1555}{arXiv:1401.1555}.
+\bibitem{BT} V. V. Batyrev and Y. Tschinkel, \emph{Manin's conjecture for toric varieties}, \href{https://arxiv.org/abs/alg-geom/9510014}{arXiv:alg-geom/9510014}.
+\bibitem{Bon} N. Bongiorno, \emph{Multi-height analysis of rational points of toric varieties}, \href{https://arxiv.org/abs/2412.04226}{arXiv:2412.04226}.
+\bibitem{ELS} D. El-Baz, D. Loughran and E. Sofos, \emph{Multivariate normal distribution for integral points on varieties}, \href{https://arxiv.org/abs/2001.10970}{arXiv:2001.10970}.
+\bibitem{GL} S. R. Garcia and E. S. Lee, \emph{Unconditional explicit Mertens' theorems for number fields and Dedekind zeta residue bounds}, \href{https://arxiv.org/abs/2007.10313}{arXiv:2007.10313}.
+\bibitem{Hua} Z. Huang, \emph{Equidistribution of rational points and the geometric sieve for toric varieties}, \href{https://arxiv.org/abs/2111.01509}{arXiv:2111.01509}.
+\bibitem{LO} J. C. Lagarias and A. M. Odlyzko, \emph{Effective versions of the Chebotarev density theorem}, in Algebraic Number Fields, Academic Press, 1977, pp.~409--464.
+\bibitem{Suth} A. V. Sutherland, \emph{The analytic class number formula}, MIT 18.785, 2018, \href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes19.pdf}{Lecture 19}, proof of Theorem 19.8.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152D43}\definecolor{teal}{HTML}{00635D}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Natural boundaries of toric heights},pdfauthor={Ma Yicen, research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{teal}{Arithmetic geometry}}\rhead{\small\textcolor{ink}{Natural boundaries of toric heights}}\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.2ex}{1.6ex \@plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.3ex \@plus -1ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\large\bfseries\color{teal}}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\A}{\mathbb A}
+\newcommand{\N}{\mathcal N}\newcommand{\I}{\mathcal I}\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}\newcommand{\ds}{\displaystyle}
+\newcommand{\one}{\mathbf 1}\newcommand{\av}{\mathop{\mathbb E}}
+\newcommand{\pr}{\mathrm{prim}}\newcommand{\rr}{\mathrm{rad}}
+\newcommand{\adj}{\operatorname{adj}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\htx}{H_x}\newcommand{\htv}{H_v}
+\newcommand{\sm}{\mathfrak S}
+\newcommand{\bn}{\mathbf n}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Llog}{\mathcal L}
+\newcommand{\Jlog}{\mathcal J}
+\newcommand{\T}{\mathsf t}
+\newcommand{\pin}{\mathop{\prod}\limits}
+\newcommand{\vip}{\vspace{2pt}}
+\setlength{\emergencystretch}{2.2em}
+\allowdisplaybreaks[2]\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cC}{\mathcal C}
+
+
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\res}{\operatorname{Res}}
+
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Of}{\mathcal O}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Sg}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\hexn}{\Phi}
+\newcommand{\Dloc}{\mathcal D}
+\newcommand{\ssigma}{\sigma}
+\newcommand{\Phic}{\mathfrak C}
+\newcommand{\bfx}{\mathbf X}
+\newcommand{\Rsc}{\operatorname{Res}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\bm}{\mathbf m}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\Sig}{\Sigma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal} RESEARCH DRAFT\hfill 17 DECEMBER 2026}\par
+\vspace{4mm}
+\noindent{\color{ink}\LARGE\bfseries Natural boundaries and rigidity\\[3pt] of toric height weights\par}
+\vspace{3mm}
+\noindent Ma Yicen \quad{\small\color{teal} AI-assisted manuscript for independent review}\par
+\vspace{3mm}
+\noindent\textbf{Abstract.}
+For a smooth toric Fano variety over a totally real field assume the dense torus is compact at every real place. We use the invariant fan metric of an arbitrary invariant ample real divisor with symmetric ray weights. On the dense torus the height zeta function is meromorphic on the whole plane exactly when the geometric fan is a product of line fans. Otherwise the imaginary axis is a natural boundary. For isogeny images we prove a rigidity theorem. To avoid a natural boundary, every del Pezzo block must have commensurable weights and the image lattice must separate across the rational weight classes. On every indecomposable part of the fan and lattice together, only an effectively finite set of weight ratios can escape the local obstruction. We give an exact test in the quadratic norm-one case with trivial square class subgroup, and an all-dimensional anticanonical criterion for odd-index sublattices of products of lines.
+
+\section{Statements and scope}
+Let $F$ be totally real and let $T/F$ be a torus of dimension $d>0$ with $T(F_v)$ compact at every infinite place. Let $\Sigma$ be the geometric fan of a smooth projective toric Fano compactification. Complex conjugation acts as $-I$ on the cocharacter lattice $N$, since its fixed subspace gives the real split rank. Thus rays occur in opposite pairs. Write $v_i,-v_i$ for their primitive generators, $1\le i\le m$. We allow positive real numbers $w_i$ constant on Galois orbits of pairs such that the function $\Phi_w$ linear on each cone, with values $w_i$ at both rays, is strictly convex across all walls. The anticanonical case is $w_i=1$. We use the associated relative fan height $H_w$ over $F$, made explicit in Section~\ref{sec:global}.
+
+Let $A:T'\to T$ be an isogeny, write $M=AN'\subset N$ for its cocharacter image and let $\Omega$ be a nonempty finite union of rational translates of $A(T'(F))$. The isogeny is the same for all translates. Points of the target are counted once. Set
+\[
+ Z_{\Omega,w}(s)=\sum_{P\in\Omega}H_w(P)^{-s},\qquad
+ \Theta_{M,w}(s)=\sum_{v\in M}e^{-s\Phi_w(v)} .
+\]
+The latter is a local function, initially on $\Re s>0$. At completely split principal primes the first series will involve copies of the second. A natural boundary here means that no point of the imaginary axis admits meromorphic continuation across it.
+
+\begin{theorem}[The ambient torus]\label{th:amb}
+For $\Omega=T(F)$ and every weight choice as above, the height zeta function continues meromorphically to the whole plane if the geometric fan is that of $(\PP^1)^d$. For every other geometric fan it is meromorphic on $\Re s>0$ and has the imaginary axis as a natural boundary.
+\end{theorem}
+
+The classification of centrally symmetric smooth Fano fans \cite{Ewald} gives a direct sum of lattices with a product of line fans and fans $V^{2n}$, $n\ge1$, defined in Section~\ref{sec:local}. We call these the factors of the fan. Group the ray pairs into classes $C$ by $i\sim j$ when $w_i/w_j\in\Q$. If each fan factor is contained in one class, write $N_C$ for the sum of the corresponding factor lattices. A lattice separates across such a partition when $M=\bigoplus_C (M\cap N_C)$.
+
+\begin{theorem}[Local rigidity]\label{th:rig}
+For any full-rank sublattice $M$ and any admissible real weights, $\Theta_{M,w}$ is zero-free in $\Re s>0$ if and only if all three conditions hold.
+\begin{enumerate}
+\item All weights in each factor $V^{2n}$ are pairwise commensurable.
+\item The lattice $M$ separates across the rational weight classes.
+\item In each class, divide the weights by their common real scale to obtain relatively prime positive integers. The resulting one-variable length series for $M\cap N_C$ has cyclotomic numerator after clearing its ray denominators.
+\end{enumerate}
+In the arithmetic setting, failure of any one of these conditions gives a natural boundary for $Z_{\Omega,w}$. This assertion holds for arbitrary Galois action compatible with the stated hypotheses.
+\end{theorem}
+
+\begin{theorem}[Finitely many possible exceptional ratios]\label{th:finite}
+Fix the geometric fan and $M$. Partition its factors as finely as possible so that $M$ separates across the parts. On each part, the positive ample weights for which the corresponding local series is zero-free form an effectively computable finite union of rays through positive rational vectors, possibly empty. On the full fan the zero-free set is the product of these choices with an independent positive scale on each part. In applying this statement to an $F$-torus one imposes the Galois equalities on the resulting weights.
+\end{theorem}
+The finest partition exists because the associated coordinate projections commute. If the projections for two partitions preserve $M$, their products preserve it for the common refinement. In particular, on an indecomposable part with at least two freely varying pairs the exceptional set has measure zero. Finiteness here concerns ratios for a fixed lattice. The theorem gives no bound independent of $M$.
+
+\begin{cor}\label{cor:all}
+The following consequences hold.
+\begin{enumerate}
+\item For the product of line fans and pairwise incommensurable weights, whole-plane continuation holds exactly for $M=\bigoplus_i a_i\Z e_i$. In all other cases the imaginary axis is a natural boundary.
+\item The same dichotomy holds for the anticanonical height on the product of line fans when $[N:M]$ is odd, in every dimension.
+\item For $T$ a power of an imaginary quadratic norm-one torus over $\Q$ with $\Cl(K)^2=1$, the three local conditions are necessary and sufficient for whole-plane continuation for every isogeny and all the weights above. In particular this gives a finite test over $\Q(i)$.
+\end{enumerate}
+\end{cor}
+
+\paragraph{Context.}
+The ambient Manin asymptotic for toric varieties is due to Batyrev and Tschinkel \cite{BT}. Meromorphic continuation of Euler products and natural boundaries have a long history, surveyed in \cite{Alb}. An earlier example for a height zeta function is \cite{BD}. We use the multivariable Kronecker theorem of Boyd \cite{Boyd} and quantitative approximation of Mahler measure due to Brunault, Guilloux, Mehrabdollahei and Pengo \cite{BGMP}. The issue here is to identify what the cyclotomic alternative forces on the fan and the lattice, including when the weights have additive relations. A previous working draft \cite{Prev} treated surfaces with anticanonical weights. We give the arguments used here independently. The results concern the open torus and the specified fan metrics. We make no claim of priority.
+
+\section{Local series and their zeros}\label{sec:local}
+A line factor has rays $\pm e$. A factor $V^{2n}$ has $2n+1$ pairs with representatives $v_0,\ldots,v_{2n}$, where $v_1,\ldots,v_{2n}$ are a basis and $v_0=-\sum_{j=1}^{2n}v_j$. Its cones are generated by disjoint positive and negative sets of these representatives of cardinalities at most $n$ each. Indeed the polar of the convex hull of the rays is $\{|y_i|\le1,\ \sum y_i=0\}$ in the coordinates $y_i$ of evaluation on the $v_i$. Its vertices have $n$ signs of each kind and one zero. Every maximal cone is unimodular. The product description used above follows from \cite{Ewald}. In a block put $S=\sum_i w_i$. The ample condition is precisely
+\begin{equation}\label{eq:ample}
+ \sum_{i\in I} w_i < S/2\qquad (|I|=n).
+\end{equation}
+In fact on a maximal cone the missing evaluation is the negative of the sum of the $2n$ signed evaluations. Its absolute value must be strictly less than the missing weight. Requiring both inequalities for every missing index gives \eqref{eq:ample}.
+
+\subsection{A polynomial with controlled support}
+For a vector $v\in N$ use its unique open cone and the strictly positive integral coefficients in that cone. Write $m_i(v)$ for the coefficient at the occupied sign of pair $i$, zero if absent. Let $a_i$ be the order of $v_i$ in $N/M$. In independent variables define
+\begin{equation}\label{eq:num}
+ P(\bx)=\prod_i(1-x_i^{a_i})\sum_{v\in M}\prod_i x_i^{m_i(v)}.
+\end{equation}
+This is an integral polynomial of degree at most $a_i$ in each variable with constant term one. In each open cone choose the first positive residue representative in $[1,a_i]$ at every occupied ray and sum the tails geometrically. Unoccupied pairs leave the factor $1-x_i^{a_i}$. By opposite pairing,
+\begin{equation}\label{eq:mod2}
+ P(\bx)\equiv\prod_i(1-x_i^{a_i})\pmod2 .
+\end{equation}
+
+Let $\Gamma=\sum_i\Z w_i\subset\R$ and use a basis to identify it with $\Z^k$. Write $u_i$ for the coordinate vector of $w_i$, and $L:\R^k\to\R$ for the evaluation functional. It is injective on $\Z^k$. Let $P_\Gamma$ be obtained by $x_i=\bfx^{u_i}$. It has constant term one and all other exponents have strictly positive $L$-value. Call such a Laurent polynomial cyclotomic when it is a product of cyclotomic polynomials in monomials up to a unit $\pm\bfx^u$. We use \eqref{eq:mod2} also in this group ring.
+
+\begin{lemma}\label{lem:measure}
+The following are equivalent.
+\begin{enumerate}
+\item $\Theta_{M,w}(s)$ has no zero on $\Re s>0$.
+\item The logarithmic Mahler measure $m(P_\Gamma)$ is zero.
+\item $P_\Gamma$ is cyclotomic.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The last two statements are equivalent by Boyd's theorem \cite{Boyd}. In the third case every nonconstant binomial direction has nonzero evaluation by $L$, so the first follows. For the converse write the numerator along the exponential path as
+\[
+ f_\omega(s)=\sum_v p_v\,\omega^v e^{-s L(v)},\qquad
+ P_\Gamma=\sum_v p_v\bfx^v,\qquad \omega\in(S^1)^k.
+\]
+The first statement gives nonvanishing of $f_1$ on the right. The imaginary translates of $f_1$ approximate every $f_\omega$ locally uniformly by the density theorem for the linear flow on a torus. Each tends to one far to the right. Hurwitz's theorem thus gives nonvanishing for every phase. The Haar mean of $\log|f_\omega(\sigma+it)|$ is harmonic there and independent of $t$. It is affine in $\sigma$ and tends to zero at infinity, hence is zero.
+
+To pass to $\sigma=0$, choose a primitive integral functional positive on the other exponents by a rational approximation to $L$. Use it as the last coordinate in a unimodular substitution. In the last variable all resulting polynomials have constant coefficient one. The mean in that variable is continuous in the other phases and in $\sigma\ge0$ near zero. Indeed by Jensen's formula it is a sum of $\log^+$ of the moduli of the roots of the monic reciprocal polynomial, padded at zero if the degree drops. Root multisets vary continuously and the parameters range over a compact set. Integrating the other variables proves the claim.
+\end{proof}
+
+\begin{lemma}[Directions of the factors]\label{lem:directions}
+If $P_\Gamma$ is cyclotomic it has a factorization
+\begin{equation}\label{eq:sep}
+ P_\Gamma=\prod_C P_C(\bfx^{u_C}),
+\end{equation}
+where $u_C$ is the primitive positive direction of the vectors of class $C$, $u_i=h_i u_C$ with $h_i\in\Z_{>0}$, and $P_C$ has constant term one and degree $\sum_{i\in C}a_i h_i$.
+\end{lemma}
+\begin{proof}
+Normalize every factor to have positive direction and constant coefficient one. The initial term for $L$ shows that the remaining unit is one. In characteristic two a nonconstant cyclotomic factor in a primitive monomial remains nonconstant and has nonzero constant term. Over $\overline{\F}_2$ its irreducible factors in the Laurent ring are binomials $\bfx^u-c$ with $u$ primitive and $c\ne0$. This follows by extending $u$ to a basis. Two such binomials in nonparallel directions cannot be associates. Unique factorization applied to \eqref{eq:mod2} therefore forces each direction to be one of the $u_C$. It also gives equality of the degrees in each direction, since the leading coefficients are units.
+\end{proof}
+
+
+\section{The effect of additive relations between weights}\label{sec:geometry}
+Weights from different rational classes need not be linearly independent. For example $w_3=w_1+w_2$ is allowed. We isolate a class using exposed faces in the exponent lattice. The required faces are obtained with a single choice of ordering.
+
+\subsection{The face for one class}
+Choose a real linear functional $L'$ for which
+$\lambda_i=L'(u_i)/L(u_i)$ are distinct between different classes. Avoiding finitely many proper hyperplanes suffices. For $C$ take $L'-\lambda_C L$. This vanishes precisely on the class among the $u_i$ and is negative on preceding classes in the order of the $\lambda_i$. Suppose \eqref{eq:sep} holds. The initial polynomial of $P_\Gamma$ for this functional is a signed monomial times $P_C$. The earlier coordinates are taken at the upper endpoint $a_i$ of their degree interval, and the later ones at zero. The coefficient of the resulting corner with the class also at zero is a unit by \eqref{eq:sep}. Normalize it to one by removing the signed monomial. Divide the result by $\prod_{i\in C}(1-x_i^{a_i})$ with $x_i=z^{h_i}$ to obtain the rational function
+\[
+ T_C(z)=P_C(z)\Big/\prod_{i\in C}(1-z^{a_i h_i}).
+\]
+We compute it from the open cones in \eqref{eq:num}. Equivalently let earlier variables go to infinity and later variables to zero in that local rational series, and divide by the resulting constant term in the class variables. A later ray cannot be occupied. An earlier occupied ray contributes $-1$ from its positive tail if its residue is zero, and zero otherwise. The earlier residues therefore contribute no restriction on the remaining lattice membership. An earlier line factor gives an overall $-1$, removed by normalization.
+
+In a block $V^{2n}$ let $m_0$ be the number of earlier pairs and $l$ the number in the class. Take any signed choice from the class with $p$ positive and $q$ negative entries. The remaining contribution of this block to its coefficient, before normalization, is
+\begin{align}
+ &\sum_{\substack{a+b\le m_0\\p+a\le n,\ q+b\le n}}
+   (-1)^{a+b}\binom{m_0}{a,b,m_0-a-b}\notag\\
+ &\hspace{25mm}=(-1)^{m_0}
+  \left(1-\one_{p+m_0>n}-\one_{q+m_0>n}\right).
+ \label{eq:face}
+\end{align}
+The two excluded sets are disjoint because $p+q+m_0\le2n+1$. In the first excluded sum the summation over $b$ vanishes unless $a=m_0$, and conversely in the other sum. The same identity holds if $p>n$ or $q>n$, giving zero. The constant term has modulus one.
+
+Call $C$ the median class of this block when $m_0\le n<m_0+l$. Exactly one class has this property per block. For every other class the normalized weight in \eqref{eq:face} is identically one. In the median class set $k_0=n-m_0$, so $0\le k_0<l$. The normalized signed weight becomes
+\begin{equation}\label{eq:middle}
+ 1-\one_{p>k_0}-\one_{q>k_0}.
+\end{equation}
+To form $T_C$, sum over signed integer coordinates on the class, using the product of these normalized weights and the length $\sum_{i\in C}h_i|b_i|$. Impose the single lattice condition $\sum_{i\in C}b_i v_i\in M$. The formula is valid also when the class contains a full block. In that case \eqref{eq:middle} gives precisely its original cone rule.
+
+\subsection{Orders at one}
+For full support on the $l$ coordinates the sum of the signs in \eqref{eq:middle} is
+\[
+ 2\sum_{j=0}^{k_0}\binom lj-2^l .
+\]
+It vanishes precisely if $l=2k_0+1$. We call that case balanced. In a balanced class the weights are nonnegative, full support is forbidden and on any support omitting one index the number of allowed orientations is $\binom{2k_0}{k_0}$. This includes $l=1$, $k_0=0$.
+
+For a fixed support $J$ in a class, a fixed orientation and real $t$ tending to zero from above, the leading coefficient of the associated geometric sum at $x_i=e^{-tw_i}$ is
+\begin{equation}\label{eq:density}
+ t^{-|J|}\frac{1}{I_J\prod_{i\in J}w_i},\qquad
+ I_J=\left|\left\langle v_i+M:i\in J\right\rangle\right|
+       \quad\text{in }N/M.
+\end{equation}
+Indeed in the box of residues modulo $a_i$ the proportion mapping to zero is $1/I_J$, independently of the signs. In each $T_C$ the highest possible pole order is the number of coordinates in the class minus the number of balanced median blocks there. To attain this order we must omit exactly one coordinate in each balanced block and use all other coordinates. For each such support the orientation sum is a product of nonzero factors, with the same sign for every choice of omissions. Formula \eqref{eq:density} proves that this order is attained, even if the congruences couple the coordinates.
+
+By \eqref{eq:sep} the product of the class functions at $z=e^{-tL(u_C)}$ equals $\Theta_{M,w}(t)$. The latter has order $d$ at zero by summing over the maximal cones. Since $m-d$ is the number of del Pezzo blocks, the sum of the computed orders can equal $d$ only if \emph{every median block is balanced}.
+
+\subsection{Comparing the leading volumes}
+The leading coefficient of the original series is
+\begin{equation}\label{eq:vol}
+ \frac1{[N:M]}
+ \prod_{\rm lines}\frac2{w_i}
+ \prod_{V^{2n}}\frac{\binom{2n}{n}S}{\prod_{i\ {\rm in\ block}} w_i}.
+\end{equation}
+Each maximal support omits one index per del Pezzo block, and its unsigned generators form a basis. There are $\binom{2n}{n}$ allowed orientations per omitted index. For the product of the face functions every maximal support is again a basis when assembled over the classes. Its densities from \eqref{eq:density} multiply to at most $1/[N:M]$, since the class subgroups together generate $N/M$. In a block with a balanced median class of size $l=2k_0+1$ and weight sum $S_C$ within that block, the numerator $\binom{2n}{n}S$ in \eqref{eq:vol} is now replaced by
+\[
+ 2^{2(n-k_0)}\binom{2k_0}{k_0} S_C.
+\]
+This accounts for all orientations outside the median class.
+
+We show that this replacement strictly decreases the numerator whenever $k_0<n$. Write
+\[
+ R=\frac{4^{n-k_0}\binom{2k_0}{k_0}}{\binom{2n}{n}}
+   =\prod_{j=k_0+1}^n\frac{2j}{2j-1}.
+\]
+If $l\le n$, supplement the chosen $l$ weights by the $n-l$ largest remaining ones. Equation \eqref{eq:ample} gives
+\[
+ S_C+\frac{n-l}{2n+1-l}(S-S_C)<S/2,\qquad
+ S_C/S<(k_0+1)/(n+1).
+\]
+But $2j/(2j-1)\le(j+1)/j$, so $RS_C<S$. If $l>n$, the largest $n$ weights of the class have sum at least $n S_C/l$. Thus $S_C/S<l/(2n)$ and $R\le 2n/(2k_0+1)$ by pairing each numerator except the last with the next denominator. Again $RS_C<S$. An entire block gives equality. All leading contributions are now positive. A single proper median class would contradict \eqref{eq:vol}. This proves the first condition of Theorem~\ref{th:rig}.
+
+Each class now consists of entire fan factors, and the computed face function is the length series of $M\cap N_C$ with the class weights. Their product counts exactly the direct sum of these sublattices. If this were a proper sublattice of $M$ the sum would be strictly smaller at every positive real $s$. Thus $M$ separates. The class numerators in \eqref{eq:sep} are cyclotomic and taking out a common scale in each class preserves zero-freeness. Conversely the three conditions immediately give a product of zero-free series. This proves the local equivalence in Theorem~\ref{th:rig}.
+
+
+\section{An obstruction for every ample weight on a del Pezzo block}
+Write $D(z)=(1+z)/(1-z)$. We first record a one-variable fact that also helps in the lattice case.
+
+\begin{lemma}\label{lem:D}
+Let $R$ be rational, with $R(0)=1$, cyclotomic numerator and denominator, and reduction $R\equiv1$ as a formal series modulo two. Then
+\[
+ R(z)=\prod_{j\ge1}D(z^j)^{b_j}
+\]
+with finitely many nonzero integral exponents. If $J$ is the largest such index, then $R$ has a zero or pole at $e^{i\pi/J}$.
+\end{lemma}
+\begin{proof}
+Write $R=\prod_j(1-z^j)^{c_j}$ by cyclotomic inversion, with finitely many integral $c_j$. For every odd $h$ the reduction gives $\sum_{i\ge0}2^i c_{2^i h}=0$. Indeed after collecting odd indices the multiplicity at a primitive odd root is the sum over its odd multiples, so descending inversion gives the claim. Since $D(z^j)=(1-z^{2j})/(1-z^j)^2$, one successively eliminates the highest powers of two in each chain. The remaining exponent at the odd index is zero by the displayed identity. At a primitive $2J$-th root no smaller index contributes and $D(z^J)$ has a simple zero.
+\end{proof}
+
+\begin{prop}\label{prop:block}
+For a block $V^{2n}$ and its full lattice every positive ample integer weight vector gives a local series with a zero in the open disk in the variable $z$.
+\end{prop}
+\begin{proof}
+Put $x_i=z^{w_i}$ and $B=\max w_i$. With $m=2n+1$ the series is
+\[
+ R(z)=\frac{\sum_{I\subseteq[ m ]}\epsilon_I\prod_{i\in I}x_i}
+                {\prod_i(1-x_i)},\qquad
+ \epsilon_I=\begin{cases}1& |I|\le n,\\-1&|I|>n.\end{cases}
+\]
+The formula follows by inclusion-exclusion on the occupied set as in \eqref{eq:face}. Since the sum of any $n+1$ weights is strictly greater than $S/2>B$, the series coincides with $\prod_i D(z^{w_i})$ through degree $B$.
+
+We claim that $R$ has neither zeros nor poles at $z=e^{i\theta}$ for $0<\theta\le\pi/B$. To see this, expand the numerator by the Fourier basis on subsets. The coefficient at a set of size $l$ is
+\[
+ c_l=2^{-m}\sum_I\epsilon_I(-1)^{|I\cap J|}\quad (|J|=l).
+\]
+It vanishes for even $l$ by complementation. For $l=2j+1$ it equals
+\[
+ 2^{1-m}[x^n](1-x)^{2j}(1+x)^{2n-2j}.
+\]
+This follows by summing the coefficients up to $n$ of $(1-x)^l(1+x)^{m-l}$. The displayed coefficient has strict sign $(-1)^j$, as is seen by integrating on the unit circle after multiplication by $x^{-n}$. The integrand is $(-1)^j 2^{2n}\sin^{2j}(\theta/2)\cos^{2n-2j}(\theta/2)$. Fourier inversion gives
+\[
+ R=\sum_{J} c_{|J|}\prod_{i\notin J}D(x_i).
+\]
+On our arc $D(x_i)=i\cot(w_i\theta/2)$. Each surviving term has sign $(-1)^n$ or is zero, with a nonzero term for $J=[m]$. There is no pole on that arc.
+
+If no zero were inside, the reciprocal of the numerator, monic with integral coefficients, would have all roots of modulus at most one. Kronecker's theorem would give a cyclotomic numerator. Lemma~\ref{lem:D} applies by opposite pairing. Its exponents through degree $B$ are forced by the first $B$ coefficients since $D(z^j)=1+2z^j+\cdots$. In particular $b_B>0$ and $J\ge B$. This contradicts the zero-free arc.
+\end{proof}
+
+The full-lattice series of a product is the product of the individual series, each holomorphic on the right. For a del Pezzo block with incommensurable weights Theorem~\ref{th:rig} already gives a zero. For commensurable weights apply Proposition~\ref{prop:block}. Thus a single such block suffices for the local obstruction, even if weights in different factors satisfy relations.
+
+\section{An odd-index theorem in any dimension}\label{sec:odd}
+\begin{prop}\label{prop:odd}
+Let $M\subset\Z^d$ have odd index. For $\ell(v)=\sum_i|v_i|$, the series $\sum_{v\in M}z^{\ell(v)}$ has no zero in $|z|<1$ exactly when $M$ is the direct sum of its axis intersections.
+\end{prop}
+\begin{proof}
+Let $a_i\Z e_i$ be the axis intersections and $g_i\Z$ the projections. All $a_i$ are odd and $g_i\mid a_i$. Write $C=M/\bigoplus_i a_i\Z e_i$ and represent its elements by $0\le r_i<a_i$. The cleared polynomial is
+\[
+ P(z)=\sum_{r\in C}\prod_i(z^{r_i}+z^{a_i-r_i}).
+\]
+Each bracket is divisible by $1+z^{g_i}$ since $r_i$ is a multiple of $g_i$ and $a_i/g_i$ is odd. Put
+\[
+ Q=P/\prod_i(1+z^{g_i}),\qquad
+ Q_0=\prod_i (1-z^{a_i})/(1-z^{g_i}).
+\]
+These are monic integral polynomials with constant term one. They agree modulo two by \eqref{eq:mod2}. We compare their second logarithmic derivatives using
+\[
+ V(U)=12\frac{d^2}{dt^2}\log U(e^t)\bigg|_{t=0}.
+\]
+For $P$, normalize by $P(1)$ and choose a uniform $r\in C$, then independently choose each of $r_i,a_i-r_i$ with probability one half. The exponent has conditional mean $\sum a_i/2$ independent of $r$, and conditional variance $\sum_i(r_i-a_i/2)^2$. Each $r_i$ is uniform on the multiples of $g_i$ in its range. Summing the squares gives
+\[
+ V(P)=\sum_i(a_i^2+2g_i^2),\qquad
+ V(Q)=\sum_i(a_i^2-g_i^2)=V(Q_0).
+\]
+The last identity follows also from the uniform law on $0,g_i,\ldots,a_i-g_i$.
+
+If the series has no interior zero, $Q$ is cyclotomic as in Proposition~\ref{prop:block}. The polynomial $Q_0$ is a product only of odd-index cyclotomic polynomials and neither polynomial vanishes at one. For the $m$-th cyclotomic polynomial $\Phic_m$, $m>1$, one has
+\[
+ V(\Phic_m)=J_2(m)=m^2\prod_{p\mid m}(1-p^{-2}).
+\]
+Indeed $V((1-z^m)/(1-z))=m^2-1$ and M\"obius inversion gives the formula. At each odd index $u$ reduction modulo two fixes the weighted sum of multiplicities of $\Phic_{2^i u}$, with weights $\varphi(2^i)$ for $i\ge0$. Distinct odd indices have disjoint reduced root sets. There is no contribution at $u=1$ since $Q_0(1)$ is odd. For $u>1$ we have
+\[
+ J_2(2^i u)=J_2(2^i)J_2(u),\qquad
+ J_2(2^i)>\varphi(2^i)\quad(i>0).
+\]
+Thus $Q_0$ has the unique minimum of $V$ among cyclotomic lifts of these multiplicities. Equality forces $Q=Q_0$. It follows that the length series equals $\prod_i D(z^{g_i})$, the series of the projection lattice $\bigoplus_i g_i\Z e_i$. The inclusion of $M$ into this lattice must be equality by positivity. The converse follows directly by multiplication.
+\end{proof}
+
+The proof also applies to integral coordinate weights $w_i$ with all $a_i w_i$ odd, by replacing $M$ by $\operatorname{diag}(w_i)M$. The periodic denominators of even index require separate analysis.
+
+
+\section{An effective finiteness argument}\label{sec:finite}
+We prove Theorem~\ref{th:finite}. Work on a single part of the finest separating partition. By Theorem~\ref{th:rig} every zero-free weight on it is proportional to a positive integer vector. We now bound the possible primitive vectors. This step uses more than the countability of such directions.
+
+Let $V\subset\R^m$ be a rational linear space containing an admissible weight on this part, with $m$ here restricted to the part. At a recursive node choose a lattice basis of $V\cap\Z^m$ and write weights as $B y$, where $B$ has those basis vectors as columns and $a=\dim V$. Form the Laurent polynomial $P_V$ by using the rows of $B$ as the monomial exponents in \eqref{eq:num}. A real vector $y$ with coordinates independent over $\Q$ can be chosen inside the preimage of the open admissible cone. For it, the rows have rational rank $a$ and generate the frequency lattice in these coordinates, by saturation of $V\cap\Z^m$. If $a\ge2$, the weights are not all commensurable. The local rigidity theorem and Lemma~\ref{lem:measure} give
+\[
+ m(P_V)>0.
+\]
+
+Here is a terminating way to find a rational lower bound $c_V>0$ for this measure. Choose a primitive integral functional positive on the nonzero exponents as in Lemma~\ref{lem:measure}, using an admissible integral weight. After a basis change the last-variable reciprocal is monic. At some choice of the other unit phases it has a root of modulus greater than one, by Jensen's formula. Enumerate rational angle tuples and circles with rational centers and radii whose closed disks are outside the unit disk. Search for a circle on which the polynomial has positive minimum modulus and positive winding number. The search can be dovetailed, using subdivision with rigorous derivative bounds on each arc to certify nonvanishing and to replace the values by a polygon with the same winding number. Such a certificate exists by continuity of roots. The same uniform bounds give a positive rational box of nearby angular parameters on which Rouch\'e's theorem retains the root. The box measure in turns times a positive lower bound for the logarithm of the disk's least modulus gives $c_V$, since the Jensen integrand is nonnegative everywhere.
+
+For a primitive integral vector $y\in\Z^a$ let $\rho(y)$ be the least sup norm of a nonzero integral relation on its coordinates. By the effective multivariable Lawton theorem \cite[Theorem 4.1 and (2.2)]{BGMP}, there is a computable threshold $R_V$ such that
+\[
+ \rho(y)>R_V \ \Longrightarrow\
+ \big|m(P_V(z^{y_1},\ldots,z^{y_a}))-m(P_V)\big|<c_V/2.
+\]
+Indeed for fixed support size $k$ and dimension $a$ the stated bound is an explicit constant times $(\log \rho)^a(\operatorname{diam}(P_V)/\rho)^{1/(k-1)}$ above an explicit threshold. We have $k\ge2$ by positivity and the constant term. Thus every zero-free integral direction lies on one of the finitely many hyperplanes $u\cdot y=0$ with $0<\|u\|_\infty\le R_V$. Descend to these subspaces, recomputing a lattice basis each time. Empty intersections with the admissible cone can be discarded by rational linear inequalities. In dimension one test the primitive positive vector directly by exact cyclotomic division. The depth decreases at every step. Duplications of rays can be removed. This proves the assertion. These bounds can be very large and no practical complexity bound is asserted.
+
+\section{From a local zero to a global natural boundary}\label{sec:global}
+We provide the arithmetic argument for real weights. Incommensurable powers require two changes to a single-variable Euler product proof. The extracted frequencies need only polynomial counting growth, and zeros at different primes may no longer be distinct by their real parts.
+
+\subsection{Finite characters}
+Choose a common Galois splitting field $E/F$ with group $G$. We identify $N'$ with $M$ under the isogeny. For finite divisors there is a map
+\[
+ T'(F)=(M\otimes E^\times)^G
+      \longrightarrow \cV=(M\otimes\operatorname{Div}(E))^G .
+\]
+Its kernel is finite by compactness at infinity and Kronecker's theorem for algebraic units. Its cokernel $\cB$ is finite. Indeed passing to principal divisors has finite index before taking invariants by the ideal class group, and the remaining cokernel injects into $H^1(G,M\otimes\Of_E^\times)$, which is finitely generated and killed by $|G|$.
+
+Choose a prime of $E$ over each finite prime $\fp$ of $F$. This identifies $\cV$ with $\bigoplus_{\fp} M^{G_{\fp}}$, using decomposition groups. Write $q_{\fp}=\Nm\fp$, $e_{\fp}$ for the ramification index, and $b_{\fp}\in N^{G_{\fp}}$ for the corresponding valuation of the translating point. A valuation tuple $u_{\fp}$ of a source point contributes
+\begin{equation}\label{eq:H}
+ H_w=\prod_{\fp}q_{\fp}^{\Phi_w(u_{\fp}+b_{\fp})/e_{\fp}} .
+\end{equation}
+Indeed the normalized product of the local heights above $\fp$ over $E$ divides the exponent by $e_{\fp}$, and all archimedean factors are one. The image of the finite kernel has some size $c$. By orthogonality a single coset contributes
+\begin{equation}\label{eq:z}
+ \frac c{|\cB|}\sum_{\chi\in\widehat{\cB}}\prod_{\fp}
+ \sum_{u\in M^{G_{\fp}}}\chi_{\fp}(u)
+          q_{\fp}^{-s\Phi_w(u+b_{\fp})/e_{\fp}} ,
+\end{equation}
+where $\chi_{\fp}$ is restriction to the indicated summand. This converges absolutely sufficiently far to the right. Distinct cosets are disjoint. Set aside finitely many primes ramified in $E$ or carrying a nonzero translation for any coset. Their local series are holomorphic on $\Re s>0$ by growth of the norm.
+
+\subsection{Integral extraction}
+For a subgroup $H\le G$ and $u\in M^H$, define the character $\psi_{H,u}$ on ideals of $E^H$ by applying $\chi$ to
+\begin{equation}\label{eq:ind}
+ \sum_{gH\in G/H}g u\otimes g(\fa\Of_E).
+\end{equation}
+A principal ideal gives an invariant principal tuple using the same sum with its generator. Thus this is an ideal class character. At a good prime with Frobenius $\gamma$, its ideal $L$-function evaluated at $\lambda s$ has local factor over $\fp$
+\[
+ \prod_{\mathcal O}\left(1-
+    \chi_{\fp}\left(\sum_{gH\in\mathcal O}g u\right)
+      q_{\fp}^{-|\mathcal O|\lambda s}\right)^{-1}.
+\]
+The cycles $\mathcal O$ of $\gamma$ on $G/H$ correspond to primes of $E^H$ over $\fp$, and their sums are the coefficients in \eqref{eq:ind}.
+
+Work in the Grothendieck ring of finite $G$-sets labelled equivariantly in $M$, with labels added on a Cartesian product. At a good prime the map sending a labelled set to the sum of $\chi_{\fp}$ on its $\gamma$-fixed labels is a ring homomorphism, where one counts fixed elements with their labels. For a transitive set $S=G/H$ labelled by $g u$ the formal series
+$\sum_{j\ge0}[\operatorname{Sym}^j S]z^{j\lambda}$ specializes to the displayed local factor at $z=q_{\fp}^{-s}$. A fixed multiset has equal multiplicity on each cycle.
+
+The nonnegative monoid generated by the $w_i$ has $O_w((1+Y)^m)$ elements up to $Y$. Form the series with coefficient at $\lambda$ the set of all vectors in $M$ of length $\lambda$, labelled by themselves. At each successive positive frequency through $Y$, express the residual coefficient as an integral linear combination of labelled transitive sets. Divide out the symmetric power series just described to the corresponding integer powers. This cancels that coefficient and leaves smaller exponents unchanged. A finite truncation gives ordinary incomplete Hecke functions to integral powers and a product of remainders holomorphic on $\Re s>1/Y$ for $Y>0$. In detail, on $\Re s\ge\sigma_0>1/Y$ the remaining coefficients beyond $Y$ have an absolutely summable majorant when evaluated at $2^{-\sigma_0}$, uniformly in good primes. This follows from the polynomial shell bound and the finite number of geometric series or polynomial factors introduced. The remainder at $\fp$ is $1+O_{Y,\sigma_0}(q_\fp^{-Y\sigma_0})$. All factors divided out are finite and nonzero on the right. This proves meromorphy on $\Re s>0$ by agreement on the initial domain.
+
+\subsection{Zeros at many primes}
+Suppose the local numerator $f_1(s)$ of Lemma~\ref{lem:measure} has a zero on the right. There exist $0<a<b$ and $R<\infty$ such that for every $T\in\R$ it has a zero $z$ with
+\[
+ a\le\Re z\le b,\qquad |\Im z-T|\le R.
+\]
+To prove this, surround one zero by a small circle in the right half-plane avoiding zeros on its boundary. Imaginary translations whose phase tuples return close enough to the identity preserve a zero inside by Rouch\'e. Such return times have bounded gaps by compactness of the phase torus and density of the flow. More explicitly, translates of a suitable identity neighborhood cover the torus and a finite subcover suffices.
+
+Take rational primes $p\in[X,2X]$ splitting completely in a normal closure over $\Q$ of the Hilbert class field of $E$. By Chebotarev \cite{Neu} there are $\gg X/\log X$ such primes. At a chosen good prime of $F$ over such a $p$ the restriction of every character is trivial by \eqref{eq:ind} with $H=1$, since the corresponding prime of $E$ is principal and has trivial decomposition group. The common local factor is $\Theta_{M,w}(s\log p)$. Fix a real $\tau$ and use the preceding zero selection with $T=\tau\log p$. Each candidate $s_p=z/\log p$ tends to $i\tau$. A given candidate can come from at most $O_\tau(\log X)$ primes. In fact $s_p\log p$ are then distinct zeros of a fixed nonzero exponential polynomial in a disk of radius $O_\tau(\log X)$. Jensen's formula centered at any fixed nonzero value gives the claimed count by exponential growth.
+
+Take $Y=2\log(2X)/a$. All candidates are inside the remainder domain, and the common local zero is retained there. Among the global factors, the fields $E^H$ and all ideal class characters range over a fixed finite list. The number of zeros or poles of each such function in a disk of radius $O_\tau(Y)$ is polynomial in $Y$, by the finite-order completed functions and Jensen's formula. The finitely many omitted Euler factors have no singularities on the right. Even after taking all frequencies up to $Y$ there are only polynomially many in $\log X$ candidate points to discard. There were $\gg X/(\log X)^2$ distinct candidates. All remaining ones are zeros of every summand of every coset. The series is positive on its real domain of convergence. Accumulation of its zeros at every $i\tau$ rules out meromorphic continuation across any such point. This proves the arithmetic assertion in Theorem~\ref{th:rig}.
+
+
+\subsection{Whole-plane alternatives}
+Suppose the geometric fan is a product of lines and $M=\bigoplus a_i\Z e_i$. Galois permutes the axes with signs and preserves the lengths $\lambda_i=a_i w_i$. For each common length $\lambda$ use the labelled $G$-set of oriented axis generators of this length, with their own labels. Divide its Hecke product at $\lambda s$ by that of the unoriented axes with zero labels at $2\lambda s$. For a cycle of $l$ axes with positive net sign the oriented lift gives two cycles with opposite sums $\pm u$. The ratio contributes
+\[
+ \frac{1-q_\fp^{-2l\lambda s}}
+ {(1-\chi_\fp(u)q_\fp^{-l\lambda s})(1-\chi_\fp(-u)q_\fp^{-l\lambda s})},
+\]
+which sums all invariant integral multiples of $u$. A negative net sign gives just one cycle of length $2l$ with zero sum and the ratio is one, accounting for the zero invariant lattice. The good local product is therefore obtained using finitely many functions.
+
+At an exceptional prime use the orbits of the decomposition group on axes. An axis whose stabilizer reverses its sign forces a zero parameter and zero translation there. Otherwise all signed entries on its orbit are fixed by one parameter, and the translation follows the same signs. The local sum on an orbit of size $l$ is of the form
+$\sum_{k\in\Z}\omega^k q_\fp^{-slw_i|a_i k+c_0|/e_\fp}$
+with $c_0$ integral and $\omega$ a root of unity. Its two geometric tails give whole-plane meromorphy. This proves the positive direction in Theorem~\ref{th:amb}. The negative direction follows from Proposition~\ref{prop:block} and the local rigidity theorem. It also proves the positive cases of the first two assertions of Corollary~\ref{cor:all}. The other cases follow by Theorem~\ref{th:rig} and Proposition~\ref{prop:odd}.
+
+Finally let $F=\Q$ and $T$ be a power of a norm-one torus for an imaginary quadratic $K$ with $\Cl(K)^2=1$. The source has the same inversion action. At split $p$ every source valuation tuple is possible, since the fractional ideals $\fp/\bar\fp$ are principal. Their generators have norm one. Inert and ramified primes have only zero valuations. Thus away from finitely many translated primes only the untwisted scalar product at split primes occurs. By the local conditions and Lemma~\ref{lem:D}, it is a finite product to integral powers of factors
+\[
+ \prod_{p\ {\rm split}}D(p^{-\lambda s})
+  =\frac{\zeta_K(\lambda s)}
+         {\zeta(2\lambda s)\prod_{p\mid\operatorname{disc}K}(1+p^{-\lambda s})}.
+\]
+At an exceptional split prime the translated lattice $b+M$ has a rational cone series in the ray variables by the same residue construction as \eqref{eq:num}, so its exponential specialization is meromorphic on the plane. This proves Corollary~\ref{cor:all}.
+
+\section{Interpretation and finite checks}\label{sec:checks}
+For the identity map the boundary test has no weight exceptions. For a general image the finite search remains a test for the \emph{scalar local} obstruction. In particular we have not proved in general that cyclotomicity of the scalar series suffices for continuation of every twisted Euler product. Nor have we proved that all the possible exceptional ratios on a nonseparated lattice are absent. The odd-index condition in Proposition~\ref{prop:odd} was used both to remove factors and to identify the minimum of the second derivative.
+
+Here are two checks of the formulas. For $V^2$ with weights $2,3,4$, the numerator is
+\[
+ 1+z^2+z^3+z^4-z^5-z^6-z^7-z^9.
+\]
+Its series agrees through degree four with $D(z^2)D(z^3)D(z^4)$. For $M=\{(x,y,z)\in\Z^3:x+y+z\equiv0\bmod5\}$ and line weights one, we have $a_i=5$, $g_i=1$. Thus $V(Q)=72$. Cyclotomicity would give the projection lattice series, but the coefficient at length one is zero instead of six.
+
+The accompanying exact script checks the face identities, the signs in the Fourier expansion, the strict volume inequalities on representative weight lists, cyclotomic obstructions via Newton sums, and the variance formula. For $V^{2n}$ the sorted primitive ample vectors in dimensions $2,4,6,8$ with maximum weights $110,25,14,9$ respectively give $95302$, $13105$, $2305$ and $365$ tests. In each case an integer power sum of the reciprocal roots of the numerator exceeded the degree in absolute value by index $219$ or earlier. Such an inequality certifies a root in the open disk. We also checked $2850$ cyclic residue presentations at odd moduli from three through fifteen, with $2746$ nonseparated cases. These computations are independent of the universal arguments. In particular they do not implement the very large effective bounds in Section~\ref{sec:finite}. This draft and its originality require independent assessment.
+
+\clearpage
+\begin{thebibliography}{99}\raggedright
+\bibitem{Alb} B. Alberts, \emph{Explicit analytic continuation of Euler products}, Essential Number Theory \textbf{5} (2026), \href{https://doi.org/10.2140/ent.2026.5.49}{doi:10.2140/ent.2026.5.49}.
+\bibitem{BT} V. V. Batyrev and Y. Tschinkel, \emph{Manin's conjecture for toric varieties}, \href{https://arxiv.org/abs/alg-geom/9510014}{arXiv:alg-geom/9510014}.
+\bibitem{Boyd} D. W. Boyd, \emph{Kronecker's theorem and Lehmer's problem for polynomials in several variables}, J. Number Theory \textbf{13} (1981), 116--121, \href{https://doi.org/10.1016/0022-314X(81)90033-0}{doi:10.1016/0022-314X(81)90033-0}.
+\bibitem{BD} R. de la Bretèche and P. Swinnerton-Dyer, \emph{Fonction zêta des hauteurs associée à une certaine surface cubique}, Bull. Soc. Math. France \textbf{135} (2007), 65--92, \href{https://doi.org/10.24033/bsmf.2526}{doi:10.24033/bsmf.2526}.
+\bibitem{BGMP} F. Brunault, A. Guilloux, M. Mehrabdollahei and R. Pengo, \emph{Limits of Mahler measures in multiple variables}, Ann. Inst. Fourier \textbf{74} (2024), 1407--1450, \href{https://arxiv.org/abs/2203.12259}{arXiv:2203.12259}.
+\bibitem{Ewald} G. Ewald, \emph{On the classification of toric Fano varieties}, Discrete Comput. Geom. \textbf{3} (1988), 49--54, \href{https://doi.org/10.1007/BF02187895}{doi:10.1007/BF02187895}.
+\bibitem{Prev} Ma Yicen, \emph{Secondary powers and natural boundaries for toric heights}, research draft, 17 December 2026.
+\bibitem{Neu} J. Neukirch, \emph{Algebraic Number Theory}, Springer, 1999.
+\end{thebibliography}
+\end{document}
