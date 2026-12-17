@@ -1,0 +1,250 @@
+\documentclass[UTF8,fontset=none,zihao=-4,a4paper]{ctexart}
+\setmainfont{Liberation Serif}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{slate}{HTML}{445767}
+\definecolor{mist}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Natural boundaries for perturbed Frobenius products}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}ANALYTIC NUMBER THEORY\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{slate}Frobenius products\quad 2026.12.17}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Meromorphic continuation and distinct zeros}
+\fancyfoot[R]{\footnotesize\sffamily\color{teal}\thepage\quad /\quad 7}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.4pt}
+\newcommand{\head}[2]{{\sffamily\bfseries\color{teal}\small #1}\par\vspace{1mm}{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.2mm}{\sffamily\bfseries\color{ink}\large #1}\par\nobreak}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\fn}[1]{\par\vfill{\small\color{slate}#1}\par}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\Sh}{\text{\normalfont\cyr Ш}}
+\newfontfamily\cyr{DejaVu Serif}
+\newcommand{\Reg}{\operatorname{Reg}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tor}{\mathrm{tors}}\newcommand{\cf}{c_{\mathrm{fin}}}
+\newcommand{\hh}{\widehat h}\newcommand{\AL}{\mathcal A_E}
+\newcommand{\QL}{\mathcal Q_E}\newcommand{\tZ}{Z_{\mathrm{pl}}}
+\newcommand{\thl}{\Theta_{\ell}}
+\newcommand{\links}[2]{\href{#1}{\textbf{#2}}}
+\begin{document}
+\fontsize{11.35}{15.7}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\N}{\mathrm N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\one}{\mathbf1}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sec}{\operatorname{Sec}}
+\newcommand{\bbC}{\mathbb C}
+\newcommand{\bX}{\mathbf x}
+\newcommand{\bY}{\mathbf y}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\qp}{\mathfrak q}
+\newcommand{\vp}{v_{\mathfrak p}}
+\newcommand{\Noff}{N_{\rm off}}
+\newcommand{\Nsec}{N_{\rm sec}}
+\newcommand{\Sbig}{\mathcal S}
+\newcommand{\GCD}{\operatorname{gcd}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\we}{\omega_K}
+\newcommand{\htt}{\widehat h}
+\newcommand{\Tg}{\mathcal T}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\hi}{\mathrm h}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sigt}{\tfrac12}
+\head{01\quad RESULT}{Natural boundaries for perturbed\\ Frobenius products}
+{\sffamily\color{slate}Ma Yicen\qquad Research draft\qquad 17 December 2026}\par
+Let $E/\Q$ be an elliptic curve and let $S$ be a finite set of primes containing the bad primes. For $p\notin S$ put $a_p=p+1-\#E(\F_p)$. Fix an integer $\beta$ and real numbers
+\[
+ b_p=a_p+\beta+O(p^{-1/2}),\qquad
+ D_b(s)=\prod_{p\notin S}(1-b_pp^{-s}) \quad(\Re s>3/2).
+\]
+The implied constant is uniform in $p$. For a compact interval $I\subset\R$ of positive length, let $Z_b(I,\eta)$ count the \emph{distinct} zeros of $D_b$ with $\Re s\ge 1/2+\eta$ and $\Im s\in I$.
+\key{\textbf{Theorem 1.} The function $D_b$ continues meromorphically to $\Re s>1/2$. In every such interval,
+\[
+ \lim_{\eta\downarrow0}\eta\log Z_b(I,\eta)=\log 2.
+\]
+Every point on $\Re s=1/2$ is a limit of zeros from the right. This line is a natural boundary for meromorphic continuation. If $E$ has complex multiplication, then
+\[
+ Z_b(I,\eta)\sim\frac{|I|}{(2\pi)^{3/2}}\sqrt\eta\,2^{1/\eta}.
+\]}
+\sub{Why count distinct locations?}
+Counting possible cancellations is a classical technique in the study of Euler products [5]. Here symmetric powers appear in the continuation with potentially large integral exponents. A bound for the number of possible cancellation \emph{locations} ignores those exponents. In the above strip the global factors have at most polynomially many singular or zero locations in $1/\eta$. Local factors supply exponentially many distinct nonreal zeros. Their ordinates at different primes cannot agree.
+\sub{An application}
+For a smooth affine Weierstrass equation with one point at infinity, this gives the boundary $\Re z=-3/2$ for the normalized global Igusa integral in [1], without the generalized Riemann hypothesis used for the boundary in its Theorems 1(iii) and 8. Section 6 specifies the normalization. The argument uses unconditional symmetric power results and Sato--Tate. The sharp CM estimate also uses [4].
+\fn{All statements concern one fixed elliptic curve. No rank or finiteness conjecture enters. This is a proof draft for independent checking. No priority claim is made.}
+\newpage
+\head{02\quad CONTINUATION}{A finite factorization at each depth}
+At a good prime let $g_p=\operatorname{diag}(\xi_p,\xi_p^{-1})$, where $|\xi_p|=1$ and $\tr(g_p)=a_p/\sqrt p$. Write $w=s-1/2$, $T=p^{-w}$ and $u=p^{-1/2}$. Then
+\[
+ 1-b_pp^{-s}=1-(\tr(g_p)+\beta u)T+O(u^2|T|).
+\]
+Let $L_j^S(v)$ be the incomplete, unitarily normalized symmetric power $L$-function with good factors $\det(1-p^{-v}\Sym^j g_p)^{-1}$. In particular $L_0^S=\zeta^S$ and $L_1^S(v)=L^S(E,v+1/2)$.
+\sub{Lemma 2. Integral exponents}
+For every integer $M\ge1$ there are integers $e_{mhj}$, $1\le m\le M$, $0\le h\le1$, $0\le j\le m$, such that, writing $g=\operatorname{diag}(\xi,\xi^{-1})$,
+\[
+ 1-(\tr(g)+\beta u)T\equiv
+ \prod_{m,h,j}\det(1-u^h T^m\Sym^j g)^{e_{mhj}}\pmod{(T^{M+1},u^2)}.
+\]
+\textit{Proof.} Work over the ring of integral symmetric Laurent polynomials in $\xi$ with $u^2=0$. Divide the left side by the already chosen factors in increasing order of $m$. The coefficient of $T^m$ is $A(\xi)+uB(\xi)$. Both summands have weights between $-m$ and $m$ since in every earlier factor the weight is bounded by the degree in $T$. The characters $\xi^j+\xi^{j-2}+\cdots+\xi^{-j}$, $0\le j\le m$, are an integral basis by triangularity. A determinant has linear coefficient minus the corresponding character. Matching both coefficients proves the assertion.
+\sub{The holomorphic remainder}
+Divide the actual local factor by the finite determinant product and call the quotient $R_{M,p}(s)$. None of the determinants vanishes for $\Re w>0$. For $|T|\le1/2$ the lemma and uniform Taylor estimates on the compact torus give
+\[
+ R_{M,p}(s)=1+O_{M,\beta,b}(|T|^{M+1}+u^2|T|).
+\]
+Thus $R_M=\prod R_{M,p}$ converges normally on compact subsets of $\Re w>1/(M+1)$. It is holomorphic there. At any point of this region its zeros come exactly from the local numerators, with the same orders.
+\fn{The coefficient restriction matters. An arbitrary bounded perturbation of $a_p$ need not give the two integral character expansions above.}
+\newpage
+\head{03\quad GLOBAL FACTORS}{How many locations can cancel?}
+On $\Re w>1/(M+1)$ the identity by continuation is
+\[
+ D_b(s)=R_M(s)\prod_{m,h,j}L_j^S(mw+h/2)^{-e_{mhj}}. \tag{1}
+\]
+The products agree in the initial half-plane, so varying $M$ gives a single meromorphic function. We record the uniform input explicitly.
+\sub{Lemma 3. A coarse zero count}
+For $j\ge0$, $T_0\ge1$, the number of zeros and poles of $L_j^S(v)$ with $\Re v>0$, $|\Im v|\le T_0$, counting multiplicities, is
+\[
+ \ll_E (j+1)(T_0+2)\log((j+2)(T_0+3)).
+ \tag{2}
+\]
+\textit{Proof.} For non-CM $E$ and $j\ge1$ use modularity and Newton--Thorne [2]. The completed symmetric power is entire of order one, self-dual, with degree $j+1$ and conductor at most $N_E^{j+1}$ by [3, Appendix A]. Its real gamma shifts are nonnegative and $O(j+1)$. The omitted local inverse factors have no zeros in $\Re v>0$ by the local bounds in unitary normalization. At bad primes the required bound also follows from the Weil--Deligne description on inertia invariants in the kernel of monodromy.
+\par
+For clarity, apply the real part of the completed logarithmic derivative at $v=2+it$. The Hadamard product and functional equation give the sum
+\[
+ \sum_\rho\frac{2-\Re\rho}{(2-\Re\rho)^2+(t-\Im\rho)^2}
+ \ \ll\ \log q_j+(j+1)\log(j+|t|+3).
+\]
+Indeed the constant real term in the paired product vanishes by symmetry around $1/2$. The Euler logarithmic derivative is $O(j+1)$ by absolute convergence, and Stirling's bound gives the gamma contribution. Every zero with $|\Im\rho-t|\le1$ contributes an absolute positive amount. Summing over integral $t$ proves (2). For $\zeta$ one first removes the two completed poles by $v(v-1)$.
+\par
+For CM by $K$ use the normalized Hecke character $\psi$. The paired weights give Hecke factors of $\psi^{j-2k}$ for $0\le k<j/2$. For even $j$ the middle character is $\chi_K^{j/2}$, where $\chi_K$ is quadratic. The finite conductors of the powers divide a fixed modulus and their gamma shifts are $O(j+1)$. The same count applied factor by factor gives (2).
+\fn{For the CM decomposition, restrict to the diagonal torus and pair opposite weights. A representative of the other component sends the middle monomial to $(-1)^{j/2}$ times itself.}
+\newpage
+\head{04\quad THE BOUNDARY}{Nonreal local zeros are distinct}
+Take $0<\eta<1/4$ and $M=\lceil2/\eta\rceil$. The region $\Re w\ge\eta$, $\Im s\in I$ lies strictly inside the domain of (1). There are $O(M^2)$ triples $(m,h,j)$, and the transformed heights are $O_I(M+1)$. By (2), the union of the zero and pole locations of all the global factors has cardinality
+\[
+ O_{E,I}(M^4\log(2M)).
+ \tag{3}
+\]
+An arbitrarily large exponent in (1) leaves this cardinality unchanged.
+\sub{Counting the local zeros}
+For $b_p\ne0$ the zeros of the local numerator have
+\[
+ \Re s=\frac{\log|b_p|}{\log p},\qquad
+ \Im s=\frac{k\pi}{\log p},\qquad
+ k\in\Z,\quad (-1)^k=\operatorname{sgn}(b_p).
+\]
+Let $\mathcal P_\eta=\{p\notin S: |b_p|/\sqrt p\ge p^\eta\}$. Exclude the ordinate zero temporarily. The numbers $k\pi/\log p$ cannot coincide for two different primes and nonzero integers $k$, since this would give equality of two positive powers of different primes. Thus the number of distinct nonreal local zeros is
+\[
+ \sum_{p\in\mathcal P_\eta}\left(\frac{|I|}{2\pi}\log p+O(1)\right).
+\]
+Adding the real points costs at most $\#\mathcal P_\eta$. Outside (3) the actual zero set coincides with the local one. Consequently
+\[
+ Z_b(I,\eta)=\frac{|I|}{2\pi}\sum_{p\in\mathcal P_\eta}\log p
+  +O_{E,I,b}\big(\#\mathcal P_\eta+\eta^{-4}\log(2/\eta)\big). \tag{4}
+\]
+\sub{The exponential rate}
+Fix $0<d<1/4$. By Hasse all sufficiently large eligible primes are at most $(2+d)^{1/\eta}$. Conversely put $Y=(2-2d)^{1/\eta}$. By Sato--Tate [3,4], a positive proportion of primes in $[Y/2,Y]$ have $a_p/\sqrt p>2-d$. All these primes are eligible for small $\eta$. Each has a nonreal local zero in $I$, and all but polynomially many of these survive by (3). Hence the lower and upper exponential rates lie between $\log(2-2d)$ and $\log(2+d)$. Let $d$ tend to zero.
+\fn{For fixed positive distance from the line, only finitely many zeros lie over $I$. Taking nested intervals now gives accumulation at each boundary point. A nonzero meromorphic function cannot have such an accumulation in its domain.}
+\newpage
+\head{05\quad COMPLEX MULTIPLICATION}{A leading constant at the boundary}
+Put $X=2^{1/\eta}$ and write $p=Xe^{-v}$. For CM curves the Sato--Tate measure on $[0,\pi]$ is $\frac12\delta_{\pi/2}+d\theta/(2\pi)$. In a fixed interval of $v>0$ the eligibility condition is
+\[
+ |\cos\theta_p|\ \ge\ e^{-\eta v}+O(p^{-1/2}),\qquad
+ a_p=2\sqrt p\cos\theta_p ,
+\]
+where the two signs of the error give upper and lower inclusions. The two endpoint arcs therefore have total measure asymptotic to $\sqrt{2\eta v}/\pi$ for each fixed $v>0$.
+\sub{Passing from fixed intervals to a varying cutoff}
+For $0\le a<b$ fixed, the bin $a\le v\le b$ corresponds to $Xe^{-b}\le p\le Xe^{-a}$. Sandwich the arcs by the endpoint widths evaluated at $a$ and $b$, with the uniform perturbation $O((Xe^{-b})^{-1/2})$. Use zero as the lower width if $a=0$. By Panidapu--Thorner [4, Theorem 1.1] one may count either nonzero arc with relative error $o(1)$ in this bin. Indeed for fixed positive bin length the prime interval is proportional to its lower endpoint and the relevant arc widths are of order $(\log X)^{-1/2}$. Subdivide into comparable intervals if necessary.
+\par
+Divide the logarithmically weighted counts by $X\sqrt\eta$. For a partition of $[0,A]$ their lower and upper limits are bounded by the corresponding lower and upper sums for
+\[
+ \frac{\sqrt2}{\pi}\int_0^A v^{1/2}e^{-v}\,dv .
+\]
+Refining the partition proves convergence for fixed $A$.
+\sub{Uniform tail control}
+For $p>X$, Hasse implies $p\le X\exp(O(X^{-1/2}/\eta))$ whenever $p$ is eligible. Even counting integers gives $o(X\sqrt\eta)$ in logarithmic weight. For $A\le v\le 2\log(1/\eta)$ use unit bins $k\le v\le k+1$ and bound the arcs by widths $C\sqrt{\eta(k+1)}$. The uniform estimate of [4] gives a bound $O(Xe^{-k}\sqrt{\eta(k+1)})$ per bin. Smaller primes contribute $O(X\eta^2)$ by Chebyshev's bound. Letting $A\to\infty$ gives
+\[
+ \sum_{p\in\mathcal P_\eta}\log p\sim
+ \frac{\sqrt2\,\Gamma(3/2)}{\pi}X\sqrt\eta
+ =\frac{X\sqrt\eta}{\sqrt{2\pi}}.
+\]
+\fn{The number of eligible primes is $O(X/\log X)=o(X\sqrt\eta)$. Substitution in (4) proves the asserted CM constant, including both signs of the trace.}
+\newpage
+\head{06\quad APPLICATIONS}{Igusa integrals and quotients}
+Take an integral affine Weierstrass equation $f(x,y)=0$ whose projective completion is $E$ with one point at infinity. Enlarge $S$ to include primes of bad reduction of this model. Let $C_p=p-a_p$. For normalized Haar measure, let
+\[
+ I_p(z)=\frac{\displaystyle\int_{\Z_p^2}|f(x,y)|_p^z\,dx\,dy}{1-C_p/p^2}.
+\]
+For $j\ge1$ the measure of $v_p(f)\ge j$ is $(C_p/p^2)p^{-(j-1)}$ by smooth lifting. Summing the geometric series yields
+\[
+ \begin{aligned}
+ I_p(z)&=1+\frac{(1-p^{-1})C_p}{p^2-C_p}\frac{p^{-z}}{1-p^{-1-z}}\\
+ &=\frac{1-b_p p^{-z-2}}{1-p^{-z-1}},\qquad
+ b_p=\frac{a_p}{1-p^{-1}+a_p p^{-2}}=a_p+O(p^{-1/2}).
+ \end{aligned}
+\]
+\key{\textbf{Corollary 4.} With the normalization of [1, equation (5)],
+\[
+ \prod_{p\notin S}I_p(z)=\zeta^S(z+1)D_b(z+2).
+\]
+Its meromorphic domain extends to $\Re z>-3/2$, with natural boundary $\Re z=-3/2$. Both zero-count assertions of Theorem 1 hold with $\Re z\ge-3/2+\eta$ in the translated strip.}
+The zeta factor is meromorphic across this line and has only finitely many zero and pole locations in the bounded-height region in question. This proves the corollary. An affine equation with more missing points requires its own calculation of $C_p$.
+\sub{Corollary 5. Separating two nearby products}
+If $b_p,b'_p$ both satisfy the hypotheses with different integer shifts, then $D_b/D_{b'}$ has the same natural boundary. Both its distinct zero and its distinct pole counts have the asymptotics of Theorem 1 in the stated sense.
+\par
+Indeed the two coefficients differ at all sufficiently large primes. At the same prime their local numerators cannot share a zero. At different primes the nonreal ordinates are distinct. Apply (3) to both products. The number of real locations is bounded by the sum of the two eligible prime counts. The nonreal lower bound of Section 4 and the negligible real count in Section 5 prove the claims.
+\fn{Taking a quotient can remove the elliptic factor at the center while leaving this more distant boundary. Neither statement determines the rank of the group of rational points.}
+\newpage
+\head{07\quad A LIMIT ON SMOOTHING}{A power saving cannot cross the line}
+With the same $b_p$ put
+\[
+ P(s)=\frac{\prod_{p\in S}L_p(E,s)}{\zeta^S(2s-1)\,D_b(s)}
+      =\sum_{n\ge1}\frac{\nu(n)}{n^s}
+       \qquad(\Re s\ \text{sufficiently large}).
+\]
+Here $L_p$ is the usual arithmetic local factor. Theorem 1 gives poles of $P$ accumulating at every point of $\Re s=1/2$. The other displayed factors are meromorphic across that line and cannot cancel an accumulating sequence.
+\sub{Corollary 6. An obstruction for a fixed smooth cutoff}
+Let $W$ be smooth on $[0,\infty)$, equal to one near zero and supported in $[0,1]$. For any constant $C$ the estimate
+\[
+ \sum_{n\ge1}\frac{\nu(n)}n W(n/X)=C+O(X^{-1/2}) \qquad (X\to\infty)
+\]
+is impossible.
+\par
+\textit{Proof.} Write the sum as $U(X)$. For $\Re z$ large, changing variables $u=n/X$ gives
+\[
+ \int_1^\infty U(X)X^{-z}\frac{dX}{X}
+  =\widehat W(z) P(1+z),\qquad
+ \widehat W(z)=-\frac1z\int_0^1 W'(u)u^z\,du.
+\]
+The proposed estimate makes the left side minus $C/z$ holomorphic on $\Re z>-1/2$. The Mellin transform on the right is meromorphic on the whole plane with residue one at zero. It cannot vanish at all the poles of $P(1+z)$ accumulating at any finite point of $\Re z=-1/2$. This contradiction proves the assertion.
+\sub{Sources and scope}
+{\fontsize{10.4}{13.6}\selectfont
+[1] M. du Sautoy, \links{https://arxiv.org/abs/1509.04835}{Natural boundaries for Euler products of Igusa zeta functions of elliptic curves}. See equation (5), Theorems 1 and 8.\par
+[2] J. Newton and J. A. Thorne, \links{https://arxiv.org/abs/2009.07180}{Symmetric power functoriality for holomorphic modular forms, II}, Theorem A.\par
+[3] A. Hoey, J. Iskander, S. Jin and F. Trejos Suárez, \links{https://arxiv.org/abs/2108.03520}{An unconditional explicit bound on the error term in the Sato--Tate conjecture}. See especially Theorem A.1 and the discussion of gamma factors.\par
+[4] A. Panidapu and J. Thorner, \links{https://arxiv.org/abs/2105.11093}{Short-interval sector problems for CM elliptic curves}, Theorem 1.1.\par
+[5] G. Bhowmik and J.-C. Schlage-Puchta, \links{https://arxiv.org/abs/0704.3370}{Natural boundary of Dirichlet series} and \links{https://arxiv.org/abs/1001.1891}{Essential singularities of Euler products}.\par}
+\fn{The obstruction concerns these coefficients and a fixed cutoff. It places no restriction on approximate functional equations with different coefficients or different kernels.}
+\end{document}
