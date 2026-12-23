@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 290 indexed entries in 33 groups. |
+| [Lean sources by problem](SOURCES.md) | 291 indexed entries in 33 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -64,7 +64,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | Center-symmetric Poncelet four-periodicity | **Main result of manuscript §3.** For a counterclockwise tangent lift satisfying `PonceletSetup`, every orbit has minimal period four iff `R(θ)⁻² + R(θ+π/2)⁻² = 1` for every θ. The geometric construction of the lift and the sextic irreducibility proof are not formalized here. | [Verified archive](PonceletCriterion.zip) · [Manuscript](../24725573-poncelet.pdf) |
 | Gasull, Problems 23–24, Poncelet closure | **Partial result.** Four-step closure for the stated cubic oval family and perturbation range, not general curves. | [Poncelet archive](Poncelet_Cubic_FourStep_Lean_4.33.1.zip) |
 | Gasull, Problem 26, nonzero cube moments | **Partial result.** Total degree at most three in arbitrary finite dimension, and independently all degrees in one unweighted variable. Neither proves the unrestricted multivariate statement. | [Cubic archive](CubicCubeMoments-Lean-4.33.1.zip) · [univariate archive](univariate-complex-moments.zip) |
-| GNRS graph metrics | **Lemmas only.** A sharp scalar transport step from the K₃,₃ manuscript; neither its full graph argument nor the general conjecture. | [Scalar transport](GNRSCore.lean) · [K₃,₃ paper](../24776572-gnrs-k33-l1.pdf) |
+| GNRS graph metrics | **Partial formalization.** K₅ local embedding, transport, two-block cut gluing, and conditional distortion bound. The global gluing existence theorem is still assumed; not a full K₃,₃-minor-free theorem. | [Scalar transport](GNRSCore.lean) · [Partial source archive](GNRS_K33_L1_Lean4331_partial.zip) · [Scope and supplied build report](GNRS_K33_L1_Scope.md) · [Paper](../24776572-gnrs-k33-l1.pdf) |
 | Lin’s ℓ¹ renorming, Question 4 | **Lemmas only.** An ℓ¹ simplex retraction and a zero-extended binomial variation identity; not the entire renorming argument. | [Simplex retraction](L1SimplexRetraction.lean) · [binomial variation](BinomialTV.lean) · [paper](../24791222-lin-renorming-q4.pdf) |
 | Local lifting property for a product of free groups | **No public Lean proof indexed.** The linked negative result is a preprint. | [Paper](../24357973-failure-of-the-local-lifting-property-for-the-product-of-two-free-groups.pdf) |
 | Congruent Number Problem / weak BSD | **No public Lean proof indexed.** The linked paper presents conditional criteria, not an unconditional proof. | [Conditional manuscript](../Absolute_Shtukas_and_Congruent_Numbers_EN.pdf) |

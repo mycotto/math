@@ -69,6 +69,7 @@ See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md),
 - [`Finch_Ellipse_2to1_Lean4331.zip`](Finch_Ellipse_2to1_Lean4331.zip)
 - [`Finch_Square_Distance_Energy_Lean4331.zip`](Finch_Square_Distance_Energy_Lean4331.zip)
 - [`FourBall_OpenProjection_Lean4331.zip`](FourBall_OpenProjection_Lean4331.zip)
+- [`GNRS_K33_L1_Lean4331_partial.zip`](GNRS_K33_L1_Lean4331_partial.zip) — [scope and supplied build report](GNRS_K33_L1_Scope.md); no independent compilation replay, final gluing hypothesis remains.
 - [`GNRSCore.lean`](GNRSCore.lean)
 - [`Poncelet_Cubic_FourStep_Lean_4.33.1.zip`](Poncelet_Cubic_FourStep_Lean_4.33.1.zip)
 - [`SharedRounding.lean`](SharedRounding.lean)

@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 290 entries in 33 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 291 entries in 33 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -31,7 +31,7 @@ This catalog contains 290 entries in 33 groups. Each standalone Lean file or arc
 - [Five-dimensional Banach–Mazur distance](#five-dimensional-banachmazur-distance) (1)
 - [Lin’s ℓ¹ renorming and accompanying estimates](#lins-ℓ¹-renorming-and-accompanying-estimates) (2)
 - [Dement’s corrected identities (OEIS A007655)](#dements-corrected-identities-oeis-a007655) (1)
-- [GNRS graph metrics](#gnrs-graph-metrics) (1)
+- [GNRS graph metrics](#gnrs-graph-metrics) (2)
 - [Glück’s Levi property (Open Problem 2.5)](#glücks-levi-property-open-problem-25) (1)
 - [Nehari extension on ℓᵖ](#nehari-extension-on-ℓᵖ) (1)
 - [Quasinilpotent operator estimates](#quasinilpotent-operator-estimates) (6)
@@ -387,6 +387,7 @@ This catalog contains 290 entries in 33 groups. Each standalone Lean file or arc
 
 ## GNRS graph metrics
 
+- [`GNRS_K33_L1_Lean4331_partial.zip`](GNRS_K33_L1_Lean4331_partial.zip) · [Scope and supplied build report](GNRS_K33_L1_Scope.md); partial formalization, independent replay pending.
 - [`GNRSCore.lean`](GNRSCore.lean)
 
 ## Glück’s Levi property (Open Problem 2.5)
