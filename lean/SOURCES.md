@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 289 entries in 33 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 290 entries in 33 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -17,7 +17,7 @@ This catalog contains 289 entries in 33 groups. Each standalone Lean file or arc
 - [Brélivet–Hertling moments and singularity models](#brélivethertling-moments-and-singularity-models) (14)
 - [Douai’s minimum Ehrhart variance](#douais-minimum-ehrhart-variance) (4)
 - [Landau spectral gaps at flux p/3](#landau-spectral-gaps-at-flux-p3) (8)
-- [James-space fixed-point-free map](#james-space-fixed-point-free-map) (12)
+- [James-space fixed-point-free map](#james-space-fixed-point-free-map) (13)
 - [Sphere and hemisphere retractions](#sphere-and-hemisphere-retractions) (4)
 - [Gasull’s period, Poncelet, cube-moment, and fewnomial problems](#gasulls-period-poncelet-cube-moment-and-fewnomial-problems) (7)
 - [Finch’s distance-energy problems](#finchs-distance-energy-problems) (2)
@@ -311,6 +311,7 @@ This catalog contains 289 entries in 33 groups. Each standalone Lean file or arc
 - [`JamesDiagonalOrderInterval.lean`](JamesDiagonalOrderInterval.lean)
 - [`JamesDiagonalTendstoZero.lean`](JamesDiagonalTendstoZero.lean)
 - [`JamesMonotoneVariation.lean`](JamesMonotoneVariation.lean)
+- [`JamesPowerStepPeak.lean`](JamesPowerStepPeak.lean) · [JAMES-05, supplied build report; independent replay pending](JamesLeanIndex.md)
 - [`JamesRemoveMiddle.lean`](JamesRemoveMiddle.lean)
 - [`JamesTailSupAntitone.lean`](JamesTailSupAntitone.lean)
 - [`JamesTailSupDrop.lean`](JamesTailSupDrop.lean)
