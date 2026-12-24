@@ -42,7 +42,8 @@ See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md),
 
 - [`AudenaertDiagonalBlockCompression_Lean4331_verified.zip`](AudenaertDiagonalBlockCompression_Lean4331_verified.zip) — [independent audit](AudenaertDiagonalBlockCompression-Audit.md): all six main declarations passed Lean 4.33.1 and the pinned Mathlib revision on December 24, 2026; simultaneously rectangular-diagonalizable blocks only.
 - [`Audenaert_TraceNorm_Endpoint_Lean4331.zip`](Audenaert_TraceNorm_Endpoint_Lean4331.zip)
-- [`Ball_Markov_Duality_Lean4331.zip`](Ball_Markov_Duality_Lean4331.zip)
+- [`Ball_Markov_Duality_Lean4331.zip`](Ball_Markov_Duality_Lean4331.zip) — earlier Theorem 1 archive.
+- [`Ball_Markov_Duality_Full_Lean4331_verified.zip`](Ball_Markov_Duality_Full_Lean4331_verified.zip) — Theorems 1 and 2; [independent build and ten-declaration axiom audit](VerifiedMainResults-2026-12-24.md#ball-markov-duality-theorems-1-and-2).
 - [`Banach_Mazur_5_Lean4331.zip`](Banach_Mazur_5_Lean4331.zip)
 - [`BinomialTV.lean`](BinomialTV.lean)
 - [`Gluck25.lean`](Gluck25.lean)

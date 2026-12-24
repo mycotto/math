@@ -56,3 +56,24 @@ Axiom audit:
 'LinRenormingQ4.thm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinRenormingQ4.thm_small' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Ball Markov duality, Theorems 1 and 2
+
+- [Original full source archive](Ball_Markov_Duality_Full_Lean4331_verified.zip), SHA-256 `369d4c08363d869c0b6be5479f616b1d5897e89bcf5a06226261a7aff48ab9e2`.
+- Seventeen project modules, 4,624 lines, plus root imports and separate audit files. Independent replay: `lake build` completed successfully (8,724 jobs, exit 0), with 72 nonfatal linter/deprecation warnings and no errors; `lake env lean AuditFull.lean` exited 0. No sorry/admit/custom axioms in the proof modules.
+- Theorem 1: both type–cotype dual estimates and optimal prefactor 1 in the manuscript normalization. Theorem 2: finite extension, extension on arbitrary pseudometric sources into nontrivial strong duals and canonically reflexive real targets under the stated type/cotype bounds (Lipschitz constant m c L), dual corollary expressed in Markov type constants, and sharpness. This is not a formal proof of a separate Ball renorming conjecture.
+- The unmodified supplied ZIP still contains the earlier README and AXIOMS.txt from the Theorem 1-only release; the actual replay below uses the new AuditFull.lean and includes the additional modules.
+
+Axiom audit:
+```text
+'MarkovDuality.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.Trace.trace_type_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.Trace.trace_cotype_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.finite_lipschitz_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.dual_lipschitz_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.reflexive_lipschitz_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.theorem_two_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovDuality.theorem_two_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

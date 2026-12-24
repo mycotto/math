@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 296 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 297 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -28,7 +28,7 @@ This catalog contains 296 entries in 34 groups. Each standalone Lean file or arc
 - [MathOverflow 233102: Kolmogorov-width product inequality](#mathoverflow-233102-kolmogorov-width-product-inequality) (2)
 - [OEIS A085928: digit-reversal recurrence](#oeis-a085928-digit-reversal-recurrence) (1)
 - [Euclidean integer-lattice Lipschitz extension](#euclidean-integer-lattice-lipschitz-extension) (1)
-- [Ball’s Markov type–cotype dual estimate](#balls-markov-typecotype-dual-estimate) (1)
+- [Ball’s Markov type–cotype dual estimate](#balls-markov-typecotype-dual-estimate) (2)
 - [Five-dimensional Banach–Mazur distance](#five-dimensional-banachmazur-distance) (1)
 - [Lin’s ℓ¹ renorming and accompanying estimates](#lins-ℓ¹-renorming-and-accompanying-estimates) (3)
 - [Dement’s corrected identities (OEIS A007655)](#dements-corrected-identities-oeis-a007655) (1)
@@ -376,6 +376,7 @@ This catalog contains 296 entries in 34 groups. Each standalone Lean file or arc
 ## Ball’s Markov type–cotype dual estimate
 
 - [`Ball_Markov_Duality_Lean4331.zip`](Ball_Markov_Duality_Lean4331.zip)
+- [`Ball_Markov_Duality_Full_Lean4331_verified.zip`](Ball_Markov_Duality_Full_Lean4331_verified.zip)
 
 ## Five-dimensional Banach–Mazur distance
 
