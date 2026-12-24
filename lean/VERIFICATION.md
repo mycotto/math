@@ -110,6 +110,7 @@ See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md),
 
 - [Brownian square exit time: scope and source](mo-91179/)
 - [Kolmogorov-width counterexample (MO 233102)](../mo-233102.lean)
+- [Quantitative Kolmogorov-width product counterexample, real and complex](KolmogorovWidthProduct_Lean4331_verified.zip): [independent build and 17-declaration axiom audit](KolmogorovWidthProduct-Audit.md) passed on December 24, 2026.
 
 #### Gasull Problem 21: strict monotonicity
 

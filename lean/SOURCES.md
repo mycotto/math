@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 293 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 294 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -25,7 +25,7 @@ This catalog contains 293 entries in 34 groups. Each standalone Lean file or arc
 - [de Seguins Pazzis’s reversibility conjecture](#de-seguins-pazziss-reversibility-conjecture) (2)
 - [MathOverflow 91179: correlated Brownian square exit](#mathoverflow-91179-correlated-brownian-square-exit) (1)
 - [MathOverflow 54568: four-ball open projection](#mathoverflow-54568-four-ball-open-projection) (1)
-- [MathOverflow 233102: Kolmogorov-width product inequality](#mathoverflow-233102-kolmogorov-width-product-inequality) (1)
+- [MathOverflow 233102: Kolmogorov-width product inequality](#mathoverflow-233102-kolmogorov-width-product-inequality) (2)
 - [OEIS A085928: digit-reversal recurrence](#oeis-a085928-digit-reversal-recurrence) (1)
 - [Euclidean integer-lattice Lipschitz extension](#euclidean-integer-lattice-lipschitz-extension) (1)
 - [Ball’s Markov type–cotype dual estimate](#balls-markov-typecotype-dual-estimate) (1)
@@ -366,6 +366,7 @@ This catalog contains 293 entries in 34 groups. Each standalone Lean file or arc
 ## MathOverflow 233102: Kolmogorov-width product inequality
 
 - [`mo-233102.lean`](../mo-233102.lean)
+- [`KolmogorovWidthProduct_Lean4331_verified.zip`](KolmogorovWidthProduct_Lean4331_verified.zip) · [independent audit](KolmogorovWidthProduct-Audit.md)
 
 ## OEIS A085928: digit-reversal recurrence
 

@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 293 indexed entries in 34 groups. |
+| [Lean sources by problem](SOURCES.md) | 294 indexed entries in 34 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -28,7 +28,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | Five-dimensional Banach–Mazur distance between ℓ¹ and ℓ∞ | **Main result of the upper-bound paper.** Exact witness norms and a strict upper bound; not the exact distance. | [Banach–Mazur archive](Banach_Mazur_5_Lean4331.zip) · `BanachMazur5.main_theorem` |
 | [MathOverflow 54568](https://mathoverflow.net/questions/54568), Petrunin’s closed four-ball projection | **Main result.** An embedding of the closed four-ball in S² × ℝ² whose projection to S² is open. | [Four-ball archive](FourBall_OpenProjection_Lean4331.zip) · `FourBall.closed_four_ball_open_projection` |
 | [MathOverflow 91179](https://mathoverflow.net/questions/91179), correlated Brownian square exit | **Main result.** v3 reaches the mean exit-time formula from the center for all correlations, including both degenerate endpoints; not a claim about the full exit-time law. | [v3 scope, source, and audits](mo-91179/) · `BrownianSquareTarget.squareMeanEqualsSeries_verified` |
-| MathOverflow 233102, uniform Kolmogorov-width product inequality | **Main result (counterexample).** The formal uniform lower bound is false. This is the repository’s counterexample, not a claim about an external PR. | [Source](../mo-233102.lean) · `OMA.S_mo_233102.not_main` |
+| MathOverflow 233102, uniform Kolmogorov-width product inequality | **Main result (counterexample).** Quantitative Theorem 1.1 and the failure of the uniform lower bound over each of ℝ and ℂ; not a claim of external PR acceptance. | [Both-field archive](KolmogorovWidthProduct_Lean4331_verified.zip) · [Independent audit](KolmogorovWidthProduct-Audit.md) · [Earlier real proof](../mo-233102.lean) |
 | Finch Problem 3, distance energy on the boundary of the 2:1 ellipse | **Main result in the 2:1 setting.** A unique, full-support maximizing probability measure and the stated signed-measure extension; not an arbitrary ellipse theorem. | [Elliptic energy archive](Finch_Ellipse_2to1_Lean4331.zip) · `Finch3.repositoryConclusion_proved` |
 | Finch Problem 8, signed distance-energy equality | **Main result (counterexample).** A strict gap for all signed mass-one measures on the filled unit square. The actual extremizers are not classified here. | [Square archive](Finch_Square_Distance_Energy_Lean4331.zip) · `FinchSquare.square_counterexample` |
 | Path maximality for the tree hitting-time index | **Main result (Theorem 1).** Both local branch improvement and the path’s unique global maximum among finite trees up to isomorphism; not general graphs or the separate formula for the maximum. | [Tree archive](Tree_Hitting_Time_Lean4331_verified.zip) · `HittingTree.manuscript_theorem_1` |
