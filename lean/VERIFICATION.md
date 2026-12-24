@@ -38,6 +38,8 @@ See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md),
 
 ### Functional analysis and operator theory
 
+- [`EuclideanLatticeAll.lean`](EuclideanLatticeAll.lean) — full Theorem 1; [independent build and axiom audit](EuclideanLatticeAll-Audit.md).
+
 - [`Audenaert_TraceNorm_Endpoint_Lean4331.zip`](Audenaert_TraceNorm_Endpoint_Lean4331.zip)
 - [`Ball_Markov_Duality_Lean4331.zip`](Ball_Markov_Duality_Lean4331.zip)
 - [`Banach_Mazur_5_Lean4331.zip`](Banach_Mazur_5_Lean4331.zip)

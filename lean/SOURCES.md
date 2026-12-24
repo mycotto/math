@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 291 entries in 33 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 292 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -27,6 +27,7 @@ This catalog contains 291 entries in 33 groups. Each standalone Lean file or arc
 - [MathOverflow 54568: four-ball open projection](#mathoverflow-54568-four-ball-open-projection) (1)
 - [MathOverflow 233102: Kolmogorov-width product inequality](#mathoverflow-233102-kolmogorov-width-product-inequality) (1)
 - [OEIS A085928: digit-reversal recurrence](#oeis-a085928-digit-reversal-recurrence) (1)
+- [Euclidean integer-lattice Lipschitz extension](#euclidean-integer-lattice-lipschitz-extension) (1)
 - [Ball’s Markov type–cotype dual estimate](#balls-markov-typecotype-dual-estimate) (1)
 - [Five-dimensional Banach–Mazur distance](#five-dimensional-banachmazur-distance) (1)
 - [Lin’s ℓ¹ renorming and accompanying estimates](#lins-ℓ¹-renorming-and-accompanying-estimates) (2)
@@ -429,3 +430,7 @@ This catalog contains 291 entries in 33 groups. Each standalone Lean file or arc
 ## Weak Manin upper bound
 
 - [`WeakManinDeepened.lean`](weak-manin/WeakManinDeepened.lean) · [build and scope audit](weak-manin/README.md). Lemmas only; the original source includes nine `sorry` placeholders and does not state the actual counting theorem in Lean.
+
+## Euclidean integer-lattice Lipschitz extension
+
+- [`EuclideanLatticeAll.lean`](EuclideanLatticeAll.lean) · [Theorem 1 build and scope audit](EuclideanLatticeAll-Audit.md); includes rounding lemmas used in the separately archived `SharedRounding.lean`.

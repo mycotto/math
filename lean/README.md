@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 291 indexed entries in 33 groups. |
+| [Lean sources by problem](SOURCES.md) | 292 indexed entries in 34 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -23,6 +23,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | Goebel–Kirk fixed-point threshold in real Hilbert spaces | **Main result.** Theorem 1: fixed points below π/2 for uniformly Lipschitz iterates on nonempty bounded closed convex sets, and Baillon’s sharp example on the closed ℓ² unit ball. Does not formalize the longer manuscript’s extensions. | [Theorem 1 archive](GoebelKirk_Theorem1_Lean4331.zip) · `GoebelKirk.theorem1_complete` |
 | Goebel’s Problems 18 and 5 in real c₀ | **Main result in the stated space.** Both archived threshold statements and their strict separation; not a general threshold for Banach spaces. | [c₀ archive](GoebelC0_ThresholdSeparation_Lean4331.zip) · `GoebelC0.goebel_strict_separation` |
 | Nehari extension on ℓᵖ | **Main result (Theorem 1, counterexample).** The explicit lacunary sequence gives a compact Hankel operator and no bounded matching bilateral extension for 1 < p < ∞, p ≠ 2. The general lacunarity result in Theorem 2 is outside the archive. | [Nehari archive](Nehari_Theorem1_Lean4331.zip) · `NehariPartial.theorem1` |
+| Euclidean integer-lattice Lipschitz extension | **Main result (Theorem 1).** Both the general product of consecutive integer intervals and finite boxes, with the lower and upper bounds of order n^(1/6); not arbitrary subsets of Euclidean space or the manuscript's separate internal-extension estimate. | [Source](EuclideanLatticeAll.lean) · [Build and axiom audit](EuclideanLatticeAll-Audit.md) · `EuclideanLattice.thm_main_box` and `EuclideanLattice.thm_main_unitCubeBox` |
 | Ball’s Markov type–cotype dual estimate | **Main result (Theorem 1).** Both inequalities and the optimal prefactor 1 in the manuscript’s normalization; not its Lipschitz extension Theorem 2. | [Duality archive](Ball_Markov_Duality_Lean4331.zip) · `MarkovDuality.theorem_one` |
 | Five-dimensional Banach–Mazur distance between ℓ¹ and ℓ∞ | **Main result of the upper-bound paper.** Exact witness norms and a strict upper bound; not the exact distance. | [Banach–Mazur archive](Banach_Mazur_5_Lean4331.zip) · `BanachMazur5.main_theorem` |
 | [MathOverflow 54568](https://mathoverflow.net/questions/54568), Petrunin’s closed four-ball projection | **Main result.** An embedding of the closed four-ball in S² × ℝ² whose projection to S² is open. | [Four-ball archive](FourBall_OpenProjection_Lean4331.zip) · `FourBall.closed_four_ball_open_projection` |
