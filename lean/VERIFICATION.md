@@ -365,3 +365,7 @@ The local results do not establish the full Abrikosov or Audenaert conjectures.
 - `Poncelet.poncelet_four_periodic_iff` proves both directions for `PonceletSetup`: the centrally symmetric radial function and the increasing, uniquely determined counterclockwise tangent lift satisfy the stated setup hypotheses. The construction of that lift from geometric convexity, and the explicit sextic and its irreducibility, are outside this file.
 - Independently compiled the unchanged file `poncelet/PonceletCriterion.lean` with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` (exit 0). Axiom audit: `propext`, `Classical.choice`, `Quot.sound` only.
 - Exact archive SHA-256: `b698c84f8f45475b6f4c7549f38f4d18d3c78d0f6e8f8c0698ab3e40cfafc569`.
+
+### Independent replay, 2026-12-24 (Abrikosov Section 5 and Lin Q4)
+
+See [build and axiom audit](VerifiedMainResults-2026-12-24.md) for the exact scope of these additions. Abrikosov remains a partial formalization; Lin Q4 reaches both manuscript main theorems.

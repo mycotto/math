@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 294 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 296 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -11,7 +11,7 @@ This catalog contains 294 entries in 34 groups. Each standalone Lean file or arc
 - [Goebel–Kirk Hilbert-space threshold and midpoint iteration](#goebelkirk-hilbert-space-threshold-and-midpoint-iteration) (42)
 - [Goebel's thresholds in real c₀](#goebels-thresholds-in-real-c₀) (1)
 - [Audenaert two-row Schatten norm compression and related trace estimates](#audenaert-two-row-schatten-norm-compression-and-related-trace-estimates) (49)
-- [Abrikosov triangular-lattice optimality and Ginzburg–Landau identities](#abrikosov-triangular-lattice-optimality-and-ginzburglandau-identities) (51)
+- [Abrikosov triangular-lattice optimality and Ginzburg–Landau identities](#abrikosov-triangular-lattice-optimality-and-ginzburglandau-identities) (52)
 - [Gaussian Gabor lattice optimization](#gaussian-gabor-lattice-optimization) (2)
 - [Hertling and Dimca variance; finite-sample and matching models](#hertling-and-dimca-variance-finite-sample-and-matching-models) (56)
 - [Brélivet–Hertling moments and singularity models](#brélivethertling-moments-and-singularity-models) (14)
@@ -30,7 +30,7 @@ This catalog contains 294 entries in 34 groups. Each standalone Lean file or arc
 - [Euclidean integer-lattice Lipschitz extension](#euclidean-integer-lattice-lipschitz-extension) (1)
 - [Ball’s Markov type–cotype dual estimate](#balls-markov-typecotype-dual-estimate) (1)
 - [Five-dimensional Banach–Mazur distance](#five-dimensional-banachmazur-distance) (1)
-- [Lin’s ℓ¹ renorming and accompanying estimates](#lins-ℓ¹-renorming-and-accompanying-estimates) (2)
+- [Lin’s ℓ¹ renorming and accompanying estimates](#lins-ℓ¹-renorming-and-accompanying-estimates) (3)
 - [Dement’s corrected identities (OEIS A007655)](#dements-corrected-identities-oeis-a007655) (1)
 - [GNRS graph metrics](#gnrs-graph-metrics) (2)
 - [Glück’s Levi property (Open Problem 2.5)](#glücks-levi-property-open-problem-25) (1)
@@ -156,6 +156,7 @@ This catalog contains 294 entries in 34 groups. Each standalone Lean file or arc
 
 ## Abrikosov triangular-lattice optimality and Ginzburg–Landau identities
 
+- [`Abrikosov_Section5_PrimitiveCell_Lean4331_verified.zip`](Abrikosov_Section5_PrimitiveCell_Lean4331_verified.zip)
 - [`AbrikosovAnisotropicCurlAlgebra.lean`](AbrikosovAnisotropicCurlAlgebra.lean)
 - [`AbrikosovAnisotropicKineticCongruence.lean`](AbrikosovAnisotropicKineticCongruence.lean)
 - [`AbrikosovAnisotropicKineticSetIntegral.lean`](AbrikosovAnisotropicKineticSetIntegral.lean)
@@ -382,6 +383,7 @@ This catalog contains 294 entries in 34 groups. Each standalone Lean file or arc
 
 ## Lin’s ℓ¹ renorming and accompanying estimates
 
+- [`LinRenormingQ4.lean`](LinRenormingQ4.lean)
 - [`BinomialTV.lean`](BinomialTV.lean)
 - [`L1SimplexRetraction.lean`](L1SimplexRetraction.lean)
 

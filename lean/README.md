@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 294 indexed entries in 34 groups. |
+| [Lean sources by problem](SOURCES.md) | 296 indexed entries in 34 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -47,13 +47,15 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | OEIS A085928, digit-reversal recurrence | **Main result for the infinitude question.** Infinitely many terms are nonzero. This does not decide whether any individual term vanishes. | [Source](A085928.lean) · `infinitely_many_nonzero` |
 | [Graffiti.pc Conjecture 321](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=188), total domination | **Main result.** Original threshold 1/3, sharp strict threshold 8/25, and the unique boundary exception up to isomorphism (the five-vertex path). | [Source](Graffiti321.lean) · [Build and axiom audit](Graffiti321-Audit.md) · `Graffiti321.conjecture_321` |
 
+| Lin’s ℓ¹ renorming, Question 4 | **Main result.** Both exact and small-Lipschitz-constant constructions of fixed-point-free, uniformly asymptotically regular maps on the renormed ℓ¹ closed unit ball, for the specified Lin weights. | [Source](LinRenormingQ4.lean) · [Independent audit](VerifiedMainResults-2026-12-24.md) · [Simplex retraction](L1SimplexRetraction.lean) · [binomial variation](BinomialTV.lean) · [paper](../24791222-lin-renorming-q4.pdf) |
+
 ### Partial results and supporting lemmas
 
 | Original problem | Exact coverage | Lean evidence |
 | --- | --- | --- |
 | Weak Manin upper bound for rational points | **Lemmas only.** Lean 4.33.1 compiled 16 audited auxiliary declarations; the original file contains nine `sorry` placeholders. The count and main theorem are not formalized. | [Source and audit](weak-manin/) · [paper](../related-problems/manin-mazur-vojta/) |
 | Audenaert’s two-row Schatten norm compression conjecture | **Main result of the diagonal-block manuscript (Theorem 1); partial for the unrestricted conjecture.** All finite p ≥ 1 and the operator-norm endpoint for simultaneously rectangular-diagonalizable blocks, with convexity/concavity and sharpness; not arbitrary blocks or the paired row-Gram theorem. | [Verified diagonal-block archive](AudenaertDiagonalBlockCompression_Lean4331_verified.zip) · [Independent audit](AudenaertDiagonalBlockCompression-Audit.md) · [p = 1 archive](Audenaert_TraceNorm_Endpoint_Lean4331.zip) · [weighted Gram equality](AudenaertGramWeightedScalarEquality.lean) · [fourth-moment bound](AudenaertRankOneFourthMomentSquare.lean) · [fourth-moment equality](AudenaertRankOneFourthMomentEquality.lean) |
-| Abrikosov triangular-lattice optimality and near-critical Ginzburg–Landau crystallization | **Lemmas only in the public index.** Periodic-cell, magnetic, LLL density, energy and prism statements. The public modules listed here do not assemble the periodic triangular minimizer theorem, the global GL comparison, or the two-band optimum. | [Single-band module notes](#abrikosov-triangular-states-revised-preprint) · [Two-band paper and separate certificates](../related-problems/abrikosov-half-coupling/) |
+| Abrikosov triangular-lattice optimality and near-critical Ginzburg–Landau crystallization | **Partial result and supporting lemmas.** Section 5 primitive-cell energy expansion, parity, directional Hessian, coercivity and explicit block inverse; also periodic-cell, magnetic, LLL density, energy and prism statements. The analytic implicit-function construction is not formalized. The public modules listed here do not assemble the periodic triangular minimizer theorem, the global GL comparison, or the two-band optimum. | [Section 5 archive](Abrikosov_Section5_PrimitiveCell_Lean4331_verified.zip) · [Independent audit](VerifiedMainResults-2026-12-24.md) · [Single-band module notes](#abrikosov-triangular-states-revised-preprint) · [Two-band paper and separate certificates](../related-problems/abrikosov-half-coupling/) |
 | Generalized Strohmer–Beaver / Faulhuber, Gaussian Gabor optimality | **Lemmas only.** Shell counts and index-three lattice algebra. The all-density claim is a separate computer-assisted preprint, not a fully Lean-checked theorem here. | [Hexagonal shell](HexagonalShell.lean) · [index three](GaborIndexThree.lean) · [paper](../Gaussian_Gabor_Hexagonal_Optimality.pdf) |
 | Hertling local and Dimca at-infinity variance conjectures | **Lemmas only.** Finite-list variance, stability and matching estimates; these do not formalize the preprint’s singularity realizations or full counterexamples. | [Interval variance](HertlingSpectrumIntervalVariance.lean) · [finite matching audit](VerifiedFollowup-2026-12-08.md) · [preprint](../Newton-Spectra-Ma-Yicen-v4.pdf) |
 | Brélivet–Hertling strong and weak moment conjectures | **Lemmas only.** Correction-polynomial coefficients and model-moment estimates, not the full singularity statements or counterexamples. | [Fourth coefficient](BrelivetHertlingFourthCoeff.lean) · [sixth coefficient](BrelivetHertlingW3SixthMoment.lean) · [finite Yomdin certificate](YomdinFiniteCertificate.lean) |
@@ -66,7 +68,6 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 | Gasull, Problems 23–24, Poncelet closure | **Partial result.** Four-step closure for the stated cubic oval family and perturbation range, not general curves. | [Poncelet archive](Poncelet_Cubic_FourStep_Lean_4.33.1.zip) |
 | Gasull, Problem 26, nonzero cube moments | **Partial result.** Total degree at most three in arbitrary finite dimension, and independently all degrees in one unweighted variable. Neither proves the unrestricted multivariate statement. | [Cubic archive](CubicCubeMoments-Lean-4.33.1.zip) · [univariate archive](univariate-complex-moments.zip) |
 | GNRS graph metrics | **Partial formalization.** K₅ local embedding, transport, two-block cut gluing, and conditional distortion bound. The global gluing existence theorem is still assumed; not a full K₃,₃-minor-free theorem. | [Scalar transport](GNRSCore.lean) · [Partial source archive](GNRS_K33_L1_Lean4331_partial.zip) · [Scope and supplied build report](GNRS_K33_L1_Scope.md) · [Paper](../24776572-gnrs-k33-l1.pdf) |
-| Lin’s ℓ¹ renorming, Question 4 | **Lemmas only.** An ℓ¹ simplex retraction and a zero-extended binomial variation identity; not the entire renorming argument. | [Simplex retraction](L1SimplexRetraction.lean) · [binomial variation](BinomialTV.lean) · [paper](../24791222-lin-renorming-q4.pdf) |
 | Local lifting property for a product of free groups | **No public Lean proof indexed.** The linked negative result is a preprint. | [Paper](../24357973-failure-of-the-local-lifting-property-for-the-product-of-two-free-groups.pdf) |
 | Congruent Number Problem / weak BSD | **No public Lean proof indexed.** The linked paper presents conditional criteria, not an unconditional proof. | [Conditional manuscript](../Absolute_Shtukas_and_Congruent_Numbers_EN.pdf) |
 
@@ -84,7 +85,7 @@ See the [coverage table](#coverage-by-original-problem). A main result in the st
 
 ### Abrikosov triangular states (revised preprint)
 
-The indexed Lean sources cover supporting lemmas only. See the [exact scope of verified modules](VERIFICATION.md#abrikosov-triangular-states-revised-preprint) and [all indexed Abrikosov sources](SOURCES.md#abrikosov-triangular-lattice-optimality-and-ginzburglandau-identities). The periodic triangular minimizer, the global near-critical comparison, and the two-band optimum are not established by these indexed Lean files.
+The indexed Lean sources cover supporting lemmas and the Section 5 primitive-cell algebra, directional Hessian and block-inverse results, but not the analytic implicit-function construction. See the [exact scope of verified modules](VERIFICATION.md#abrikosov-triangular-states-revised-preprint) and [all indexed Abrikosov sources](SOURCES.md#abrikosov-triangular-lattice-optimality-and-ginzburglandau-identities). The periodic triangular minimizer, the global near-critical comparison, and the two-band optimum are not established by these indexed Lean files.
 
 <details>
 <summary>Older verification links</summary>
