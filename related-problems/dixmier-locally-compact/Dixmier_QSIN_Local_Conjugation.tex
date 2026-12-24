@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inner}[2]{\left\langle#1,#2\right\rangle}
+\title{A Local Conjugation Criterion for Nonunitarizability\\
+and the Dixmier Problem for QSIN Groups}
+\author{Ma Yicen}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We adapt the finite-dimensional sparse-matrix method in the discrete unitarizability theorem to strongly continuous representations of locally compact groups. A comparison between a random-walk norm and a conjugation coefficient measured on arbitrarily small identity neighborhoods yields nonunitarizable representations with uniform bound arbitrarily close to one. Stokke's localized quasi-central approximate identity theorem supplies the requisite coefficient for QSIN groups. Consequently, unitarizability and amenability coincide within this class. We also describe a semidirect product over the five-adic numbers for which standard Hilbert-space induction of every uniformly bounded representation of a closed free subgroup is unitarizable, even though the ambient group is not. This is an obstruction to a proof strategy, not a counterexample to the general Dixmier problem.
+\end{abstract}
+\noindent\textbf{Status.} Research preprint based on a preliminary note dated 24 December 2026; not peer reviewed or formally verified in Lean. No claim of priority is made for any of the statements. The arguments explicitly depend on the sparse-operator construction of the discrete work \cite{OpenAI} and the localized approximate identity theorem of \cite{Stokke}. The full locally compact Dixmier problem is not asserted here.
+
+\section{Local criterion}
+Throughout, groups are locally compact Hausdorff. A representation is a homomorphism into the bounded invertible operators on a complex Hilbert space, continuous in the strong operator topology. It is uniformly bounded if $\sup_{g\in G}\norm{\pi(g)}$ is finite and unitarizable if a single bounded invertible operator conjugates its image into the unitary group.
+
+Fix a left Haar measure on $G$, and write $N=\ker\Delta_G$ for the kernel of the modular function. On $L^2(G)$ set
+\[
+ L_g f(x)=f(g^{-1}x),\quad R_s f(x)=f(xs),\quad
+ B_s=L_sR_s,\quad s\in N.
+\]
+These are unitary operators. Let $S$ be a nonempty finite list in $N$, symmetric including multiplicities. Put $d=|S|$,
+\[
+ P=\frac1d\sum_{s\in S}R_s,\quad
+ Q=\frac1d\sum_{s\in S}B_s,\quad \rho=\norm{P}.
+\]
+For open identity neighborhoods $U$ write
+\[
+ \kappa=\inf_{U\ni e}\sup\{\inner{Q\xi}{\xi}:
+ \xi\in L^2(G),\ \xi\ge0,\ \norm{\xi}_2=1,\
+ \xi=0\ \text{a.e. outside }U\}.
+\]
+In particular $0\le\kappa\le1$; no invariant vector is required.
+
+\begin{theorem}\label{local}
+If $G$ is sigma-compact and $\kappa^2>\rho$ for some such $S$, then for every $\varepsilon>0$ there is a strongly continuous nonunitarizable representation of $G$ of uniform bound at most $1+\varepsilon$.
+\end{theorem}
+
+\begin{lemma}\label{sparse}
+For positive integers $n,r$, there are $n$ unit vectors $v_i\in\mathbb C^k$, with
+$k=\lceil 2r\log(2n)\rceil$, such that every submatrix having at most $2r$ of these columns has operator norm at most $10$.
+\end{lemma}
+\begin{proof}
+This is the finite-dimensional sparse-matrix estimate underlying \cite{OpenAI}. For completeness, let the matrix entries be independent random signs divided by $\sqrt k$. Put $p=\min(2r,n)$. For any fixed set of $p$ columns and fixed real unit vectors $u,w$ of dimensions $p,k$, respectively, the random sum $w^TVu$ has squared coefficient sum $1/k$; the exponential moment bound for independent signs gives
+$\mathbb P(|w^TVu|>5)\le 2e^{-25k/2}$.
+Take $1/4$-nets of the real spheres of sizes at most $9^p,9^k$ (by a volume-packing argument). The union bound over column sets and both nets is
+$2n^p9^{p+k}e^{-25k/2}<1$, since $p\le k$ and $p\log n\le k$.
+If all tested bilinear forms are at most $5$, the norm of each tested submatrix is at most $5+\frac12\norm{V}$, hence at most $10$. Real matrices have the same real and complex operator norms, and deleting columns cannot increase the norm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Choose $\rho<\beta<c^2<\kappa^2$, with $c>0$. Sigma-compactness gives an $h_0\in L^2(G)$ positive almost everywhere (use a countable covering by compact sets of finite Haar measure and a summable series of positive multiples of their indicators). The series
+\[
+ h=\sum_{j\ge0}\beta^{-j}P^jh_0
+\]
+converges in $L^2$ and is positive and finite almost everywhere. Since $P$ preserves positivity,
+$Ph=\beta(h-h_0)\le\beta h$, whence $P^mh\le\beta^m h$.
+
+\smallskip\noindent\textbf{Sparse allocation.}
+Fix an even integer $m\ge2$; let $s_1,\dots,s_n$ be the products of all $m$-letter words in $S$, listed with repetitions, $n=d^m$. Set $r=\lceil n\beta^m\rceil$ and
+$a_i(x)=\mathbf1_{\{h(xs_i)\ge h(x)\}}$ on the conull domain where these values are defined; extend arbitrarily on the exceptional set. The row count $\#\{i:a_i(x)=1\}$ is at most $r$ almost everywhere: each such term contributes at least $h(x)$ to $nP^mh(x)$. In column $y$, the indices with $a_i(ys_i^{-1})=0$ satisfy $h(ys_i^{-1})>h(y)$; the inverse list has identical multiplicities, so the number of such indices is likewise at most $r$. For each distinct product $s$, its multiplicity $n_s$ satisfies $n_s\le n\beta^m$: for almost every $x$, if $h(xs)\ge h(x)$, apply the row count before rounding; otherwise the corresponding inverse products contribute to the row at $xs$. In particular $n\beta^m\ge1$.
+
+Use Lemma~\ref{sparse} and $P_i=v_iv_i^*$ on $\mathbb C^k$. Write $H_m=L^2(G;\mathbb C^k)$ and $U_g=L_g\otimes I_k$. For measurable scalars $|b_i(x)|\le1$ define bounded operators
+\[
+ T_bf(x)=\sum_i b_i(x)P_i f(xs_i),\qquad
+ A=T_{\mathbf 1},\quad T=T_a.
+\]
+If the number of nonzero coefficients is at most $2r$ in each row $x$ and in each column $y$ (the column coefficients are $b_i(ys_i^{-1})$), then
+\[
+ \norm{T_bf}_2^2
+ \le 100\int_G\sum_{i:b_i(x)\ne0}
+               |\inner{f(xs_i)}{v_i}|^2\,dx
+ \le 10^4\norm f_2^2.
+\]
+The first bound is the column-matrix estimate and the second follows upon changing variables $y=xs_i$ (valid since $s_i\in N$) and applying the adjoint matrix estimate in each column. Thus $\norm{T_b}\le100$.
+
+The operator $A$ commutes with every $U_g$. The coefficients of $T-U_gTU_g^{-1}$ are $a_i(x)-a_i(g^{-1}x)$. Their row supports lie in the union of the two row sets of ones, and their column supports lie in the union of the two column sets of zeroes, because the coefficients are binary. Therefore
+\begin{equation}\label{comm}
+ \sup_g\norm{T-U_gTU_g^{-1}}\le100.
+\end{equation}
+For every fixed $g$, all exceptional sets have measure zero by left and right translation; simultaneous pointwise validity in $g$ is unnecessary.
+
+\smallskip\noindent\textbf{Localization.}
+Let $D$ be the finite set of distinct products. Choose $U$ so small that the sets $Us$, $s\in D$, are pairwise disjoint, and likewise the sets $sU$. Such a choice follows from the Hausdorff group topology and finiteness of $D$. Let $M_U$ be multiplication by $\mathbf1_U$. The nonzero coefficients of $M_UT$ have bounded rows; at a column $y$, the requirement $ys_i^{-1}\in U$ determines at most one distinct $s_i$, whose multiplicity is at most $r$. In the same way $(A-T)M_U$ has bounded columns and its rows see at most one distinct product. Hence
+\begin{equation}\label{local-bounds}
+ \norm{M_UT}\le100,\qquad\norm{(A-T)M_U}\le100.
+\end{equation}
+Choose a nonnegative unit vector $\xi$ supported in $U$ with $\inner{Q\xi}{\xi}>c$, which is possible by the definition of $\kappa$. Set $J:\mathbb C^k\to H_m$ to be the isometry $Jv=\xi\otimes v$. For $s\in D$ put $d_s=\inner{B_s\xi}{\xi}\ge0$. Since $Q$ is selfadjoint and $t\mapsto t^m$ is convex on $\mathbb R$ for even $m$, its spectral measure gives
+\[
+ \frac1n\sum_{s\in D}n_sd_s
+ =\inner{Q^m\xi}{\xi}\ge\inner{Q\xi}{\xi}^m>c^m.
+\]
+The product identities $R_sR_t=R_{st}$ and $B_sB_t=B_{st}$ justify the word expansion.
+
+Write the Hilbert--Schmidt sum
+\[
+ E=\sum_{s\in D}\norm{J^*AU_sJ}_{\mathrm{HS}}^2.
+\]
+The matrix $J^*AU_sJ$ is a sum of $P_i$ with nonnegative coefficients
+$\inner{R_{s_i}L_s\xi}{\xi}$. For indices with $s_i=s$ these coefficients equal $d_s$. Since $\mathrm{Tr}(P_iP_j)=|\inner{v_i}{v_j}|^2\ge0$ and $\norm{P_i}_{\mathrm{HS}}=1$, retaining only the diagonal contributions with $s_i=s$ gives
+\begin{equation}\label{lower}
+ E\ge\sum_{s\in D}n_sd_s^2
+ \ge n\left(\frac1n\sum_{s\in D}n_sd_s\right)^2>nc^{2m}.
+\end{equation}
+There is no need for an assertion that the other coefficients vanish.
+
+If $C$ commutes with all $U_g$, then
+$J^*AU_sJ=J^*CU_sJ+J^*U_s(A-C)J$.
+The ranges of $U_sJ$ are mutually orthogonal because they are supported in $sU$; also the ranges of $U_s^*J$ are mutually orthogonal since $D=D^{-1}$. Bessel's inequality, applied to the $k$ rows or columns of the compressed matrices, gives
+\[
+ E\le2\norm{J^*C}_{\mathrm{HS}}^2+
+      2\norm{(A-C)J}_{\mathrm{HS}}^2
+ \le4k(100+\norm{T-C})^2.
+\]
+For the last estimate, $J^*=J^*M_U$ and $M_UJ=J$, and \eqref{local-bounds} applies to $J^*T$ and $(A-T)J$. Consequently
+\[
+ \mathrm{dist}(T,U(G)')\ge\tfrac12\sqrt{nc^{2m}/k}-100.
+\]
+As $r\le2n\beta^m$ and $k=O(n\beta^m\log(2n))$, this lower bound diverges through even $m$: its leading positive term grows at least proportionally to $(c^2/\beta)^{m/2}/\sqrt{1+m}$.
+
+\smallskip\noindent\textbf{A single continuous representation.}
+Restore the index $m$ and form the Hilbert direct sum $H=\bigoplus_{m\text{ even}}H_m$,
+$U_g=\bigoplus_m U^{(m)}_g$, and
+\[
+ D(g)=\bigoplus_m(T_m-U_g^{(m)}T_m(U_g^{(m)})^{-1}).
+\]
+Each block is strongly continuous in $g$, and \eqref{comm} gives the common bound $100$. Approximation by vectors with finitely many nonzero blocks proves strong continuity of $D$ and $U$. The identity
+$D(gh)=D(g)+U_gD(h)U_g^{-1}$ makes
+\[
+ \pi(g)=\begin{pmatrix}U_g&\delta D(g)U_g\\0&U_g\end{pmatrix},
+ \qquad \delta=\varepsilon/100,
+\]
+a strongly continuous representation on $H\oplus H$ with norm bound at most $1+\varepsilon$. If it were unitarizable, its invariant first summand would admit an invariant closed complement, obtained by pulling back a unitary orthogonal complement. The second-coordinate projection from that complement is a bounded bijection onto $H$; its inverse is bounded, so the complement is the graph of a bounded $B:H\to H$. Invariance yields
+$\delta D(g)=B-U_gBU_g^{-1}$. Taking diagonal blocks gives
+$T_m-\delta^{-1}B_{mm}\in U^{(m)}(G)'$ for every $m$. This contradicts the divergent distances just established, since $\norm{B_{mm}}\le\norm B$. The representation is therefore not unitarizable.
+\end{proof}
+
+\section{QSIN groups}
+A QSIN group is a locally compact group whose group algebra $L^1(G)$ possesses a quasi-central bounded approximate identity. The needed precise localization is provided by Stokke \cite[Theorem~2.6]{Stokke}: given a compact identity neighborhood $V$, a finite set $S$, and $\eta>0$, there is a nonnegative probability density $u$ supported in $V$ with
+$\norm{\delta_s*u*\delta_{s^{-1}}-u}_1<\eta$ for $s\in S$.
+
+\begin{corollary}\label{qsin}
+A locally compact QSIN group is unitarizable if and only if it is amenable. Moreover, each nonamenable QSIN group has strongly continuous nonunitarizable representations with uniform bound at most $1+\varepsilon$ for every $\varepsilon>0$.
+\end{corollary}
+\begin{proof}
+We first consider a sigma-compact nonamenable $G$. Suppose that the unitary right action of $N=\ker\Delta_G$ on $L^2(G)$ has almost invariant vectors on every finite subset of $N$. Directing these choices by finite subsets and tolerances, the densities $|\xi|^2$ define a net of states on $L^\infty(G)$. The inequality
+\[
+ \norm{|R_s\xi|^2-|\xi|^2}_1\le2\norm{R_s\xi-\xi}_2
+\]
+makes any weak-star cluster point $M$ a right $N$-invariant mean. For $f\in L^\infty(G)$, the function $g\mapsto M(R_gf)$ is constant on cosets of $N$ by normality. An invariant mean on the abstract abelian quotient $G/N$ (no measurability of this bounded function is required) now gives, by another averaging, a right $G$-invariant mean on $L^\infty(G)$, contrary to nonamenability. Here $R_g$ denotes translation of functions on $L^\infty$, irrespective of $\Delta_G(g)$.
+
+Thus there is a finite symmetric list $S_0\subset N$ and $a>0$ such that for each unit vector some $s\in S_0$ satisfies $\norm{R_s\xi-\xi}_2\ge a$. Let $S$ consist of $S_0$ and $|S_0|$ additional copies of the identity. Then $P=\frac12(I+|S_0|^{-1}\sum_{s\in S_0}R_s)$ is a positive contraction and
+\[
+ \inner{(I-P)\xi}{\xi}
+ =\frac{1}{4|S_0|}\sum_{s\in S_0}\norm{R_s\xi-\xi}_2^2
+ \ge\frac{a^2}{4|S_0|}.
+\]
+Hence $\rho<1$. For $s\in S\subset N$ conjugation preserves Haar measure and $\delta_s*u*\delta_{s^{-1}}=B_su$ as densities. The theorem of Stokke applied to a compact neighborhood inside an arbitrary open identity neighborhood $U$ gives $\xi=\sqrt u$ with $\norm{B_s\xi-\xi}_2^2\le\norm{B_su-u}_1<\eta$. Since $\eta$ is arbitrary, $\kappa=1$. Apply Theorem~\ref{local}.
+
+For a nonsigma-compact group, there is a nonamenable compactly generated open subgroup $G_0$. Indeed the compactly generated open subgroups form a directed covering, obtained by adjoining a fixed relatively compact identity neighborhood to any compact generating set. If every such subgroup were amenable, for each finite set of elements take a right invariant mean on the containing open subgroup and compose with restriction of $L^\infty(G)$; a weak-star cluster point would be a $G$-invariant mean. The localized QSIN density condition holds inside $G_0$ by choosing neighborhoods there and restricting Haar measure, so the preceding proof yields a nonunitarizable representation $\sigma$ of $G_0$ with bound $1+\varepsilon$.
+
+Induce $\sigma$ to $G$ on the Hilbert space of square-summable vectors over the discrete left-coset space $G/G_0$ using coset representatives. The induced action permutes the coordinates with fibre factors in $\sigma(G_0)$; its norm is at most $1+\varepsilon$. It is strongly continuous: for any finitely supported vector, a neighborhood of $e$ fixes its finitely many cosets (their stabilizers are conjugates of the open subgroup), and the fibre actions vary strongly continuously; general vectors follow by the common bound. The restriction to $G_0$ contains $\sigma$ on the coordinate $G_0$. An invariant subspace of a unitarizable representation is itself unitarizable by restricting the invariant equivalent Hilbert norm. Thus the induced representation is not unitarizable. The amenable direction is the classical Day--Dixmier theorem \cite{Day,Dixmier}: averaging the coefficient inner products of a uniformly bounded representation against a right invariant mean gives an invariant inner product uniformly equivalent to the original.
+\end{proof}
+
+\section{Why ordinary induction can erase nonunitarizability}
+\begin{proposition}\label{example}
+There exists a second-countable unimodular totally disconnected locally compact group $G$ containing a closed discrete copy $\Gamma$ of the free group of rank two, such that every uniformly bounded representation $\sigma$ of $\Gamma$ induces to a unitarizable representation of $G$, although $G$ is nonunitarizable.
+\end{proposition}
+\begin{proof}
+Take $k_0=\mathbb Q_5$, $a=\mathrm{diag}(5,5^{-1})$ and
+$b=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ in $\mathrm{SL}_2(k_0)$. On the projective line, $a$ has attracting and repelling fixed points $0,\infty$ and sends the affine coordinate $z$ to $25z$; $bab^{-1}$ has fixed points $1,2$. Choose pairwise disjoint clopen neighborhoods of $0,\infty,1,2$ avoiding $3$. Sufficiently large powers $a^M$ and $ba^Mb^{-1}$ and their inverses each send the complement of their repelling neighborhood into their attracting neighborhood. This follows from uniform convergence of $25^Mz$ to $0$ on compact subsets outside $\infty$, the analogous inverse statement, and conjugation by $b$. The ping-pong argument sends $3$ into one of these four neighborhoods for every nontrivial freely reduced word. This proves freeness and ensures that an identity neighborhood in $\mathrm{SL}_2(k_0)$ (defined by the image of $3$ avoiding these neighborhoods) contains no nontrivial group element. Thus $\Gamma=\langle a^M,ba^Mb^{-1}\rangle$ is discrete and closed, since a subgroup with isolated identity in a Hausdorff topological group is closed.
+
+Let $V=M_2(k_0)$ be the additive group, and set $G=V\rtimes\Gamma$ with $\Gamma$ acting by left matrix multiplication. This action preserves Haar measure, as its determinant on the four-dimensional vector space is $(\det\gamma)^2=1$. The group is second countable, unimodular and totally disconnected. Its quotient $G/\Gamma$ is identified with $V$, with invariant Haar measure.
+
+Given any uniformly bounded representation $\sigma:\Gamma\to\mathrm{GL}(K)$, the standard induced representation on $L^2(V;K)$ satisfies
+\[
+ (\pi(v,\gamma)f)(x)=\sigma(\gamma)f(\gamma^{-1}(x-v)).
+\]
+It is strongly continuous (translations act strongly continuously on $L^2$ and $\Gamma$ is discrete), and its uniform bound is no larger than that of $\sigma$. Choose a nontrivial additive character $\chi$ and pair $Y,x$ by $\chi(\mathrm{tr}(Y^Tx))$ to identify the Pontryagin dual of $V$ with $V$. With Fourier transform defined using the conjugate of this character, the $V$-action becomes multiplication by the corresponding unit-modulus conjugate character; the $\Gamma$-action becomes
+\[
+ (\widehat\pi(0,\gamma)F)(Y)=\sigma(\gamma)F(\gamma^{-1}\cdot Y),
+ \qquad \gamma\cdot Y=\gamma^{-T}Y.
+\]
+Vector-valued Plancherel follows from scalar Plancherel on simple tensors and density. Almost every $Y\in V$ is invertible: for a nonzero first column, the dependent second columns lie on a one-dimensional linear subspace of $k_0^2$ of measure zero; the zero first column also has measure zero. Hence we can work on $\Omega=\mathrm{GL}_2(k_0)$.
+
+The contragredient image of $\Gamma$ is a closed discrete subgroup of $\mathrm{GL}_2(k_0)$ and acts on $\Omega$ by left translation. The action is free and proper (for compact sets $K_1,K_2$, the group elements carrying a point of $K_1$ into $K_2$ lie in the intersection of a compact set $K_2K_1^{-1}$ with a closed discrete subgroup). Locally the quotient admits continuous sections: choose a small open set $W$ around any point with pairwise disjoint translates, by choosing $WW^{-1}$ to meet the discrete subgroup only at $e$. The quotient map on $W$ is an open homeomorphism onto its image. Second countability gives a countable covering by these local section domains; subtracting the earlier domains gives a Borel section on the entire quotient. Denote its representative function by $Y\mapsto Y_0$. There is then a unique Borel map $c:\Omega\to\Gamma$ with $Y=c(Y)\cdot Y_0$. Borelness follows by enumerating the countable group and testing equality to its translate of the section. It satisfies $c(\gamma\cdot Y)=\gamma c(Y)$.
+
+Let $WF(Y)=\sigma(c(Y))^{-1}F(Y)$. This is a bounded invertible multiplication operator since the group is countable and both $\sigma$ and its inverse values are uniformly bounded. It commutes with all scalar Fourier multiplication operators, and equivariance gives
+\[
+ (W\widehat\pi(0,\gamma)W^{-1}F)(Y)=F(\gamma^{-1}\cdot Y).
+\]
+The right-hand action is unitary since $\det \gamma=1$. Thus the entire induced representation is unitarizable, for every $\sigma$. Finally $G$ has the continuous quotient map to the nonunitarizable free group $\Gamma$; the latter fact also follows from the classical free-group representations in \cite{Pytlik}. Pulling a nonunitarizable uniformly bounded representation back along this surjection preserves strong continuity and nonunitarizability. This proves the assertion.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{example} does not give a unitarizable group with a nonunitarizable subgroup. It only demonstrates that ordinary induction need not preserve nonunitarizability for a closed, non-open subgroup. The QSIN hypothesis used in Corollary~\ref{qsin} instead allows localization simultaneously with controlled conjugation overlap. For related results about weak containment in restrictions of induced \emph{unitary} representations, see Wiersma \cite{Wiersma}. Those results are not used as a blanket preservation theorem for uniformly bounded representations.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{OpenAI} OpenAI, \emph{Unitarizability implies amenability for discrete groups}, 23 September 2026, preprint, particularly the sparse finite-dimensional matrix construction.
+\href{https://github.com/openai/math/blob/main/preprints/Unitarizability-Implies-Amenability-for-Countable-Groups-September-23-2026/paper.pdf}{Public manuscript (OpenAI Math, item 251)}.
+\bibitem{Stokke} R. Stokke, Quasi-central bounded approximate identities in group algebras of locally compact groups, \emph{Illinois J. Math.} \textbf{48} (2004), 151--170. \href{https://doi.org/10.1215/ijm/1258136179}{doi:10.1215/ijm/1258136179}.
+\bibitem{Day} M. M. Day, Means for the bounded functions and ergodicity of the bounded representations of semi-groups, \emph{Trans. Amer. Math. Soc.} \textbf{69} (1950), 276--291.
+\bibitem{Dixmier} J. Dixmier, Les moyennes invariantes dans les semi-groupes et leurs applications, \emph{Acta Sci. Math. (Szeged)} \textbf{12} (1950), 213--227.
+\bibitem{Pytlik} T. Pytlik and R. Szwarc, An analytic family of uniformly bounded representations of free groups, \emph{Acta Math.} \textbf{157} (1986), 287--300. \href{https://doi.org/10.1007/BF02392596}{doi:10.1007/BF02392596}.
+\bibitem{Wiersma} M. Wiersma, Weak containment by restrictions of induced representations, \emph{Int. Math. Res. Not.} (2020), 2034--2053. \href{https://doi.org/10.1093/imrn/rny063}{doi:10.1093/imrn/rny063}.
+\end{thebibliography}
+\end{document}
+

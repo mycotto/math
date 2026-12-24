@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ub}{\lVert\cdot\rVert_{\rm ub}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Free Lattices and Non-unitarisability of Locally Compact Groups}
+\author{Ma Yicen}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an analytic-induction argument for the free-lattice case of
+the unitarisability problem for locally compact groups. For a second-countable
+locally compact group $G$ with a closed discrete non-abelian free subgroup
+$\Gamma$ and an invariant measure on $G/\Gamma$, we show that non-temperedness
+of the quasi-regular representation implies the existence of a strongly
+continuous non-unitarisable representation with uniform bound at most
+$1+\varepsilon$, for every $\varepsilon>0$. In particular, a locally compact
+group containing a non-abelian free lattice is not unitarisable, with the
+same quantitative conclusion. The proof uses the Pytlik--Szwarc analytic
+family, induced representations and analytic continuation on the full group
+$C^*$-algebra. The paper addresses the lattice part of Caprace--Monod
+Problem 8.5, not the arbitrary closed free-subgroup part or the full locally
+compact Dixmier problem. This is an AI-assisted research preprint; independent
+expert verification and a priority assessment remain outstanding.
+\end{abstract}
+
+\section{Statement and strategy}
+A representation $\pi:G\to\mathrm{GL}(\mathcal H)$ is uniformly bounded
+if $\norm{\pi}_{\rm ub}:=\sup_{g\in G}\norm{\pi(g)}<\infty$. It is
+unitarisable if some bounded invertible operator conjugates it to a
+unitary representation. Throughout, continuity means strong operator
+continuity. We write $\lambda_G$ for the left regular representation on
+$L^2(G)$ and $\lambda_X$ for the quasi-regular representation on
+$L^2(X,\mu)$ when $X=G/\Gamma$ has an invariant Radon measure $\mu$.
+The notation $U\prec V$ denotes weak containment of unitary representations;
+equivalently, $\ker V\subseteq\ker U$ for their integrated
+representations of $C^*(G)$.
+
+\begin{theorem}\label{main}
+Let $G$ be a second-countable locally compact group, and let
+$\Gamma<G$ be a closed discrete non-abelian free group. Suppose $X=G/\Gamma$
+carries a nonzero invariant Radon measure. If
+$\lambda_X\not\prec\lambda_G$, then for every $\varepsilon>0$ there
+exists a strongly continuous non-unitarisable representation of $G$
+with uniform bound at most $1+\varepsilon$.
+\end{theorem}
+
+\begin{corollary}\label{lattice}
+Let $G$ be any locally compact Hausdorff group, not necessarily
+second-countable. If $G$ contains a non-abelian free lattice,
+then for every $\varepsilon>0$ it has a strongly continuous
+non-unitarisable representation with uniform bound at most
+$1+\varepsilon$.
+\end{corollary}
+
+In \cite[Problem 8.5]{CM}, Caprace and Monod ask both about arbitrary
+discrete free subgroups of unitarisable totally disconnected locally compact
+groups and about such subgroups when they are lattices. Corollary
+\ref{lattice} gives a negative answer to the second question.
+We do not infer the first assertion from it: the hypothesis in
+Theorem \ref{main} is essential to the argument.
+
+The key is to use a direct sum of analytic deformations before assuming
+unitarisability. This produces a single uniform estimate in the full
+$C^*$-norm, independent of the deformation parameter and of the free rank.
+No assumption that unitarisers vary continuously is made.
+
+\section{Analytic free-group deformations}
+Let $F_q$ be free on $q\ge2$ generators, and use its standard
+word length $|\gamma|$. We use the following classical facts from
+\cite[Theorem 1 and Section 2.4]{PS}; see also \cite[Theorem 2]{S}.
+
+\begin{lemma}\label{PS}
+For $z\in\D=\{z:|z|<1\}$ there exist representations
+$p_{q,z}$ on $\ell^2(F_q)$ with the following properties:
+\begin{enumerate}
+\item For each $\gamma$, $z\mapsto p_{q,z}(\gamma)$ is holomorphic and
+\[
+ \ip{p_{q,z}(\gamma)\delta_e}{\delta_e}=z^{|\gamma|}.
+\]
+\item $p_{q,t}$ is unitary for real $t\in(-1,1)$.
+\item $p_{q,t}$ is similar to $\lambda_{F_q}$ for sufficiently small
+positive real $t$.
+\item The norms $\norm{p_{q,z}(\gamma)}$ are locally bounded in $z$,
+uniformly in $q$ and $\gamma$. One may use the estimate
+$2|1-z^2|/(1-|z|)$.
+\end{enumerate}
+\end{lemma}
+For the third property, the construction conjugates the regular
+representation algebraically by the operators $(I-zP)T_z$ or their inverses,
+where $P$ is the word-truncation operator and $T_z$ scales $\delta_e$ by
+the nonzero analytic factor $\sqrt{1-z^2}$. For finite rank $P$ is bounded,
+and $I-zP$ has a bounded inverse for sufficiently small $|z|$.
+Thus the algebraic similarity is a bounded similarity on the whole Hilbert space.
+Only a nonempty real interval near zero, allowed to depend on $q$, is needed.
+
+\begin{lemma}\label{bound}
+For every $\varepsilon>0$ there is a connected open set
+$\Omega\subseteq\D$ containing the real interval $(0,1)$ such that
+\[
+ \sup_{q,\gamma}\norm{p_{q,z}(\gamma)}\le1+\varepsilon
+ \qquad(z\in\Omega).
+\]
+\end{lemma}
+\begin{proof}
+Fix a real $t\in(0,1)$ and a closed disk of positive radius about $t$
+contained in $\D$. The uniform local bound from Lemma \ref{PS} and
+the operator-valued Cauchy estimate give a uniform bound on the
+derivatives over the concentric disk of half the radius. Since
+$\norm{p_{q,t}(\gamma)}=1$ for all $q,\gamma$, there is a smaller open
+disk about $t$ on which the stated bound holds for every $q,\gamma$.
+The union of these disks over $t\in(0,1)$ is open and connected:
+each disk meets the connected interval contained in the union.
+\end{proof}
+
+\section{Induction and the coefficient formula}
+Fix $G,\Gamma,\mu$ as in Theorem \ref{main}. A discrete subgroup of a
+second-countable group is countable. Choose a free basis of $\Gamma$
+and an increasing sequence $\Gamma_m$ of finite-rank non-abelian free
+factors whose union is $\Gamma$. If the rank is finite, put
+$\Gamma_m=\Gamma$. Write $q_m$ for the rank of $\Gamma_m$.
+Induce $p_{q_m,z}$ to $\Gamma$ and denote the resulting
+representation by $\sigma_{m,z}$ on a Hilbert space $\mathcal H_m$.
+Here the induction is the usual counting-measure induction on
+$\Gamma/\Gamma_m$, with the base-point coset represented by $e$.
+Its uniform bound does not exceed $1+\varepsilon$ on $\Omega$.
+The unit vector $v_m$ supported at the base-point coset, with value
+$\delta_e$, satisfies
+\begin{equation}\label{psi}
+ \psi_{m,z}(\gamma):=\ip{\sigma_{m,z}(\gamma)v_m}{v_m}
+ =
+ \begin{cases}
+ z^{|\gamma|_m},&\gamma\in\Gamma_m,\\
+ 0,&\gamma\notin\Gamma_m,
+ \end{cases}
+\end{equation}
+where $|\cdot|_m$ is length in the chosen basis of $\Gamma_m$.
+
+Choose a Borel section $s:X\to G$ and put
+$b(g,x)=s(gx)^{-1}gs(x)\in\Gamma$. Such a section exists:
+the quotient by a discrete subgroup has local continuous sections
+and $X$ has a countable base. The cocycle law
+$b(gh,x)=b(g,hx)b(h,x)$ holds pointwise. Normalise Haar measure
+on $G$ so the Weil integration formula is
+\[
+ \int_G f(g)\,dg=\int_X\sum_{\gamma\in\Gamma}f(s(x)\gamma)\,d\mu(x)
+\]
+for nonnegative Borel $f$; see \cite{F}. This is possible because an invariant
+quotient measure is assumed.
+
+On $L^2(X;\mathcal H_m)$ define
+\begin{equation}\label{ind}
+ [\Pi_{m,z}(g)F](gx)=\sigma_{m,z}(b(g,x))F(x).
+\end{equation}
+The cocycle law gives a representation and invariance of $\mu$
+implies the bound $\norm{\Pi_{m,z}}_{\rm ub}\le 1+\varepsilon$.
+
+We give a continuity check to account for the merely Borel section.
+If $E\subset X$ is Borel of finite measure, then $s(E)$ is Borel
+and, by the integration formula, $|s(E)|=\mu(E)$.
+If $x\in E$ and $b(g,x)\ne e$, then $gs(x)\notin s(E)$.
+Consequently
+\[
+ \mu\{x\in E:b(g,x)\ne e\}
+ \le |gs(E)\setminus s(E)|\longrightarrow0\qquad(g\to e).
+\]
+The last limit follows from continuity of left translation on
+$L^1(G)$. For a simple function $F=1_Ev$, it follows that
+the difference between the vectors in \eqref{ind} and the untwisted
+left translate $F(g^{-1}\cdot)$ has squared $L^2$-norm at most
+$(2+\varepsilon)^2\norm{v}^2\mu\{x\in E:b(g,x)\ne e\}$.
+Since ordinary left translation is strongly continuous on
+$L^2(X)$ (first on compactly supported continuous functions and
+then by density), density of finite-measure simple functions gives
+strong continuity of $\Pi_{m,z}$.
+
+For $a=f\in C_c(G)$, define $\Pi_{m,z}(f)$ by integration against
+left Haar measure. With inner product linear in its first variable,
+the coefficient on $u\otimes v_m$, for any $u\in L^2(X)$, is
+\begin{equation}\label{coeff}
+ F_{m,f,u}(z)=
+ \int_G f(g)\int_X
+ u(x)\overline{u(gx)}\,\psi_{m,z}(b(g,x))\,d\mu(x)\,dg.
+\end{equation}
+The function of $z$ in \eqref{coeff} is holomorphic on $\D$.
+In fact, $|\psi_{m,z}|le1$ there, and
+$\int_X|u(x)u(gx)|\,d\mu(x)\le\norm{u}_2^2$ independently
+of $g$. Dominated convergence gives continuity and Fubini's theorem
+with Morera's theorem gives holomorphy.
+
+For sufficiently small positive real $t$, the first induction is
+similar to $\lambda_\Gamma$ and the second is similar to
+$\lambda_G$. To see this, similarities on the inducing Hilbert space
+act pointwise on the induced Hilbert space, with the same bounds.
+Inducing a regular representation gives the ambient regular representation:
+the identification on the second induction is
+$L^2(G/\Gamma;\ell^2(\Gamma))\simeq L^2(G)$ via
+$F(x)(\gamma)\mapsto F(x)(\gamma)$ as the value of a function at
+$s(x)\gamma$. The integration formula makes this map unitary,
+and its intertwining property follows by direct substitution in
+\eqref{ind}. The first induction has the identical argument with
+counting measures. Thus this step does not assume a general theorem
+that induction reflects unitarisability.
+
+\section{Proof of Theorem \ref{main}}
+Choose a countable dense subset $Z\subseteq\Omega$. Consider the
+Hilbert direct sum
+\[
+ R=\bigoplus_{m\ge1,\,z\in Z}\Pi_{m,z}.
+\]
+This is strongly continuous: the uniform bound controls the tails
+of the direct sum, and finite subsums are strongly continuous.
+Its uniform bound is at most $1+\varepsilon$.
+
+Suppose for contradiction that $R$ is unitarisable. Fix an invertible
+bounded operator $S$ for which $SRS^{-1}$ is unitary, and write
+$C=\norm{S}\norm{S^{-1}}$. The integrated unitary representation
+is contractive in the full group $C^*$-norm; restricting the norm
+estimate for $R$ to each summand yields
+\begin{equation}\label{full}
+ \norm{\Pi_{m,z}(f)}\le C\norm{f}_{C^*(G)}
+ \quad(m\ge1,\ z\in Z,\ f\in C_c(G)).
+\end{equation}
+
+Fix $m,u$. By density of $Z$ and continuity in \eqref{coeff},
+\[
+ |F_{m,f,u}(z)|\le C\norm{u}_2^2\norm{f}_{C^*(G)}
+ \qquad (z\in\Omega).
+\]
+It follows by approximation in the full norm that, for each
+$a\in C^*(G)$, the coefficient functions extend to a holomorphic
+function $F_{m,a,u}$ on $\Omega$. Indeed, choose $f_j\in C_c(G)$
+with $\norm{f_j-a}_{C^*(G)}\to0$; the displayed bound makes the
+coefficient functions uniformly Cauchy on all of $\Omega$, so
+their limit is independent of the approximating sequence and
+holomorphic.
+
+Let $I_G=\ker(C^*(G)\to C_r^*(G))$. For $a\in I_G$ and sufficiently
+small real $t>0$, $\Pi_{m,t}$ is similar to the regular
+representation by the preceding section, and its coefficient on
+$a$ vanishes. Agreement of its integrated coefficient with
+$F_{m,a,u}(t)$ follows from approximation in the full norm.
+The identity theorem therefore gives
+\begin{equation}\label{zero}
+ F_{m,a,u}\equiv0 \quad\text{on }\Omega
+ \qquad(a\in I_G).
+\end{equation}
+
+On the other hand, \eqref{psi} shows that for each
+$\gamma\in\Gamma$,
+$\lim_{m\to\infty}\lim_{t\uparrow1}\psi_{m,t}(\gamma)=1$.
+Dominated convergence applied twice to \eqref{coeff} yields
+\begin{equation}\label{limit}
+ \lim_{m\to\infty}\lim_{t\uparrow1}F_{m,f,u}(t)
+ =\ip{\lambda_X(f)u}{u}\qquad(f\in C_c(G)).
+\end{equation}
+All limits here use real $0<t<1$. We need not assume they exist
+for arbitrary $a\in C^*(G)$: if $a\in I_G$, then
+\eqref{zero} and the full-norm coefficient bound imply
+\[
+ |F_{m,f,u}(t)|\le C\norm{u}_2^2\norm{f-a}_{C^*(G)}.
+\]
+Taking the limits in \eqref{limit} and then approximating $a$
+by $f$ gives $\ip{\lambda_X(a)u}{u}=0$, since the integrated
+unitary representation $\lambda_X$ is contractive. Polarisation
+in $u$ implies $\lambda_X(a)=0$. This holds for every $a\in I_G$,
+whence $\lambda_X\prec\lambda_G$, contradicting the hypothesis.
+Thus the explicitly described direct sum $R$ cannot be unitarised.
+\hfill$\square$
+
+\section{The lattice case without second countability}
+When $\Gamma$ is a lattice, the invariant measure of $G/\Gamma$
+can be normalised to one. Its constant functions give a trivial
+subrepresentation of $\lambda_X$. An amenable locally compact group
+has only amenable closed subgroups, so $G$ is not amenable:
+$\Gamma$ is a non-abelian free discrete group. The usual weak-containment
+criterion for amenability says $1_G\prec\lambda_G$ if and only if
+$G$ is amenable \cite{BDV}. Consequently $\lambda_X\not\prec\lambda_G$,
+and Theorem \ref{main} applies when $G$ is second-countable.
+
+For a general locally compact $G$, choose two freely generating elements
+of $\Gamma$, a compact identity neighbourhood, and let $H$ be the
+subgroup generated by these elements and the neighbourhood.
+Then $H$ is open and compactly generated. The quotient
+$H/(H\cap\Gamma)$ identifies with the open orbit $H\Gamma/\Gamma$
+in $G/\Gamma$. This orbit has strictly positive measure: the
+nonzero invariant Radon measure has full support, by transitivity
+and regularity. Its measure is at most one. Hence
+$\Lambda=H\cap\Gamma$ is a free lattice in $H$, by Nielsen--Schreier,
+and is non-abelian by the choice of the two elements.
+
+By the Kakutani--Kodaira theorem \cite{KK}, the $\sigma$-compact
+group $H$ has a compact normal subgroup $K$ such that $H/K$ is
+second-countable. The quotient $q:H\to H/K$ is proper. The
+intersection $K\cap\Lambda$ is finite and torsion-free, hence
+trivial. Properness and discreteness imply that $q(\Lambda)$
+is closed and discrete: a compact neighbourhood of any point of
+$H/K$ has compact inverse image, and this intersects $\Lambda$
+in finitely many elements. The map $H/\Lambda\to (H/K)/q(\Lambda)$
+pushes the normalised finite invariant measure forward to an
+invariant probability measure. Thus $q(\Lambda)$ is a non-abelian
+free lattice in $H/K$.
+
+Apply the second-countable result to $H/K$ and pull back the
+resulting representation to $H$. It is still non-unitarisable
+by surjectivity of $q$. Induce it from the open subgroup $H$
+to $G$ using counting measure on $G/H$. The induced representation
+has the same uniform bound and is strongly continuous: every
+finitely supported vector has support on finitely many cosets,
+whose stabilisers are open, so continuity follows on these
+coordinates and then by density. On restricting to $H$, the fibre
+at the base-point coset is an invariant subspace carrying the
+original non-unitarisable representation. If the induced
+representation were unitarisable, restriction to that invariant
+subspace would make the latter unitarisable, because the
+conjugate is a closed invariant subspace of a unitary group
+representation. This is impossible. The proof of Corollary
+\ref{lattice} is complete. \hfill$\square$
+
+\begin{remark}
+In Theorem \ref{main}, even an infinite-covolume subgroup suffices if
+the quasi-regular representation is not weakly contained in the regular
+representation. For an arbitrary closed discrete free subgroup there is
+no reason for this spectral assumption to follow from the argument.
+The results here do not require a solution of the discrete Dixmier
+problem. They use the classical analytic free-group family and do not
+claim to solve its full locally compact version. No assertion of
+priority over other work is made.
+\end{remark}
+
+\section*{Acknowledgment and verification status}
+The argument is adapted from an AI-assisted research discussion and its
+24 December 2026 working note. The manuscript reconstructs the
+lattice argument with the continuity, approximation and non-second-countable
+reduction made explicit. The mathematical claims have been reviewed
+internally against the cited classical inputs, but this is not a
+peer-reviewed or formally machine-checked result.
+
+\begin{thebibliography}{9}
+\bibitem{CM}
+P.-E. Caprace and N. Monod,
+\emph{Future directions in locally compact groups: a tentative problem list},
+2018, \href{https://arxiv.org/abs/1801.05187}{arXiv:1801.05187}, Problem 8.5.
+\bibitem{PS}
+T. Pytlik and R. Szwarc,
+\emph{An analytic family of uniformly bounded representations of free groups},
+Acta Math. \textbf{157} (1986), 287--309,
+\href{https://doi.org/10.1007/BF02392596}{doi:10.1007/BF02392596}.
+\bibitem{S}
+R. Szwarc,
+\emph{An analytic series of irreducible representations of the free group},
+Ann. Inst. Fourier \textbf{38} (1988), 87--110,
+\href{https://doi.org/10.5802/aif.1124}{doi:10.5802/aif.1124}.
+\bibitem{KK}
+S. Kakutani and K. Kodaira,
+\emph{Über das Haarsche Mass in der lokal bikompakten Gruppe},
+Proc. Imp. Acad. Tokyo \textbf{20} (1944), 444--450.
+\bibitem{F}
+G. B. Folland, \emph{A Course in Abstract Harmonic Analysis},
+2nd ed., CRC Press, 2016.
+\bibitem{BDV}
+B. Bekka, P. de la Harpe and A. Valette,
+\emph{Kazhdan's Property (T)}, Cambridge University Press, 2008,
+Appendices F and G.
+\end{thebibliography}
+\end{document}

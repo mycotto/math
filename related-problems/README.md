@@ -30,4 +30,8 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Weak Manin bounds in all dimensions and Mazur's radical counting](manin-mazur-vojta/): two research drafts; proposed conditional counting deductions, with a separate unconditional construction in the Mazur note.
 
+- [Uniform coboundary expansion over abelian coefficients](uniform-coboundary-expansion/): candidate construction, with independent proof audit pending.
+
+- [Dixmier problem for locally compact groups](dixmier-locally-compact/): two scoped preprints on free lattices and the QSIN criterion; not a solution for all locally compact groups.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
