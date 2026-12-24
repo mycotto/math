@@ -40,6 +40,7 @@ See the [32 checked Lean files and build notes](VerifiedFollowup-2026-12-08.md),
 
 - [`EuclideanLatticeAll.lean`](EuclideanLatticeAll.lean) — full Theorem 1; [independent build and axiom audit](EuclideanLatticeAll-Audit.md).
 
+- [`AudenaertDiagonalBlockCompression_Lean4331_verified.zip`](AudenaertDiagonalBlockCompression_Lean4331_verified.zip) — [independent audit](AudenaertDiagonalBlockCompression-Audit.md): all six main declarations passed Lean 4.33.1 and the pinned Mathlib revision on December 24, 2026; simultaneously rectangular-diagonalizable blocks only.
 - [`Audenaert_TraceNorm_Endpoint_Lean4331.zip`](Audenaert_TraceNorm_Endpoint_Lean4331.zip)
 - [`Ball_Markov_Duality_Lean4331.zip`](Ball_Markov_Duality_Lean4331.zip)
 - [`Banach_Mazur_5_Lean4331.zip`](Banach_Mazur_5_Lean4331.zip)

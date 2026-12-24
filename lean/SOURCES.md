@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 292 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 293 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -10,7 +10,7 @@ This catalog contains 292 entries in 34 groups. Each standalone Lean file or arc
 - [ACL and DKK rational recurrence problems](#acl-and-dkk-rational-recurrence-problems) (8)
 - [Goebel–Kirk Hilbert-space threshold and midpoint iteration](#goebelkirk-hilbert-space-threshold-and-midpoint-iteration) (42)
 - [Goebel's thresholds in real c₀](#goebels-thresholds-in-real-c₀) (1)
-- [Audenaert two-row Schatten norm compression and related trace estimates](#audenaert-two-row-schatten-norm-compression-and-related-trace-estimates) (48)
+- [Audenaert two-row Schatten norm compression and related trace estimates](#audenaert-two-row-schatten-norm-compression-and-related-trace-estimates) (49)
 - [Abrikosov triangular-lattice optimality and Ginzburg–Landau identities](#abrikosov-triangular-lattice-optimality-and-ginzburglandau-identities) (51)
 - [Gaussian Gabor lattice optimization](#gaussian-gabor-lattice-optimization) (2)
 - [Hertling and Dimca variance; finite-sample and matching models](#hertling-and-dimca-variance-finite-sample-and-matching-models) (56)
@@ -102,6 +102,8 @@ This catalog contains 292 entries in 34 groups. Each standalone Lean file or arc
 - [`GoebelC0_ThresholdSeparation_Lean4331.zip`](GoebelC0_ThresholdSeparation_Lean4331.zip)
 
 ## Audenaert two-row Schatten norm compression and related trace estimates
+
+- [`AudenaertDiagonalBlockCompression_Lean4331_verified.zip`](AudenaertDiagonalBlockCompression_Lean4331_verified.zip) · [independent audit](AudenaertDiagonalBlockCompression-Audit.md)
 
 - [`AudenaertGramFirstCoordinateBound.lean`](AudenaertGramFirstCoordinateBound.lean)
 - [`AudenaertGramFirstCoordinateNormCoercivity.lean`](AudenaertGramFirstCoordinateNormCoercivity.lean)
