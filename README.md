@@ -50,6 +50,7 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-26 | [Block Inequalities for Mixed Intrinsic Volumes and Sharp-Order Stability](https://doi.org/10.5281/zenodo.25657561) | [PDF](related-problems/betke-weil/Betke_Weil_Block_Inequalities_and_Stability.pdf) · [Source and checks](related-problems/betke-weil/Betke_Weil_Blocks_Source.zip) · [Scope](related-problems/betke-weil/README.md) |
 | 2026-12-16 | [A quadratic bound for logarithmic conjugates and two hedgehog problems](https://doi.org/10.5281/zenodo.25286634) | [PDF](related-problems/lehmer-logarithmic-means/Lehmer_Quadratic_Bound_and_Hedgehogs.pdf) · [LaTeX](related-problems/lehmer-logarithmic-means/Lehmer_Quadratic_Bound_and_Hedgehogs.tex) |
 | 2026-12-16 | [Logarithmic means of conjugates and a sharp Frobenius model](https://doi.org/10.5281/zenodo.25286713) | [PDF](related-problems/lehmer-logarithmic-means/Lehmer_Logarithmic_Means.pdf) · [LaTeX](related-problems/lehmer-logarithmic-means/Lehmer_Logarithmic_Means.tex) |
 | 2026-12-13 | [The Rank-One Case of Lowry-Duda's Same-Hypotenuse Conjecture](https://doi.org/10.5281/zenodo.25141024) | [PDF](related-problems/same-hypotenuse-rank-one/Rank_One_Same_Hypotenuse.pdf) · [LaTeX](related-problems/same-hypotenuse-rank-one/Rank_One_Same_Hypotenuse.tex) |
