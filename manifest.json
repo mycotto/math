@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25657561",
+      "doi": "10.5281/zenodo.25657561",
+      "title": "Block Inequalities for Mixed Intrinsic Volumes and Sharp-Order Stability",
+      "publication_date": "2026-12-26",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/betke-weil/Betke_Weil_Block_Inequalities_and_Stability.pdf",
+          "bytes": 475426,
+          "sha256": "a8d6631b27a1a874456c3d89b51c760d380190625f22a81d13467ea8d7c53de9"
+        },
+        {
+          "path": "related-problems/betke-weil/Betke_Weil_Blocks_Source.zip",
+          "bytes": 27997,
+          "sha256": "014bc5fe3cb89cde9c01b7d65bbd587a35f5a1ea822362adcf685ce29705c8a7"
+        }
+      ]
+    },
+    {
       "record": "25286634",
       "doi": "10.5281/zenodo.25286634",
       "title": "A quadratic bound for logarithmic conjugates and two hedgehog problems",
