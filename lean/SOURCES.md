@@ -2,7 +2,7 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 297 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 298 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
 
@@ -14,7 +14,7 @@ This catalog contains 297 entries in 34 groups. Each standalone Lean file or arc
 - [Abrikosov triangular-lattice optimality and Ginzburg–Landau identities](#abrikosov-triangular-lattice-optimality-and-ginzburglandau-identities) (52)
 - [Gaussian Gabor lattice optimization](#gaussian-gabor-lattice-optimization) (2)
 - [Hertling and Dimca variance; finite-sample and matching models](#hertling-and-dimca-variance-finite-sample-and-matching-models) (56)
-- [Brélivet–Hertling moments and singularity models](#brélivethertling-moments-and-singularity-models) (14)
+- [Brélivet–Hertling moments and singularity models](#brélivethertling-moments-and-singularity-models) (15)
 - [Douai’s minimum Ehrhart variance](#douais-minimum-ehrhart-variance) (4)
 - [Landau spectral gaps at flux p/3](#landau-spectral-gaps-at-flux-p3) (8)
 - [James-space fixed-point-free map](#james-space-fixed-point-free-map) (13)
@@ -274,6 +274,8 @@ This catalog contains 297 entries in 34 groups. Each standalone Lean file or arc
 - [`HertlingZeroSumL2Equality.lean`](HertlingZeroSumL2Equality.lean)
 
 ## Brélivet–Hertling moments and singularity models
+
+- [`StrongBernoulli_Lean4_Verified.zip`](StrongBernoulli_Lean4_Verified.zip) — [proof components; supplied build, independent rebuild pending](StrongBernoulli_Lean4-Audit.md)
 
 - [`BernoulliPowerDifference.lean`](BernoulliPowerDifference.lean)
 - [`BernoulliSawtooth.lean`](BernoulliSawtooth.lean)
