@@ -50,6 +50,7 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-26 | [Optimal Borel complexity and separation rank of ideals without the third Fubini power of Fin](https://doi.org/10.5281/zenodo.25664666) | [English PDF](related-problems/debs-saint-raymond/DSR_en.pdf) · [Chinese PDF](related-problems/debs-saint-raymond/DSR_zh.pdf) · [Source](related-problems/debs-saint-raymond/DSR_Source.zip) · [Scope](related-problems/debs-saint-raymond/README.md) |
 | 2026-12-26 | [Block Inequalities for Mixed Intrinsic Volumes and Sharp-Order Stability](https://doi.org/10.5281/zenodo.25657561) | [PDF](related-problems/betke-weil/Betke_Weil_Block_Inequalities_and_Stability.pdf) · [Source and checks](related-problems/betke-weil/Betke_Weil_Blocks_Source.zip) · [Scope](related-problems/betke-weil/README.md) |
 | 2026-12-16 | [A quadratic bound for logarithmic conjugates and two hedgehog problems](https://doi.org/10.5281/zenodo.25286634) | [PDF](related-problems/lehmer-logarithmic-means/Lehmer_Quadratic_Bound_and_Hedgehogs.pdf) · [LaTeX](related-problems/lehmer-logarithmic-means/Lehmer_Quadratic_Bound_and_Hedgehogs.tex) |
 | 2026-12-16 | [Logarithmic means of conjugates and a sharp Frobenius model](https://doi.org/10.5281/zenodo.25286713) | [PDF](related-problems/lehmer-logarithmic-means/Lehmer_Logarithmic_Means.pdf) · [LaTeX](related-problems/lehmer-logarithmic-means/Lehmer_Logarithmic_Means.tex) |

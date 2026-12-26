@@ -34,4 +34,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Dixmier problem for locally compact groups](dixmier-locally-compact/): two scoped preprints on free lattices and the QSIN criterion; not a solution for all locally compact groups.
 
+- [Debs–Saint Raymond: Borel complexity and separation rank](debs-saint-raymond/): candidate counterexample to Conjecture 8.5 and ordinal classification, with uniform Fin³ non-reducibility on positive restrictions of the constructed examples; not peer-reviewed or formalized.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
