@@ -4,6 +4,10 @@
 
 Coverage and verification are separate: a file may prove a supporting lemma and compile successfully without covering the original problem. See the linked build or axiom output before treating a claim as independently reproduced. A source file, static scan, or list of `#print axioms` commands is not compiler output. This documentation reorganization does not rerun any proofs.
 
+## Strong Bernoulli proof components (2026-12-26)
+
+- [Submitted source archive](StrongBernoulli_Lean4_Verified.zip) and [scope / evidence audit](StrongBernoulli_Lean4-Audit.md): three modules, 76 theorem declarations, supplied successful 2,210-job build and 72 standard-axiom audits. Source inspection found no proof placeholders; independent rebuild and remaining four tie-table axiom audits are pending. These are analytic and algebraic components, not a full formalization of the singularity theorem.
+
 ## Reproducing a check
 
 Follow the pinned toolchain and instructions in each archive. Recent standalone proofs use Lean `4.33.1` with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. In the corresponding project, use `lake env lean /path/to/File.lean`; build local imports first when needed. Audit the exact declaration with `#print axioms`.
