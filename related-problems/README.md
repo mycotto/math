@@ -34,6 +34,7 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Dixmier problem for locally compact groups](dixmier-locally-compact/): two scoped preprints on free lattices and the QSIN criterion; not a solution for all locally compact groups.
 
+- [Sparse relations and coboundary expansion](sparse-coboundary-expansion/): proposed answer to Chapman–Lubotzky Problem 6.5 with uniform same-degree permutation Hamming estimates in dimension two; higher-dimensional supplements retain unresolved geometry. Separate from the [earlier discrete-coefficient preprints](uniform-coboundary-expansion/).
 - [Clemens: relative primeness](clemens-relative-primeness/): candidate answer to Question 3.1 for both E₁ and its countable power under the original ccc-idealistic convention; preliminary independent check, not peer review or the general Kechris–Louveau dichotomy.
 - [HOD successor-cardinal questions](hod-successor-questions/): relative affirmative deductions for Cummings–Friedman–Golshani Question 7.5 and Goldberg–Poveda Question 3, contingent on the Berkeley Group's recent Theorem 3.11.
 - [Jordaan–Kumar: two-point zero interlacing](jordaan-kumar-interlacing/): proofs of Conjectures 1 and 2 (Meixner–Pollaczek and Pseudo-Jacobi); positive residues give a unique assignment of the two completion points, including same-gap and exterior cases under the stated hypotheses.

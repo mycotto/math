@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25678507",
+      "doi": "10.5281/zenodo.25678507",
+      "title": "Sparse relations and coboundary expansion in bounded degree: From discrete support to permutation Hamming distance",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/sparse-coboundary-expansion/Sparse_Coboundaries.pdf",
+          "bytes": 555993,
+          "sha256": "50b327abffc95e52d279c7d68fccf686cb22c5370ebbed0e6f1569e884726409"
+        },
+        {
+          "path": "related-problems/sparse-coboundary-expansion/Sparse_Coboundaries_Complete.pdf",
+          "bytes": 3260301,
+          "sha256": "d4d896b70c0bf3340d75aca8114c956b1318a898cf79c2a1733503b6ae2a4e13"
+        },
+        {
+          "path": "related-problems/sparse-coboundary-expansion/Sparse_Coboundaries_Source.zip",
+          "bytes": 370683,
+          "sha256": "df309348d97507a8738ab6a643bd743fefdd52f061a51a87f0f9b5b837cc0329"
+        }
+      ]
+    },
+    {
       "record": "25678004",
       "doi": "10.5281/zenodo.25678004",
       "title": "Relative primeness for idealistic equivalence relations: A proposed answer to Clemens's Question 3.1",
