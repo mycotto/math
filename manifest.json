@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25688344",
+      "doi": "10.5281/zenodo.25688344",
+      "title": "Sharp Covering and Logarithmic Coefficients of Univalent Log-Harmonic Mappings",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/logharmonic-covering-coefficients/Logharmonic.pdf",
+          "bytes": 656469,
+          "sha256": "e16d86e4e360034a7ef02ca6156df878275f34c120a30aa52624bfaf7f217895"
+        },
+        {
+          "path": "related-problems/logharmonic-covering-coefficients/Logharmonic.tex",
+          "bytes": 231700,
+          "sha256": "1b0702cb2ba7be4b48c2a209bdcfc2c29f3c085cb7fb40e8eae420038d6698c5"
+        }
+      ]
+    },
+    {
       "record": "25689202",
       "doi": "10.5281/zenodo.25689202",
       "title": "A Choice Extension with No SVC Witness",

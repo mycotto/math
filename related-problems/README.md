@@ -56,4 +56,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Hall's Question 3: choice extension without an SVC witness](hall-choice-extension/): proposed ZFA countermodel preserving the pure part and atoms; not a result in pure ZF or a peer-reviewed proof.
 
+- [Liu–Ponnusamy: sharp covering and logarithmic coefficients](logharmonic-covering-coefficients/): proposed covering conjecture 5.2 and all-degree spiral counterexample to 5.1(c); partial 5.1(b), larger computational supplement pending public deposit.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
