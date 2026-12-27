@@ -46,4 +46,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [ABK: finite-dimensional decomposition and positive generation](abk-decomposition-positive-generation/): first conjecture and finite-coordinate strengthening have an earlier Lean project; positive generation up to ℵ₁, optimal uniform bounds and filtration dichotomy are new manuscript claims. General positive generation remains open.
 
+- [Fermat surfaces: self-intersection formula counterexample](fermat-self-intersection-formula/): explicit elliptic quintic with self-intersection −5 rather than +5 in Wang's arXiv v3 formula; correction by off-branch defects and power-map family. Not a counterexample to bounded negativity on a fixed surface.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

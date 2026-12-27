@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25680910",
+      "doi": "10.5281/zenodo.25680910",
+      "title": "Off-branch intersections in cyclic covers: a counterexample to a Fermat-surface self-intersection formula",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/fermat-self-intersection-formula/Fermat_Self_Intersection.pdf",
+          "bytes": 211745,
+          "sha256": "771470d1bae968e1f42d958453452ad06b57150293e0842e99e6eee450fc59c8"
+        },
+        {
+          "path": "related-problems/fermat-self-intersection-formula/Fermat_Self_Intersection.tex",
+          "bytes": 11621,
+          "sha256": "49bde374b9c488bfe0aa25acd8636a38b3393674d9f0f08cd2d8bbc6a63204d3"
+        },
+        {
+          "path": "related-problems/fermat-self-intersection-formula/check_fermat.py",
+          "bytes": 879,
+          "sha256": "2153cd0da03febca664df778ffed43578f457f44ec294e1b62188bb689363aea"
+        }
+      ]
+    },
+    {
       "record": "25680669",
       "doi": "10.5281/zenodo.25680669",
       "title": "Finite-dimensional decompositions of well-quasi-orders and positive generation of poset algebras",

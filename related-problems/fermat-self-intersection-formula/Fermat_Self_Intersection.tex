@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\title{Off-branch intersections in cyclic covers:\\
+a counterexample to a Fermat-surface self-intersection formula}
+\author{Ma Yicen}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit counterexample to the self-intersection formula in
+Theorems 1.1 and 4.5 of Z.~Wang's preprint arXiv:2501.00319v3.
+A smooth elliptic quintic on the Fermat quintic surface has
+self-intersection $-5$, whereas that formula gives $+5$.
+The discrepancy is caused by nodes of its plane projection away from
+the branch locus; different global inverse-image components can meet
+above such nodes even where the surface cover is \'etale.
+We derive a corrected formula in terms of local normalization defects
+and exhibit power pullbacks with discrepancy $10n^3$.
+The latter vary the ambient surface and therefore do not contradict the
+bounded negativity conjecture on any fixed surface.
+\end{abstract}
+
+\section{A correction to the covering formula}
+Work over $\CC$. Let $f(x,y,z)$ be homogeneous of degree $d\geq 2$
+and let $D=(f=0)\subset\PP^2$ be smooth. Put
+\[
+ X=(w^d+f(x,y,z)=0)\subset\PP^3,\qquad
+ \pi:X\longrightarrow\PP^2,\quad [x:y:z:w]\longmapsto[x:y:z].
+\]
+This is a finite cyclic cover of degree $d$, branched along $D$.
+For an integral plane curve $E\ne D$ of degree $e$, the Cartier
+divisor $\pi^*E$ is generically reduced and hence reduced, with
+irreducible components $C_1,\dots,C_k$. The cyclic group acts
+transitively on these components, so $k\mid d$. Write $C=C_1$,
+$r=d/k$, and $Q_p=[x:y:z:0]$ for the unique point over $p=[x:y:z]$
+on $D$.
+
+For a reduced curve germ let $\delta$ denote the normalization defect
+and $\mu$ the Milnor number. For clarity, when a germ is smooth both
+numbers are zero. Define
+\begin{align*}
+ W={}&r e^2-r(d-1)e-r\sum_{p\in D\cap E}\mu_p(E)
+       +\sum_{p\in D\cap E}\mu_{Q_p}(C)\displaybreak[0]\\
+    &\hspace{25mm}+(r-1)\#(D\cap E),\\
+ \Delta_p={}&r\delta_p(E)-\sum_{Q\in C,\,\pi(Q)=p}\delta_Q(C)
+       \qquad(p\in E\setminus D).
+\end{align*}
+Here $W$ is the right-hand side of formula (1.1) in the January 9,
+2026 version of Wang's preprint \cite{Wang}.
+
+\begin{theorem}
+For the above data one has
+\[
+ \boxed{\quad C^2=W-2\sum_{p\in E\setminus D}\Delta_p,\quad}
+ \qquad \Delta_p\geq 0 .
+\]
+In particular the correction is supported on the off-branch singular
+points of $E$.
+\end{theorem}
+\begin{proof}
+Let $\widetilde C\to\widetilde E$ be the induced finite morphism of
+normalizations; its degree is $r$. Write $a_p$ for the number of
+analytic branches of $E$ at $p\in D\cap E$, and $b_p$ for that of $C$
+at $Q_p$. Each branch of $E$ at $p$ has total ramification-index sum
+$r$ over its normalized preimage. The only point on the surface fiber
+is $Q_p$, so the total ramification contribution at $p$ is
+$r a_p-b_p$. There is no ramification of the normalized map over
+$E\setminus D$: locally the surface cover is a disjoint union of
+analytic isomorphisms, which also induce isomorphisms on normalized
+branches.
+
+Since $K_X=(d-4)H$, $H\cdot C=re$, and
+$2g(\widetilde E)-2=e^2-3e-2\sum_p\delta_p(E)$, adjunction and
+Riemann--Hurwitz give
+\begin{align*}
+ C^2
+ &=2g(\widetilde C)-2+2\sum_{Q\in C}\delta_Q(C)-(d-4)re\\
+ &=r\big(e^2-(d-1)e\big)-2r\sum_{p\in E}\delta_p(E)
+    +2\sum_{Q\in C}\delta_Q(C)
+    +\sum_{p\in D\cap E}(r a_p-b_p).
+\end{align*}
+At a branch point use $2\delta=\mu+(\text{number of branches})-1$.
+These summands become
+$-r\mu_p(E)+\mu_{Q_p}(C)+(r-1)$, leaving exactly the claimed
+off-branch correction.
+
+For $p\notin D$, the inverse image consists locally of $d$ copies of
+the plane germ. In each copy its branches are grouped according to the
+global components $C_i$. The normalization defect of a reduced union
+of germs on a smooth surface equals the sum of their defects plus
+their pairwise local intersection multiplicities.
+Summing this identity over all $d$ copies and using the cyclic
+transitivity gives
+\[
+ k\Delta_p=\sum_{1\leq i<j\leq k}\ \sum_{Q\in\pi^{-1}(p)}
+         I_Q(C_i,C_j)\geq 0.
+\]
+Thus $W=C^2$ exactly when the different global components do not meet
+over $E\setminus D$.
+\end{proof}
+
+The implication in Lemma~3.2 of \cite{Wang} from intersection of
+global components to a deficient fiber need not hold:
+an unramified sheet over a singular plane germ can contain branches
+belonging to distinct global components.
+The formula above does not make that implication.
+
+\section{An explicit elliptic quintic test}
+Elliptic quintics on the Fermat quintic are classical; see
+\cite[Theorem~4.10 and Proposition~4.12]{BBS} for explicit
+equations of fifty invariant ones. The following calculation
+verifies the needed example independently.
+
+\begin{proposition}
+Let $t=(1+\sqrt5)/2$ and take the integral plane quintic
+\[
+ E:\quad x^5+(t+1)y^5-tz^5+(3t+1)(x^2yz^2+xy^3z)=0.
+\]
+There is a smooth integral curve $C\subset X_5=(x^5+y^5+z^5+w^5=0)$
+projecting birationally onto $E$. It satisfies $C^2=-5$, whereas $W=5$.
+\end{proposition}
+\begin{proof}
+On the torus $y=1$, $xz\ne0$, let $u=xz$, $v=x^5$, and put
+\[
+ B=t+1+(3t+1)(u+u^2),\qquad
+ G=v^2+Bv-tu^5,\qquad A=v^2+v+u^5 .
+\]
+The quotient $(x,z)\mapsto(u,v)$ is a degree-five
+\'etale cover of two-dimensional tori; $G=0$ represents $E$ and
+$A=0$ represents $D_5=(x^5+y^5+z^5=0)$.
+Using $t^2=t+1$ yields
+\[
+ B^2+4tu^5=(u+t)^2Q(u),\quad
+ Q(u)=4tu^3+(7t+2)u^2+(4t+2)u+t+1 .
+\]
+Here $Q(-t)=-t-2$ and $\disc(Q)=-480t-320\ne0$. In particular the
+quadratic $G$ is irreducible over $\CC(u)$: its discriminant is not
+a rational square. The substitution $s=2v+B$ gives the model
+$s^2=(u+t)^2Q(u)$, with only one singular point on the torus,
+an ordinary node at $(u,v)=(-t,-2t-1)$. At that point $A=t+1\ne0$.
+Consequently the torus part of $E$ has exactly five ordinary nodes,
+all off $D_5$. Its boundary consists of five distinct points on each
+coordinate line, away from the coordinate vertices. The restrictions
+to these lines are binomials with simple roots; hence $E$ is smooth
+and transverse to each line there.
+
+The cyclic group of the torus quotient permutes transitively the
+irreducible components of the inverse image of $G=0$.
+Since the group has prime order, reducibility would force five
+components, which, by degree, would have to be five distinct lines.
+Five lines with only ordinary double points have ten nodes, not five.
+Thus $E$ is integral, and $g(\widetilde E)=6-5=1$.
+
+On its function field define
+\[
+ w=-\frac{v+tu^2}{x^2(u+t)}\quad(y=1).
+\]
+Direct polynomial division (using $t^2=t+1$) gives
+\[
+ A v(u+t)^5-(v+tu^2)^5\equiv0\pmod{G}.
+\]
+It follows that $w^5=-A/v=-(x^5+1+z^5)$.
+The graph closure $C$ on $X_5$ is therefore integral and projects
+finitely and birationally to $E$. Over the smooth locus of $E$
+this is an isomorphism by normality. At each node, $u+t$ is a local
+parameter on either normalized branch. Both numerators $v+tu^2$
+vanish there; the two slopes $dv/du$ are distinct because $Q(-t)\ne0$.
+The resulting limits of $w$ are finite and distinct (the factor
+$x^2$ is nonzero). Thus the graph separates the two branches, and
+each branch is smooth, as witnessed by the parameter $u+t$.
+So $C$ is smooth everywhere.
+
+The hyperplane class on $X_5$ is $K_{X_5}$, and projection gives
+$H\cdot C=5$. Adjunction gives $C^2=2(1)-2-5=-5$.
+In particular $C^2<2-5$, as required in Theorem~1.1 of \cite{Wang}.
+But $r=1$, $e=d=5$, and both Milnor sums occurring in $W$ vanish.
+The earlier formula gives $W=25-20=5$. The five off-branch nodes
+each contribute $\Delta_p=1$, and the corrected formula gives $-5$.
+They also disprove the asserted location of component intersections
+in Lemma~3.2 of the cited preprint.
+\end{proof}
+
+\section{Amplification under power maps}
+\begin{corollary}
+For every positive integer $n$ there is a smooth integral curve
+$C_n\subset X_{5n}$ with
+\[
+ C_n^2=-5n^3,\qquad H\cdot C_n=5n^2,
+ \qquad W(C_n)=5n^3.
+\]
+\end{corollary}
+\begin{proof}
+Let $P_n$ be coordinatewise $n$th powering on projective space and
+put $C_n=P_n^{-1}(C)$, $E_n=P_n^{-1}(E)$. For a primitive fifth root
+of unity $\zeta$, the automorphism
+$[x:y:z:w]\mapsto[\zeta x:y:\zeta^{-1}z:\zeta^{-2}w]$ preserves
+$C$ by the explicit equations above. All four characters are distinct
+and each nonidentity power has only coordinate vertices as fixed points
+in $\PP^3$; none belongs to $X_5$. Each of the four coordinate
+hyperplanes therefore cuts on $C$ a free orbit of five distinct
+points, all simple since the degree is five.
+No two such divisors have a point in common: if they did, they would
+coincide, so the quotient of the corresponding coordinate sections
+would be constant. Then $C$ would lie in a plane, which is impossible,
+since projecting that plane either gives a line or identifies it
+isomorphically with the plane containing the singular quintic $E$.
+
+On the torus $P_n$ is finite \'etale with deck group
+$(\mathbb Z/n\mathbb Z)^3$. Use the affine ratios $x/w,y/w,z/w$.
+A loop on $C$ around a simple zero of each numerator gives the
+corresponding standard generator of the deck group. Hence the
+pullback of the open curve is connected. Near each coordinate
+hyperplane point only one coordinate vanishes, simply; the
+local pullback adjoining its $n$th root is smooth. All other
+coordinates have local roots since they are units.
+Thus $C_n$ is smooth and integral. The analogous argument on
+$\widetilde E$ using $x/y,z/y$ proves irreducibility of $E_n$.
+Its boundary is smooth by transversality and it has exactly $5n^2$
+ordinary nodes away from $D_{5n}$, since each node lies in the torus.
+
+The surface map $P_n:X_{5n}\to X_5$ has degree $n^3$.
+The inverse image of $C$ is reduced, so the projection formula
+gives $C_n^2=n^3 C^2$ and, from $P_n^*H=nH$, one obtains
+$H\cdot C_n=5n^2$. The plane curve $E_n$ has degree $5n$, and
+the fourth-coordinate projection of $C_n$ has degree $r=n$.
+The $w=0$ divisor on $C$ consists of five points away from the
+other hyperplanes, mapping to distinct points of $D_5\cap E$.
+It follows that $\#(D_{5n}\cap E_n)=5n^2$.
+All plane singularities lie off the branch locus and $C_n$ is smooth.
+Therefore
+\[
+ W=n(5n)^2-n(5n-1)(5n)+(n-1)5n^2=5n^3.
+\]
+Each of the $5n^2$ nodes contributes $\Delta_p=n$ in Theorem~1,
+in agreement with the self-intersection calculated by pullback.
+\end{proof}
+
+The curves in this family are on different surfaces $X_{5n}$.
+The bounded negativity conjecture is a lower-bound assertion on
+\emph{each fixed smooth projective surface}. The computation supplies
+counterexamples to the preprint formula, not to bounded negativity.
+The present note checks the publicly accessible arXiv version v3;
+it makes no assertion about whether a subsequent journal version
+contains a correction. The manuscript was developed with AI assistance
+and has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Wang} Zhenjian Wang,
+\emph{Self-intersection Number of Negative Curves on Fermat Surfaces},
+\href{https://arxiv.org/abs/2501.00319v3}{arXiv:2501.00319v3}
+(January 9, 2026), Lemma~3.2 and Theorems~1.1,~4.5.
+\bibitem{BBS} Christian B\"ohning, Hans-Christian Graf von Bothmer
+and Pawel Sosna, \emph{On the derived category of the classical
+Godeaux surface}, Adv. Math. \textbf{243} (2013), 203--231;
+\href{https://arxiv.org/abs/1206.1830v2}{arXiv:1206.1830v2}.
+\end{thebibliography}
+\end{document}
