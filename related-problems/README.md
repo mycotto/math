@@ -44,4 +44,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Benhamou: successor closure of Tukey spectra and SSH](tukey-shelah-strong-hypothesis/): local equivalence with pseudopower equality at each singular cardinal, plus a relative consistency counterexample; not a proof of SSH or the Jónsson successor conjecture.
 
+- [ABK: finite-dimensional decomposition and positive generation](abk-decomposition-positive-generation/): first conjecture and finite-coordinate strengthening have an earlier Lean project; positive generation up to ℵ₁, optimal uniform bounds and filtration dichotomy are new manuscript claims. General positive generation remains open.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

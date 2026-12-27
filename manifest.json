@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25680669",
+      "doi": "10.5281/zenodo.25680669",
+      "title": "Finite-dimensional decompositions of well-quasi-orders and positive generation of poset algebras",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/abk-decomposition-positive-generation/ABK_Article_en.pdf",
+          "bytes": 311534,
+          "sha256": "47ab7b6344a61f1af3f1269ca479a394945933032229b90524c60a2658cde5c4"
+        },
+        {
+          "path": "related-problems/abk-decomposition-positive-generation/ABK_Article_zh.pdf",
+          "bytes": 504688,
+          "sha256": "ec0a0ecfd75a70d42bf8c274ae3832d777390c749bd7dc7911033780fd886f68"
+        },
+        {
+          "path": "related-problems/abk-decomposition-positive-generation/ABK_Article_Source.zip",
+          "bytes": 88622,
+          "sha256": "824151a816c30b589d7a635659a7d81cf63e3abd42b63802547fdd9e45c0b353"
+        }
+      ]
+    },
+    {
       "record": "25679792",
       "doi": "10.5281/zenodo.25679792",
       "title": "Successor Closure of Tukey Spectra and Shelah's Strong Hypothesis",
