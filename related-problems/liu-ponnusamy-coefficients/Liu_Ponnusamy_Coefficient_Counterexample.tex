@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\SL}{\mathcal S_{\mathrm{Lh}}}
+\newcommand{\Sa}{\mathcal S}
+\DeclareMathOperator{\Real}{Re}
+\title{An elementary counterexample to the Liu--Ponnusamy\texorpdfstring{\\}{ }log-harmonic coefficient-difference conjecture}
+\author{Ma Yicen}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conjecture 5.1(c) of Liu and Ponnusamy (\emph{Filomat} 36 (2022), 4211--4224) proposes the bound \( |a_n-b_n|\le 2/n \) for the logarithmic coefficients of normalized univalent log-harmonic mappings. We give an explicit close-to-convex analytic counterexample at \(n=2\) with coefficient difference \(7/6\), and an elementary construction of genuinely nonanalytic log-harmonic counterexamples. The failure in the analytic subclass also follows from the classical Fekete--Szeg\H{o} theorem, which yields the sharp analytic-subclass bound \(1+2e^{-2}\) for the second difference. The purpose of this note is to record a direct construction and its nonanalytic extension, not to claim a new sharp bound for the full log-harmonic class.
+\end{abstract}
+
+\noindent\textbf{Keywords:} log-harmonic mappings; logarithmic coefficients; close-to-convexity; Fekete--Szeg\H{o} functional.\par
+\noindent\textbf{MSC 2020:} 30C45, 30C50.
+
+\section{The conjecture}
+Write \(\D=\{z\in\mathbb C:|z|<1\}\). In the notation of Liu and Ponnusamy \cite{LP}, a normalized map in \(\SL\) has the form
+\[
+ f(z)=zh(z)\overline{g(z)},\qquad
+ h(z)=\exp\!\left(\sum_{n\ge1}a_nz^n\right),\quad
+ g(z)=\exp\!\left(\sum_{n\ge1}b_nz^n\right).
+\]
+Here \(h,g\) are holomorphic and nonvanishing on \(\D\), with \(h(0)=g(0)=1\), and \(f\) is univalent and sense-preserving. The log-harmonic equation, away from the zero at the origin, is
+\[
+ \frac{\overline{f_{\bar z}}}{\overline f}
+ =\mu(z)\frac{f_z}{f},
+ \qquad \mu:\D\longrightarrow\D\text{ holomorphic}.
+\]
+The difference of the normalized holomorphic logarithms satisfies
+\begin{equation}
+ \log\frac{h(z)}{g(z)}=\sum_{n\ge1}(a_n-b_n)z^n.
+ \tag{1}
+\end{equation}
+Conjecture 5.1(c) of \cite{LP} asserts that for all such maps and every integer \(n\ge1\),
+\begin{equation}
+ |a_n-b_n|\le\frac{2}{n}.
+ \tag{2}
+\end{equation}
+This is part (3) of Conjecture 1 in the 2019 preprint version.
+
+\section{An explicit analytic counterexample}
+\begin{theorem}
+Let \(F\) be the holomorphic function determined on \(\D\) by
+\[
+ F(0)=0,\qquad F'(z)=\frac{1+z^2}{(1-z^2)(1-z)^2}.
+\]
+Then \(F\in\SL\) with zero dilatation and \(a_2-b_2=7/6\). Thus \emph{(2)} fails for \(n=2\).
+\end{theorem}
+\begin{proof}
+The prescribed derivative is holomorphic on the simply connected disk, so its primitive exists uniquely. Put \(\phi(z)=z/(1-z)\). This conformally maps \(\D\) onto the convex half-plane \(\Real w>-1/2\). Direct differentiation gives
+\[
+ \Real\frac{F'(z)}{\phi'(z)}
+ =\Real\frac{1+z^2}{1-z^2}
+ =\frac{1-|z|^4}{|1-z^2|^2}>0.
+\]
+For completeness, set \(H=F\circ\phi^{-1}\). If \(w_1\ne w_2\) belong to the half-plane, its convexity and the fundamental theorem of calculus give
+\[
+ \frac{H(w_2)-H(w_1)}{w_2-w_1}
+ =\int_0^1 H'((1-t)w_1+tw_2)\,dt.
+\]
+The integrand has positive real part, so the quotient is nonzero. Thus \(H\), and hence \(F\), is injective.
+
+Since \(F'(0)=1\), the function \(h=F/z\), extended at zero by \(h(0)=1\), is holomorphic and nonvanishing: injectivity of \(F\) excludes every other zero. Set \(g=1\). Then \(f=F=zh\overline g\) has dilatation \(\mu=0\) and positive Jacobian \(|F'|^2\). Both factors admit normalized holomorphic logarithms.
+
+Expanding at the origin yields
+\[
+ F'(z)=1+2z+5z^2+O(z^3),\qquad
+ F(z)=z+z^2+\tfrac53z^3+O(z^4).
+\]
+Consequently,
+\[
+ \log h(z)=\log\!\left(1+z+\tfrac53z^2+O(z^3)\right)
+ =z+\left(\tfrac53-\tfrac12\right)z^2+O(z^3).
+\]
+Since \(\log g=0\), it follows that \(|a_2-b_2|=7/6>1=2/2\).
+\end{proof}
+
+\section{Genuinely nonanalytic counterexamples}
+The same obstruction persists with nonzero dilatation and is not an artifact of admitting holomorphic maps in the log-harmonic class.
+
+\begin{proposition}
+Take \(\sqrt{6/7}<r<1\) and let \(P(z)=F(rz)/r\). Put \(M=\max_{|z|\le1}|P(z)|\), which is positive and finite. For any \(0<t<1/(2M)\), the map
+\[
+ f_{r,t}(z)=P(z)\exp(2t\Real P(z))
+\]
+belongs to \(\SL\), is not holomorphic, and has
+\[
+ a_2-b_2=\frac76r^2>1.
+\]
+\end{proposition}
+\begin{proof}
+The function \(P\) extends holomorphically to a neighborhood of the closed disk, is normalized and univalent in \(\D\), and has \(P'(z)\ne0\) there. Define \(g=\exp(tP)\) and \(h=(P/z)g\) with the removable value \(h(0)=1\). Both factors have no zeros and are normalized. Then \(f_{r,t}=zh\overline g\).
+
+To verify injectivity independently of the factors, define
+\[
+ T(x+iy)=xe^{2tx}+iy e^{2tx}.
+\]
+On \(x>-1/(2t)\), the first coordinate \(xe^{2tx}\) is strictly increasing, while for fixed \(x\) the second coordinate is strictly increasing in \(y\). Hence \(T\) is injective there. Moreover
+\[
+ J_T(x+iy)=e^{4tx}(1+2tx)>0.
+\]
+By the choice of \(t\), \(P(\D)\) lies in this half-plane. Thus \(T\circ P=f_{r,t}\) is injective and has positive Jacobian.
+
+Differentiating the factorization, the log-harmonic dilatation is
+\[
+ \mu(z)=\frac{zg'(z)/g(z)}{1+zh'(z)/h(z)}
+       =\frac{tP(z)}{1+tP(z)},
+\]
+where the value at zero is understood by continuity. Since
+\[
+ |1+tP(z)|^2-|tP(z)|^2=1+2t\Real P(z)>0,
+\]
+this holomorphic function has modulus strictly below one and is not identically zero. The displayed equation verifies log-harmonicity and shows the map is genuinely nonanalytic.
+
+Finally \(h/g=P/z\). Applying (1) and scaling the expansion in the first theorem gives \(a_2-b_2=(7/6)r^2>1\). For instance, \(r=19/20\) gives the exact difference \(2527/2400\).
+\end{proof}
+
+\section{Relation to the classical sharp bound}
+Let \(\Sa\) denote the usual class of normalized holomorphic univalent functions. Every \(Q(z)=z+A_2z^2+A_3z^3+\cdots\in\Sa\) can be viewed as an element of \(\SL\) by taking \(h=Q/z\), \(g=1\). In that case,
+\[
+ a_2-b_2=A_3-\tfrac12 A_2^2.
+\]
+The sharp classical Fekete--Szeg\H{o} inequality \cite{FS}, with parameter \(1/2\), yields
+\[
+ \sup_{Q\in\Sa}|a_2-b_2|=1+2e^{-2}>1.
+\]
+Therefore the analytic failure is already a consequence of a theorem predating the proposed conjecture. The explicit counterexample above provides a direct elementary witness, while the second construction shows that even excluding the zero-dilatation case cannot restore the inequality. These results do not provide an upper bound for the full log-harmonic class; nor do they decide Conjecture 5.1(a), 5.1(b), or the separate covering Conjecture 5.2. The previously proved starlike coefficient inequality in \cite[Theorem 3.2]{LP} remains unaffected.
+
+\paragraph{AI disclosure.} Generative AI assisted the exploration, derivation, checking, and preparation of this manuscript. This note has not undergone independent peer review; no priority claim is made for the classical consequence.
+
+\begin{thebibliography}{9}
+\bibitem{LP}
+Z. Liu and S. Ponnusamy, On univalent log-harmonic mappings,
+\emph{Filomat} \textbf{36} (2022), 4211--4224.
+\href{https://doi.org/10.2298/FIL2212211L}{doi:10.2298/FIL2212211L}.
+Preprint: \href{https://arxiv.org/abs/1905.10551}{arXiv:1905.10551} (2019).
+
+\bibitem{FS}
+M. Fekete and G. Szeg\H{o}, Eine Bemerkung \"uber ungerade schlichte Funktionen,
+\emph{J. London Math. Soc.} \textbf{s1-8} (1933), 85--89.
+\href{https://doi.org/10.1112/jlms/s1-8.2.85}{doi:10.1112/jlms/s1-8.2.85}.
+\end{thebibliography}
+\end{document}

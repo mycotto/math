@@ -34,6 +34,7 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Dixmier problem for locally compact groups](dixmier-locally-compact/): two scoped preprints on free lattices and the QSIN criterion; not a solution for all locally compact groups.
 
+- [Liu–Ponnusamy: log-harmonic coefficient difference](liu-ponnusamy-coefficients/): elementary analytic counterexample to Conjecture 5.1(c), together with genuinely nonanalytic examples; classical Fekete–Szegő already implies the analytic failure. No claim about the other coefficient bounds or the covering conjecture.
 - [Chouingou–Hilali: non-pure elliptic Sullivan models](chouingou-hilali-purity/): explicit six-generator model of total Betti number eight, with a nonclosed even indecomposable and a nonzero Massey product; refutes the literal purity assertion of Corollary 1.4, not the Hilali conjecture.
 - [Debs–Saint Raymond: Borel complexity and separation rank](debs-saint-raymond/): candidate counterexample to Conjecture 8.5 and ordinal classification, with uniform Fin³ non-reducibility on positive restrictions of the constructed examples; not peer-reviewed or formalized.
 

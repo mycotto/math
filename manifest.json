@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25677443",
+      "doi": "10.5281/zenodo.25677443",
+      "title": "An elementary counterexample to the Liu–Ponnusamy log-harmonic coefficient-difference conjecture",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/liu-ponnusamy-coefficients/Liu_Ponnusamy_Coefficient_Counterexample.pdf",
+          "bytes": 196542,
+          "sha256": "34cb729e39d9d716fe82e0c816a05d9242a8909be8151621621ec2dd8bd424e9"
+        },
+        {
+          "path": "related-problems/liu-ponnusamy-coefficients/Liu_Ponnusamy_Coefficient_Counterexample.tex",
+          "bytes": 7784,
+          "sha256": "b71e91d6431ff5fae3caf8c21ec66e146f528e7daa22d44b9b1b123dae416f6d"
+        }
+      ]
+    },
+    {
       "record": "25676729",
       "doi": "10.5281/zenodo.25676729",
       "title": "Non-pure elliptic Sullivan models of total Betti number eight: a counterexample to a purity assertion of Chouingou and Hilali",
