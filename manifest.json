@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25676729",
+      "doi": "10.5281/zenodo.25676729",
+      "title": "Non-pure elliptic Sullivan models of total Betti number eight: a counterexample to a purity assertion of Chouingou and Hilali",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/chouingou-hilali-purity/Nonpure_Elliptic_Sullivan_Models.pdf",
+          "bytes": 203714,
+          "sha256": "e8384b4c53a0d883eeb043db63a35e5a2175023372b49bc59828d478712edadd"
+        },
+        {
+          "path": "related-problems/chouingou-hilali-purity/Nonpure_Elliptic_Sullivan_Models_Source.zip",
+          "bytes": 6871,
+          "sha256": "a5f645d4d66eb0841a0e9416c8fe527e235d73de38d62f88764ecaf9b5357b7c"
+        }
+      ]
+    },
+    {
       "record": "25664666",
       "doi": "10.5281/zenodo.25664666",
       "title": "Optimal Borel complexity and separation rank of ideals without the third Fubini power of Fin",
