@@ -50,6 +50,7 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-27 | [A Choice Extension with No SVC Witness](https://doi.org/10.5281/zenodo.25689202) | [PDF](related-problems/hall-choice-extension/Hall_Choice_Extension.pdf) · [Source](related-problems/hall-choice-extension/Hall_Choice_Extension.typ) · [Scope](related-problems/hall-choice-extension/README.md) |
 | 2026-12-27 | [Balanced Constructions of Intersecting Hypergraphs and Ryser Covering Numbers](https://doi.org/10.5281/zenodo.25686733) | [PDF](related-problems/ryser-balanced-covering/Ryser_zh.pdf) · [Source](related-problems/ryser-balanced-covering/Ryser_Source.zip) · [Scope](related-problems/ryser-balanced-covering/README.md) |
 | 2026-12-27 | [Einstein Metrics on Classical Flag Manifolds with Five Isotropy Summands: Exact Counts and Two Thresholds](https://doi.org/10.5281/zenodo.25686269) | [PDF](related-problems/einstein-five-summands/BWZ_Positive_zh.pdf) · [Source](related-problems/einstein-five-summands/BWZ_Positive_Source.zip) · [Scope](related-problems/einstein-five-summands/README.md) |
 | 2026-12-27 | [The Strong Mazur Conjecture and Covering Exponents on Abelian Varieties](https://doi.org/10.5281/zenodo.25684296) | [PDF](related-problems/strong-mazur-covering-exponents/Mazur_Hexagon.pdf) · [LaTeX](related-problems/strong-mazur-covering-exponents/Mazur_Hexagon.zip) · [Scope](related-problems/strong-mazur-covering-exponents/README.md) |

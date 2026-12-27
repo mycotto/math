@@ -54,4 +54,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Ryser covering conjecture: balanced intersecting hypergraph constructions](ryser-balanced-covering/): candidate all-rank balanced counterexamples with multiple intersections, bounded intersections and infinite subsequence linear constructions. All-rank exact one-point intersection with full covering number remains open here.
 
+- [Hall's Question 3: choice extension without an SVC witness](hall-choice-extension/): proposed ZFA countermodel preserving the pure part and atoms; not a result in pure ZF or a peer-reviewed proof.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

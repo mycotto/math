@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25689202",
+      "doi": "10.5281/zenodo.25689202",
+      "title": "A Choice Extension with No SVC Witness",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/hall-choice-extension/Hall_Choice_Extension.pdf",
+          "bytes": 200222,
+          "sha256": "fc0e3a5d0bd1d7490b2fa095e3a264f4d4ffd818db9eecae3c63ab74b7feb6a7"
+        },
+        {
+          "path": "related-problems/hall-choice-extension/Hall_Choice_Extension.typ",
+          "bytes": 25034,
+          "sha256": "9d41571c05bba8e5120c516b5edeb467eb6b1a64a2866303d0b3ab818ba79103"
+        }
+      ]
+    },
+    {
       "record": "25686733",
       "doi": "10.5281/zenodo.25686733",
       "title": "Balanced Constructions of Intersecting Hypergraphs and Ryser Covering Numbers",
