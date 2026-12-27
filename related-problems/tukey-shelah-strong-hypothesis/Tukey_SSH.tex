@@ -1,0 +1,118 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\pcf}{\operatorname{pcf}}
+\newcommand{\pp}{\operatorname{pp}}
+\newcommand{\tcf}{\operatorname{tcf}}
+\newcommand{\Sp}{\operatorname{Sp}_{T}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\bd}{\mathrm{bd}}
+\title{Successor Closure of Tukey Spectra and\\Shelah's Strong Hypothesis}
+\author{Ma Yicen}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a singular cardinal $\lambda$, we give a local characterization of the universal assertion in Benhamou's Question 3.16, concerning the successor closure of the Tukey spectrum of a directed set. More generally, for any cofinal set $C$ of regular cardinals below $\lambda$, the corresponding assertion is equivalent to the restricted pseudopower equation $\pp_C(\lambda)=\lambda^+$. Thus the unrestricted global assertion is equivalent over ZFC to Shelah's strong hypothesis. The negative direction uses PCF generators and the successor case of Gilton's spectral containment theorem. A relative counterexample follows from the product-directedness forcing theorem of Garti and Shelah. The argument is a deduction from these existing theorems, not a new forcing construction.
+\end{abstract}
+\noindent\textbf{MSC 2020:} 03E04, 03E05, 03E35.\quad
+\textbf{Keywords:} Tukey spectrum, pseudopower, PCF theory, singular cardinals, strong hypothesis.
+
+\section{The question and notation}
+For directed sets $P,Q$, write $Q\le_T P$ if a map $Q\to P$ sends unbounded subsets to unbounded subsets; equivalently, there is a cofinal map in the Tukey sense from $P$ to $Q$. Let $\Sp(P)$ be the set of infinite regular cardinals $r$ with $r\le_T P$. A regular $r$ belongs to $\Sp(P)$ exactly when some $r$-indexed sequence in $P$ has no bounded subsequence of length $r$. Such a sequence $(x_\xi)_{\xi<r}$ yields a monotone cofinal map $p\mapsto\sup\{\xi+1:x_\xi\le p\}$ from $P$ to $r$. In particular nonmembership means every $r$-indexed sequence has a bounded subsequence on $r$ indices. These are standard Tukey facts (see \cite{Benhamou,Gilton}).
+
+Let $\lambda$ be singular, $\delta=\cf(\lambda)$ and $\mu=\lambda^+$. Fix a cofinal $C\subseteq\Reg\cap\lambda$, where only infinite regulars are intended. Define $Q_\lambda(C)$ to be the assertion that for every directed set $P$,
+\[
+\delta\notin\Sp(P),\qquad \sup(\Sp(P)\cap C)=\lambda
+\quad\Longrightarrow\quad \mu\in\Sp(P).
+\]
+For $C=\Reg\cap\lambda$, this is the universal form at $\lambda$ of Benhamou's Question~3.16 \cite{Benhamou}. Only the trace of the spectrum below $\lambda$ is required to be unbounded.
+
+If $A\subseteq\Reg\cap\lambda$ is cofinal, write $J_{\bd}[A]$ for the ideal of subsets bounded in $\lambda$. Define
+\[
+\pp_C(\lambda)=\sup\left\{\cf(\textstyle\prod A/D):
+\begin{array}{l}
+A\subseteq C,\ \sup A=\lambda,\ |A|=\delta<\min A,\\
+D\text{ an ultrafilter on }A\text{ containing every tail}
+\end{array}\right\}.
+\]
+Here the quotients by ultrafilters are linearly ordered. The ordinary pseudopower $\pp(\lambda)$ is obtained by taking all regulars below $\lambda$. This agrees with the true-cofinality definition using ideals extending the bounded ideal \cite[Definition~1.2]{Shelah}: any witnessed scale survives in an ultrafilter quotient extending the dual filter, and an ultrafilter itself supplies a maximal ideal. A set $A$ is called progressive when $|A|<\min A$.
+
+\section{Two PCF facts and a diagonal estimate}
+We use the following established PCF results (see \cite[Propositions~2.15--2.19 and Theorem~3.2]{Gilton}). For progressive $A$ put
+\[
+J_{<\theta}[A]=\{X\subseteq A:\ \pcf(X)\subseteq\theta\},
+\]
+where $\pcf(X)$ is the set of regular cofinalities of ultrafilter quotients of $\prod X$. The reduced product modulo $J_{<\theta}[A]$ is $<\theta$-directed. For $\mu\in\pcf(A)$ there is a generator $G\in J_{<\mu^+}[A]$ such that
+\begin{equation}\label{gen}
+X\in J_{<\mu^+}[A]\quad\Longleftrightarrow\quad
+X\setminus G\in J_{<\mu}[A].
+\end{equation}
+If $\mu\notin\pcf(A)$ the two ideals coincide, and $G=\varnothing$ satisfies the same identity. Every nonempty progressive set $B$ has $\max\pcf(B)=\cf(\prod B,\le)$, where the latter is the pointwise cofinality. Finally,
+\begin{equation}\label{gilton}
+\Sp(\prod B,\le)\subseteq\pcf(B)\cup\operatorname{lim}(\pcf(B)).
+\end{equation}
+The rightmost term in \eqref{gilton} consists of limit points of the set of cardinals, so a successor cardinal cannot enter there solely from smaller cardinals. We will apply this only at the successor $\mu=\lambda^+$.
+
+\begin{lemma}\label{diag}
+For any cofinal $A\subseteq\Reg\cap\lambda$, every family of at most $\lambda$ functions in $\prod A$ has a strict eventual upper bound. Thus $\pp_C(\lambda)\ge\mu$, and, when $A$ is progressive, $J_{<\mu}[A]\subseteq J_{\bd}[A]$.
+\end{lemma}
+\begin{proof}
+Enumerate the functions by indices below $\lambda$ (repeating if necessary). Choose a strictly increasing continuous sequence of infinite cardinals $(\tau_i)_{i<\delta}$ cofinal in $\lambda$, with $\tau_0>\delta$. Beyond $\tau_0$, each regular $r<\lambda$ lies in an interval $(\tau_i,\tau_{i+1}]$; a nonzero limit term of the sequence is singular, since its cofinality is at most $\delta<\tau_0$. At such a coordinate $r$ strictly bound all values of functions with index below $\tau_i$, using regularity of $r$. Assign zero to the remaining coordinates. Each given function is strictly dominated on a tail. Hence every tail ultrafilter quotient has cofinality at least $\mu$. The same argument for any unbounded $X\subseteq A$ puts a cofinality at least $\mu$ into $\pcf(X)$, proving the inclusion of ideals.
+\end{proof}
+
+\section{The exact equivalence}
+\begin{theorem}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item $\pp_C(\lambda)=\mu$.
+\item Every cofinal $A\subseteq C$ with $|A|<\lambda$ satisfies
+$\tcf(\prod A/J_{\bd}[A])=\mu$.
+\item $Q_\lambda(C)$ holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{(1) implies (2).} Discard a bounded initial segment of $A$ to make it progressive; this leaves the eventual order unchanged. Let $G$ be the generator from \eqref{gen}. If $A\setminus G$ is unbounded, choose a cofinal subset $B$ of it of order type $\delta$ with $\min B>\delta$. Restriction of PCF ideals to subsets and \eqref{gen} yield
+\[
+J_{<\mu^+}[B]=J_{<\mu}[B]\subseteq J_{\bd}[B].
+\]
+By the directedness theorem, any family of at most $\mu$ functions in $\prod B$ is bounded modulo $J_{\bd}[B]$. Passing to any tail ultrafilter and increasing the upper bound by one at every coordinate gives cofinality greater than $\mu$, contradicting (1).
+
+Therefore $G$ contains a tail of $A$. Since $G\in J_{<\mu^+}[A]$, $\max\pcf(G)\le\mu$. The pointwise cofinality theorem provides a family of at most $\mu$ functions cofinal on $G$. Extend these by zero to $A$, obtaining an eventually cofinal family $(h_\xi)_{\xi<\mu}$. Recursively choose $f_\xi$ strictly eventually above $h_\xi$ and every earlier $f_\eta$, using Lemma~\ref{diag}, since $|\xi|\le\lambda$. This gives the required scale.
+
+\emph{(2) implies (1).} Apply (2) to each progressive cofinal $\delta$-sized $A\subseteq C$. Its scale remains strictly increasing and cofinal in every tail ultrafilter quotient. Lemma~\ref{diag} supplies the lower bound.
+
+\emph{(2) implies (3).} Let $P$ satisfy the antecedent of $Q_\lambda(C)$, and choose $A\subseteq\Sp(P)\cap C$ cofinal of order type $\delta$. For each $r\in A$, choose a monotone cofinal map $\phi_r:P\to r$. Define $e(p)(r)=\phi_r(p)$. The image is not eventually bounded: if $g$ bounded it, choose $p_r$ with $\phi_r(p_r)>g(r)$ for every $r\in A$. Since $\delta\notin\Sp(P)$, a subset of $\delta$ of these indices has a common upper bound $p$. This subset is cofinal in $A$, so $e(p)$ exceeds $g$ on an unbounded set, a contradiction.
+
+For the scale $(f_\xi)_{\xi<\mu}$ from (2), map $p$ to the least $\xi$ such that $e(p)<_{J_{\bd}} f_\xi$. The map is monotone, and its image is cofinal in $\mu$: a bound on its indices would give an eventual bound on $e[P]$. Hence $\mu\in\Sp(P)$. This is the scale-transfer mechanism of Benhamou \cite[Proposition~2.5]{Benhamou}.
+
+\emph{(3) implies (1).} Suppose $\pp_C(\lambda)>\mu$. Choose a progressive $A$ and tail ultrafilter $D$ in the definition with $\cf(\prod A/D)>\mu$. Because $G\in J_{<\mu^+}[A]$, $G\notin D$. Therefore $A\setminus G$ is unbounded. Choose a cofinal $B\subseteq A\setminus G$ of order type $\delta$ with $\min B>\delta$. By \eqref{gen}, $J_{<\mu^+}[B]=J_{<\mu}[B]$, so $\mu\notin\pcf(B)$.
+
+Take $P=(\prod B,\le)$ with pointwise order. Projections show $B\subseteq\Sp(P)$, whereas $\delta\notin\Sp(P)$ since every at most $\delta$-sized family is bounded pointwise. Equation \eqref{gilton} and the fact that $\mu$ is a successor cardinal imply $\mu\notin\Sp(P)$. This contradicts (3).
+\end{proof}
+
+\begin{corollary}
+The universal positive answer to Benhamou's Question~3.16 at every singular cardinal is equivalent over ZFC to Shelah's strong hypothesis, namely $\pp(\lambda)=\lambda^+$ for every singular $\lambda$.
+\end{corollary}
+
+\section{Relative consistency and explicit counterexamples}
+If $2^\lambda=\lambda^+$ then every product used in the definition of $\pp(\lambda)$ has size at most $\lambda^\delta\le2^\lambda=\mu$. Thus GCH implies the global positive answer.
+
+For the other direction, use the forcing result of Garti and Shelah \cite[Theorem~0.1 and Remark~0.2]{GartiShelah}. Relative to a supercompact cardinal, there is a singular $\lambda$ of countable cofinality with strictly increasing measurable cardinals $(m_i)_{i<\omega}$ cofinal in $\lambda$, where both $\prod_i m_i/J_{\bd}$ and $\prod_i m_i^+/J_{\bd}$ are directed enough to bound every $\lambda^+$-sized family. Here the prescribed cofinality parameter can be chosen at least $\lambda^{++}$; the countable-cofinality case has the explicit Prikry-forcing proof in the cited work.
+
+In that extension one obtains a particularly direct counterexample: set $P=(\prod_{i<\omega} m_i,\le)$ pointwise. Countable sets are bounded, so $\omega\notin\Sp(P)$; all $m_i$ belong to $\Sp(P)$ by projections. Given $\mu$ functions, find a common eventual upper bound and thin to $\mu$ functions having the same finite cutoff. The number of possible initial segments up to that cutoff is less than $\lambda$, so a further $\mu$ functions have an identical prefix. Patch the eventual bound on that finite prefix. The resulting pointwise bound shows $\mu\notin\Sp(P)$. Thus Question~3.16 need not have a positive answer in ZFC, relative to the stated consistency assumption. No optimal consistency strength is claimed.
+
+\paragraph{Scope.} The argument separates the successor-closure problem from the general J\'onsson successor problem. It does not establish or refute the latter, and does not claim a new proof of the classical PCF or forcing inputs. This note isolates Theorem C and its pointwise counterexample from the author's research draft \emph{Countable products below ultrafilters and the Tukey spectrum at singular cardinals} (27 December 2026). It is AI-assisted and has not undergone independent external peer review or formal verification. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Benhamou} T. Benhamou, \emph{Scales in the Point Spectrum}, arXiv:2603.00305 (2026), Proposition 2.5 and Question 3.16. \url{https://arxiv.org/abs/2603.00305}.
+\bibitem{Gilton} T. Gilton, \emph{PCF theory and the Tukey spectrum}, Fund. Math. 265 (2024), 15--33. DOI: \href{https://doi.org/10.4064/fm254-1-2024}{10.4064/fm254-1-2024}. Preprint: \url{https://arxiv.org/abs/2211.13361}.
+\bibitem{Shelah} S. Shelah, \emph{On what I do not understand (and have something to say): Part I}, Fund. Math. 166 (2000), 1--82. \url{https://arxiv.org/abs/math/9906113}.
+\bibitem{GartiShelah} S. Garti and S. Shelah, \emph{The ultrafilter number for singular cardinals}, arXiv:1201.1713, Theorem 0.1 and Remark 0.2. \url{https://arxiv.org/abs/1201.1713}. See also \emph{A strong polarized relation}, J. Symbolic Logic 77 (2012), 766--776.
+\end{thebibliography}
+\end{document}

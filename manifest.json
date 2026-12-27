@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25679792",
+      "doi": "10.5281/zenodo.25679792",
+      "title": "Successor Closure of Tukey Spectra and Shelah's Strong Hypothesis",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/tukey-shelah-strong-hypothesis/Tukey_SSH.pdf",
+          "bytes": 238631,
+          "sha256": "8764c66538ffd71af80949ed0e2bbe79116c992c267b3d3c09f18e844992824a"
+        },
+        {
+          "path": "related-problems/tukey-shelah-strong-hypothesis/Tukey_SSH.tex",
+          "bytes": 12261,
+          "sha256": "e64256fc34d9cdbbf7fecbfca0d22df88f6b543dd41517c39287c6bf82387ea6"
+        }
+      ]
+    },
+    {
       "record": "25678507",
       "doi": "10.5281/zenodo.25678507",
       "title": "Sparse relations and coboundary expansion in bounded degree: From discrete support to permutation Hamming distance",
