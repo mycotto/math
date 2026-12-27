@@ -4,6 +4,10 @@
 
 Coverage and verification are separate: a file may prove a supporting lemma and compile successfully without covering the original problem. See the linked build or axiom output before treating a claim as independently reproduced. A source file, static scan, or list of `#print axioms` commands is not compiler output. This documentation reorganization does not rerun any proofs.
 
+## Abraham–Bonnet–Kubiś first conjecture (2026-12-27)
+
+- [Lean source archive](ABK_First_Conjecture_Lean4331.zip) and [scope/build audit](ABK_First_Conjecture-Audit.md): 1,374 lines of Lean including the audit, supplied 976-job successful build and 14 standard-axiom checks, independent source and exact-statement inspection. Covers the original first conjecture via its barrier definition and the finite-coordinate strengthening. Independent compiler replay not performed; the second conjecture is outside scope.
+
 ## Strong Bernoulli proof components (2026-12-26)
 
 - [Submitted source archive](StrongBernoulli_Lean4_Verified.zip) and [scope / evidence audit](StrongBernoulli_Lean4-Audit.md): three modules, 76 theorem declarations, supplied successful 2,210-job build and 72 standard-axiom audits. Source inspection found no proof placeholders; independent rebuild and remaining four tie-table axiom audits are pending. These are analytic and algebraic components, not a full formalization of the singularity theorem.

@@ -2,9 +2,11 @@
 
 [Back to coverage and verification guidance](README.md) · [Detailed notes](VERIFICATION.md)
 
-This catalog contains 298 entries in 34 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
+This catalog contains 299 entries in 35 groups. Each standalone Lean file or archive appears once. Linked project folders count as one entry; archive contents are not counted again. Counts refer to entries, not theorems. Follow the coverage table for the exact scope of each result.
 
 ## Jump to a problem
+
+- [Abraham–Bonnet–Kubiś first conjecture](#abrahambonnetkubiś-first-conjecture) (1)
 
 - [Weak Manin upper bound](#weak-manin-upper-bound) (1)
 - [ACL and DKK rational recurrence problems](#acl-and-dkk-rational-recurrence-problems) (8)
@@ -442,3 +444,7 @@ This catalog contains 298 entries in 34 groups. Each standalone Lean file or arc
 ## Euclidean integer-lattice Lipschitz extension
 
 - [`EuclideanLatticeAll.lean`](EuclideanLatticeAll.lean) · [Theorem 1 build and scope audit](EuclideanLatticeAll-Audit.md); includes rounding lemmas used in the separately archived `SharedRounding.lean`.
+
+## Abraham–Bonnet–Kubiś first conjecture
+
+- [`ABK_First_Conjecture_Lean4331.zip`](ABK_First_Conjecture_Lean4331.zip) · [Scope and supplied build evidence](ABK_First_Conjecture-Audit.md); original first conjecture and finite-coordinate strengthening, source inspected independently.

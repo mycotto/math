@@ -7,7 +7,7 @@ The formal statement in each file defines its scope. A formalized lemma or endpo
 | Start here | What it covers |
 | --- | --- |
 | [Coverage by original problem](#coverage-by-original-problem) | Original statements, manuscript theorems, partial results and lemmas. |
-| [Lean sources by problem](SOURCES.md) | 298 indexed entries in 34 groups. |
+| [Lean sources by problem](SOURCES.md) | 299 indexed entries in 35 groups. |
 | [Build and verification notes](VERIFICATION.md) | Pinned versions, reproduction instructions and detailed scope notes. |
 
 ## Coverage by original problem
@@ -20,6 +20,7 @@ Labels describe the exact scope in the middle column, not an entire paper, peer 
 
 | Original problem | Exact coverage | Lean proof |
 | --- | --- | --- |
+| Abraham–Bonnet–Kubiś first conjecture | **Main result (original conjecture).** Every wqo is a countable union of bqo suborders, stated directly using barriers, plus the finite-coordinate strengthening. Does not cover the second Boolean-generation conjecture. | [Lean archive](ABK_First_Conjecture_Lean4331.zip) · [Build and scope audit](ABK_First_Conjecture-Audit.md) · `ABK.abk_conjecture_one_barriers` |
 | Goebel–Kirk fixed-point threshold in real Hilbert spaces | **Main result.** Theorem 1: fixed points below π/2 for uniformly Lipschitz iterates on nonempty bounded closed convex sets, and Baillon’s sharp example on the closed ℓ² unit ball. Does not formalize the longer manuscript’s extensions. | [Theorem 1 archive](GoebelKirk_Theorem1_Lean4331.zip) · `GoebelKirk.theorem1_complete` |
 | Goebel’s Problems 18 and 5 in real c₀ | **Main result in the stated space.** Both archived threshold statements and their strict separation; not a general threshold for Banach spaces. | [c₀ archive](GoebelC0_ThresholdSeparation_Lean4331.zip) · `GoebelC0.goebel_strict_separation` |
 | Nehari extension on ℓᵖ | **Main result (Theorem 1, counterexample).** The explicit lacunary sequence gives a compact Hankel operator and no bounded matching bilateral extension for 1 < p < ∞, p ≠ 2. The general lacunarity result in Theorem 2 is outside the archive. | [Nehari archive](Nehari_Theorem1_Lean4331.zip) · `NehariPartial.theorem1` |
