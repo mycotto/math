@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\Coll}{\operatorname{Coll}}
+\title{Two successor-cardinal questions in HOD\\as consequences of the far-side consistency theorem}
+\author{Ma Yicen}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate two applications of the December 2026 Berkeley Inner Model Theory Group preprint, \emph{A canonical model of set theory}. Assuming its Theorem~3.11, a single set-sized L\'evy collapse produces a model of ZFC with a proper class of extendible cardinals in which every regular uncountable cardinal is strongly inaccessible in HOD. In particular, the HOD-computed successor of every infinite cardinal is strictly below its true successor. This gives relative affirmative answers to Cummings--Friedman--Golshani's Question 7.5 and Goldberg--Poveda's Question 3, including the case of singular strong limits of uncountable cofinality. The argument is a short deduction from the cited breakthrough, not a new proof of that breakthrough.
+\end{abstract}
+\noindent\textbf{MSC 2020:} 03E35, 03E45, 03E55.\quad
+\textbf{Keywords:} HOD, extendible cardinals, successor cardinals, L\'evy collapse.
+
+\section{Two questions and the input theorem}
+For an inner model $M$ of ZFC with all ordinals, write $\alpha^{+M}$ for the least $M$-cardinal strictly exceeding the ordinal $\alpha$. In particular, when $\alpha$ is a cardinal in the ambient universe, this is its successor computed in $M$. The two questions considered here are:
+\begin{enumerate}
+\item Cummings, Friedman and Golshani \cite[Open Question~7.5]{CFG}: can there be a supercompact $\kappa$ such that $\alpha^{+\HOD}<\alpha^+$ for every infinite cardinal $\alpha<\kappa$? Their paper records Woodin's conjectured negative answer. The restriction to infinite cardinals is implicit in the surrounding discussion (finite successors cannot disagree).
+\item Goldberg and Poveda \cite[Question~3]{GP}: can $\kappa$ be $<\lambda$-extendible, with $\lambda$ a singular strong limit of uncountable cofinality and $\lambda^{+\HOD}<\lambda^+$? Here $<\lambda$-extendibility refers to the usual rank-embedding witnesses below $\lambda$; full extendibility implies it. The published question is motivated by the distinction between countable and uncountable cofinality.
+\end{enumerate}
+The new input is the following relative consistency assertion, stated as Theorem~3.11 in \cite{BIMT}: from a proper class of extendible cardinals one obtains a model $W$ of ZFC with a proper class of extendible cardinals in which the HOD hypothesis fails. We use this assertion as a black box; its determinacy and class-forcing proof is not reproduced here.
+
+\section{A normalization by set forcing}
+Woodin's HOD dichotomy \cite[Theorem~3.39]{Woodin} implies that if $W$ has an extendible $\delta$ and fails the HOD hypothesis, every regular cardinal $\nu\geq\delta$ of $W$ is $\omega$-strongly measurable in $\HOD^W$. Such a cardinal is measurable, hence strongly inaccessible, in $\HOD^W$. Indeed the dichotomy's other alternative would supply arbitrarily large regular cardinals which are not $\omega$-strongly measurable, contrary to the failure of the hypothesis. In the next result we only need strong inaccessibility, not transfer of a measure.
+
+\begin{lemma}[Homogeneous forcing]
+Let $P$ be an ordinal-definable weakly homogeneous set forcing in a model $W$ of ZFC and let $G$ be $W$-generic. Then
+\[
+\HOD^{W[G]}\subseteq\HOD^W.
+\]
+\end{lemma}
+\begin{proof}
+If a set of ordinals in $W[G]$ is defined from ordinal parameters, weak homogeneity makes the statements defining its membership decided by the top condition (using the canonical names for the ordinals). Its membership relation is therefore ordinal-definable in $W$ by the forcing relation, since $P$ itself is ordinal-definable. It belongs to $\HOD^W$. Every hereditarily ordinal-definable set in $W[G]$ can be coded by an ordinal-definable set of ordinals: well-order its transitive closure in the canonical definable HOD order, and code the membership relation together with the distinguished element. The code is in $\HOD^W$ by the preceding argument; well-founded extensional collapse in $\HOD^W$ recovers the original set.
+\end{proof}
+
+\begin{theorem}[All-successor disagreement]\label{main}
+Suppose $W$ satisfies ZFC, has a proper class of extendible cardinals, and fails the HOD hypothesis. There is a set-forcing extension $Z$ of $W$ satisfying ZFC and having a proper class of extendible cardinals such that:
+\begin{enumerate}
+\item every regular uncountable cardinal of $Z$ is strongly inaccessible in $\HOD^Z$;
+\item for every infinite cardinal $\alpha$ of $Z$,
+\[
+\boxed{\alpha^{+\HOD^Z}<\alpha^{+Z}.}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose extendible cardinals $\delta<\theta$ of $W$, and let
+\[
+P=\Coll(\omega,{<}\theta),\qquad Z=W[G].
+\]
+Here the standard L\.evy collapse has size $\theta$, is ordinal-definable from $\theta$, is weakly homogeneous and $\theta$-cc (as $\theta$ is inaccessible; see \cite{Jech}). It makes $\theta=\omega_1^Z$. For any regular uncountable cardinal $\nu$ of $Z$, we have $\nu\geq\theta>\delta$. Moreover $\nu$ is a regular cardinal of $W$: a ground-model bijection with a smaller ordinal, or a shorter cofinal sequence, would still witness non-cardinality or singularity in $Z$. Hence $\nu$ is inaccessible in $\HOD^W$ by the dichotomy.
+
+Put $M=\HOD^Z$ and $N=\HOD^W$. The lemma yields $M\subseteq N$. Strong inaccessibility is downward absolute between these two inner models: cardinality and regularity are retained because a violating map in $M$ would be one in $N$; and for $\beta<\nu$, an injection $\nu\to\mathcal P(\beta)^M$ would also be such an injection into $\mathcal P(\beta)^N$, impossible in $N$. As both models satisfy choice, this proves strong limitness in $M$. This verifies (1).
+
+For any infinite $Z$-cardinal $\alpha$, take $\nu=\alpha^{+Z}$. It is regular uncountable in $Z$, so is a limit cardinal in $M$. Also $\alpha$ is a cardinal in $M$, since every $M$-bijection is a $Z$-bijection. Thus $\alpha^{+M}<\nu$, proving (2).
+
+Finally each extendible $\eta>\theta$ of $W$ is preserved by this small forcing, since $P\in V_\eta^W$ and $|P|^W<\eta$. To recall the lifting argument, choose arbitrarily large rank heights $a$ which are inaccessible limits of inaccessible cardinals, and extendibility witnesses $j:V_a^W\to V_b^W$ with critical point $\eta$ and $j(\eta)>a$. The map fixes $P$ pointwise. The same $G$ is generic over both rank structures, and the usual name evaluation lift $j^*(\tau_G)=j(\tau)_G$ is elementary. Here $b$ is a limit of inaccessibles by elementarity, and both rank structures satisfy ZFC. For such heights their forcing extensions are precisely the corresponding ranks of $Z$: each set of smaller rank has a name below a smaller ground-model inaccessible above the forcing rank. Restricting the lifted embeddings to arbitrary smaller rank heights gives extendibility in $Z$. Thus a proper class of extendibles is retained. In particular, the collapse does not claim to preserve the collapsed cardinal $\theta$ itself as supercompact.
+\end{proof}
+
+\section{Applications to the two published questions}
+\begin{corollary}[Cummings--Friedman--Golshani]\label{cfg}
+Relative to Theorem~3.11 of \cite{BIMT} and its proper-class extendible hypothesis, Question~7.5 of \cite{CFG} has an affirmative consistency answer. In fact the successor disagreement holds at all infinite cardinals, not just below one supercompact cardinal.
+\end{corollary}
+\begin{proof}
+Use the model $Z$ of Theorem~\ref{main} and choose any extendible $\kappa$ of $Z$ above $\theta$. Extendible cardinals are supercompact. The global inequality in Theorem~\ref{main}(2) applies in particular to every infinite cardinal below $\kappa$.
+\end{proof}
+
+\begin{corollary}[Goldberg--Poveda]\label{gp}
+Under the same relative consistency assumption, Question~3 of \cite{GP} has an affirmative answer. One may take $\kappa$ fully extendible and $\lambda$ a singular strong limit cardinal of cofinality $\omega_1$.
+\end{corollary}
+\begin{proof}
+In $Z$ fix an extendible $\kappa$. Recursively choose a strictly increasing sequence $\langle \eta_\xi:\xi<\omega_1^Z\rangle$ of extendible cardinals above $\kappa$, each above the supremum of its predecessors, and let $\lambda=\sup_{\xi<\omega_1^Z}\eta_\xi$. The sequence is cofinal and the indexing ordinal is regular, so $\cf^Z(\lambda)=\omega_1^Z$. Since the $\eta_\xi$ are inaccessible, $\lambda$ is a strong limit cardinal; it is singular since $\lambda>\omega_1^Z$. Full extendibility of $\kappa$ implies the requested $<\lambda$-extendibility. Applying the global inequality to $\lambda$ proves $\lambda^{+\HOD^Z}<\lambda^{+Z}$.
+\end{proof}
+
+\paragraph{Scope and dependence.}
+The new ingredient is the far-side consistency input from the Berkeley group, and the deductions above only use its stated conclusion. In particular, they do not require new class forcing, do not establish the original HOD conjecture's failure in an arbitrary universe, and do not resolve the revised HOD conjecture or establish the least possible consistency strength. The conclusions are about the existence of a model, conditional on the validity of the recent preprint's Theorem~3.11. The source theorem has not been independently audited in this note; no claim of independent priority is made. The earlier work of Goldberg, Osinski and Poveda \cite[Section~4.1]{GOP} also discusses the first question and proves restrictions on disagreement under the HOD hypothesis, which our far-side assumption deliberately avoids.
+
+\paragraph{AI assistance.}
+AI was used to assist formulation, checking the deductions, and drafting this note. The foundational result is attributed to the Berkeley Inner Model Theory Group's preprint, not to the present author.
+
+\begin{thebibliography}{9}
+\bibitem{BIMT} Berkeley Inner Model Theory Group (manuscript written by G. Goldberg), \emph{A canonical model of set theory}, preprint dated December 26, 2026, Theorem~3.11, p.~18. \url{https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf}.
+\bibitem{CFG} J. Cummings, S. D. Friedman and M. Golshani, Collapsing the cardinals of HOD, \emph{Journal of Mathematical Logic} 15 (2015), 1550007. \href{https://doi.org/10.1142/S0219061315500075}{doi:10.1142/S0219061315500075}. Question~7.5 in the authors' version: \url{https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.james.mohammad.pdf}.
+\bibitem{GP} G. Goldberg and A. Poveda, Compactness phenomena in HOD, \emph{Forum of Mathematics, Sigma} 13 (2025), e118. \href{https://doi.org/10.1017/fms.2025.10070}{doi:10.1017/fms.2025.10070}.
+\bibitem{Woodin} W. H. Woodin, In search of Ultimate-L: The 19th Midrasha Mathematicae lectures, \emph{Bulletin of Symbolic Logic} 23 (2017), 1--109. \href{https://doi.org/10.1017/bsl.2016.34}{doi:10.1017/bsl.2016.34}.
+\bibitem{GOP} G. Goldberg, J. Osinski and A. Poveda, On the optimality of the HOD dichotomy, preprint, \url{https://arxiv.org/abs/2411.03558}.
+\bibitem{Jech} T. Jech, \emph{Set Theory}, third millennium edition, Springer, 2003.
+\end{thebibliography}
+\end{document}

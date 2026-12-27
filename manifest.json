@@ -1,6 +1,49 @@
 {
   "records": [
     {
+      "record": "25678004",
+      "doi": "10.5281/zenodo.25678004",
+      "title": "Relative primeness for idealistic equivalence relations: A proposed answer to Clemens's Question 3.1",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/clemens-relative-primeness/Clemens_Primeness.pdf",
+          "bytes": 253071,
+          "sha256": "b7e47d074645a104584ea9256dfba5fd9a356d36bd2f968f0a27f369613fca5b"
+        }
+      ]
+    },
+    {
+      "record": "25677964",
+      "doi": "10.5281/zenodo.25677964",
+      "title": "Two successor-cardinal questions in HOD as consequences of the far-side consistency theorem",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/hod-successor-questions/HOD_Successor_Questions.pdf",
+          "bytes": 232243,
+          "sha256": "792dbc4cebba338f5966b46167fe44bfdd385d724a68ca6324c33a049c488404"
+        },
+        {
+          "path": "related-problems/hod-successor-questions/HOD_Successor_Questions.tex",
+          "bytes": 11408,
+          "sha256": "76bb17eefba95b013fe91300df57d8376b4b3886d81d6be4202e3a703c015659"
+        }
+      ]
+    },
+    {
       "record": "25677740",
       "doi": "10.5281/zenodo.25677740",
       "title": "Proofs of Two Zero-Interlacing Conjectures of Jordaan and Kumar: Two-Point Completion for Meixner–Pollaczek and Pseudo-Jacobi Polynomials",
