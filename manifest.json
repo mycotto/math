@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25684296",
+      "doi": "10.5281/zenodo.25684296",
+      "title": "The Strong Mazur Conjecture and Covering Exponents on Abelian Varieties",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/strong-mazur-covering-exponents/Mazur_Hexagon.pdf",
+          "bytes": 386325,
+          "sha256": "d078b13e2af01662441538e786c14dd2315b1fde76b037d105ab1069c27eb4a9"
+        },
+        {
+          "path": "related-problems/strong-mazur-covering-exponents/Mazur_Hexagon.zip",
+          "bytes": 16679,
+          "sha256": "cc256d8ac5b200870bbf644788cd68803da2253ead92ea90ffa8c8d5c05d844d"
+        },
+        {
+          "path": "related-problems/strong-mazur-covering-exponents/Mazur_Metadata.txt",
+          "bytes": 1857,
+          "sha256": "14cab087bb0bbd7346ad8352766343c031d2114702185671f51abfd6eb16e35a"
+        }
+      ]
+    },
+    {
       "record": "25680910",
       "doi": "10.5281/zenodo.25680910",
       "title": "Off-branch intersections in cyclic covers: a counterexample to a Fermat-surface self-intersection formula",

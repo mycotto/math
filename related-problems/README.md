@@ -48,4 +48,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Fermat surfaces: self-intersection formula counterexample](fermat-self-intersection-formula/): explicit elliptic quintic with self-intersection −5 rather than +5 in Wang's arXiv v3 formula; correction by off-branch defects and power-map family. Not a counterexample to bounded negativity on a fixed surface.
 
+- [Strong Mazur conjecture and covering exponents](strong-mazur-covering-exponents/): conditional reductions (C for real closure; C and S for the quantitative exponent and discrepancy), with unconditional trace-kernel examples; not an unconditional solution or a Lean-verified theorem.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

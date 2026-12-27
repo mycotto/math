@@ -1,0 +1,24 @@
+Title
+The Strong Mazur Conjecture and Covering Exponents on Abelian Varieties
+
+Contributor
+Ma Yicen
+
+Abstract
+We reduce the strong form of Mazur's conjecture for abelian varieties to a stability property of polynomial relations among length-one path integrals on affine curves. The reduction uses a single curve through two prescribed points and the Kummer theorem for a point with Zariski-dense orbit. Under this stability hypothesis, normalized real logarithms of such a point are algebraically independent over the field of pure first periods. Assuming in addition a subspace theorem with curve-period coefficients, we compute the uniform covering exponent of every Zariski-dense subgroup of rational points. It is half the minimum, over positive-dimensional abelian quotients, of the rank of the projected subgroup divided by the dimension of the quotient. For a simple variety this gives Waldschmidt's conjectured exponent. Under the same two hypotheses we obtain a box discrepancy bound in the simple case. We give unconditional examples of the qualitative result in every dimension.
+
+Subjects
+Number Theory (math.NT)
+Algebraic Geometry (math.AG)
+
+MSC 2020
+Primary 11G10, 11J20. Secondary 11J13, 11K38, 14K15.
+
+Keywords
+Abelian varieties, Mazur's conjecture, rational points, Kummer theory, curve periods, Diophantine approximation, covering exponent, discrepancy
+
+Comments
+13 pages. Theorem 1.1 assumes Hypothesis C. Theorem 1.2 assumes Hypotheses C and S. Section 7 is unconditional. Appendix A identifies the relevant declarations in a fixed revision of the OpenAI math repository.
+
+Use of AI
+OpenAI ChatGPT developed arguments, identified and compared references, checked the finite example and drafted the English text. The cited Lean declarations were inspected at source level. Their dependencies were not independently rebuilt for this paper.
