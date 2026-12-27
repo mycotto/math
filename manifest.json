@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25677740",
+      "doi": "10.5281/zenodo.25677740",
+      "title": "Proofs of Two Zero-Interlacing Conjectures of Jordaan and Kumar: Two-Point Completion for Meixner–Pollaczek and Pseudo-Jacobi Polynomials",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/jordaan-kumar-interlacing/Interlacing_zh.pdf",
+          "bytes": 258830,
+          "sha256": "03ea79992d37788d908723f29cc981e4484c23250baaefbddf59c6848f8bdb87"
+        },
+        {
+          "path": "related-problems/jordaan-kumar-interlacing/Interlacing_Source.zip",
+          "bytes": 6236,
+          "sha256": "2e2e356166491255c76f58c6d800e314cadf4bde148e97423387ee6d6b16a0b8"
+        }
+      ]
+    },
+    {
       "record": "25677443",
       "doi": "10.5281/zenodo.25677443",
       "title": "An elementary counterexample to the Liu–Ponnusamy log-harmonic coefficient-difference conjecture",
