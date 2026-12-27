@@ -50,4 +50,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Strong Mazur conjecture and covering exponents](strong-mazur-covering-exponents/): conditional reductions (C for real closure; C and S for the quantitative exponent and discrepancy), with unconditional trace-kernel examples; not an unconditional solution or a Lean-verified theorem.
 
+- [Five-summand classical flag manifolds: Einstein metric counts](einstein-five-summands/): candidate exact counts 5, 6 or 8 for the stated family; full computational certificate replay passed, but the general Böhm–Wang–Ziller finiteness conjecture is not addressed.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

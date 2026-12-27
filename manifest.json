@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25686269",
+      "doi": "10.5281/zenodo.25686269",
+      "title": "Einstein Metrics on Classical Flag Manifolds with Five Isotropy Summands: Exact Counts and Two Thresholds",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/einstein-five-summands/BWZ_Positive_zh.pdf",
+          "bytes": 756923,
+          "sha256": "1c21708b40a012b1bd85ec085d3392078c14f0ad2490b6448db07eabefbb1084"
+        },
+        {
+          "path": "related-problems/einstein-five-summands/BWZ_Positive_Source.zip",
+          "bytes": 194939,
+          "sha256": "488a3ee1dc4209d5b8ea7127173ff17a168fd8db31e06a61c9a140f88a0d6537"
+        }
+      ]
+    },
+    {
       "record": "25684296",
       "doi": "10.5281/zenodo.25684296",
       "title": "The Strong Mazur Conjecture and Covering Exponents on Abelian Varieties",
