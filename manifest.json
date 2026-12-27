@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25686733",
+      "doi": "10.5281/zenodo.25686733",
+      "title": "Balanced Constructions of Intersecting Hypergraphs and Ryser Covering Numbers",
+      "publication_date": "2026-12-27",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/ryser-balanced-covering/Ryser_zh.pdf",
+          "bytes": 8617199,
+          "sha256": "928be47f928bd3bf89cff3c9d7c2ef8479f3eeed668e65cf36d9f6f059bb7f62"
+        },
+        {
+          "path": "related-problems/ryser-balanced-covering/Ryser_Source.zip",
+          "bytes": 518745,
+          "sha256": "39f9d5963050f6aac605090bd4094afca4a933e6acdbb1f9b51dca0fdfff135f"
+        }
+      ]
+    },
+    {
       "record": "25686269",
       "doi": "10.5281/zenodo.25686269",
       "title": "Einstein Metrics on Classical Flag Manifolds with Five Isotropy Summands: Exact Counts and Two Thresholds",

@@ -52,4 +52,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Five-summand classical flag manifolds: Einstein metric counts](einstein-five-summands/): candidate exact counts 5, 6 or 8 for the stated family; full computational certificate replay passed, but the general Böhm–Wang–Ziller finiteness conjecture is not addressed.
 
+- [Ryser covering conjecture: balanced intersecting hypergraph constructions](ryser-balanced-covering/): candidate all-rank balanced counterexamples with multiple intersections, bounded intersections and infinite subsequence linear constructions. All-rank exact one-point intersection with full covering number remains open here.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
