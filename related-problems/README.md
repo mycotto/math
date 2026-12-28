@@ -60,4 +60,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Common upper bounds with dependent choice](dc-common-upper-bounds/): candidate symmetric-ground hypergraph construction with DC below a regular support bound and injective KWP₁; proposed strengthening of Chen's surjective KWP₁* result for uncountable regular bounds. Not a refutation of the HOD conjecture or a result for a single classical Prikry extension.
 
+- [Canning's conjecture: lines on Fano complete intersections](canning-complete-intersections/): candidate joint-Jacobian extension of Yu's hypersurface swept-locus bound, including the full expected dimension in the smooth Fano range; not independently peer-reviewed or formally verified.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

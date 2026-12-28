@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25722518",
+      "doi": "10.5281/zenodo.25722518",
+      "title": "Lines on complete intersections and Canning's conjecture",
+      "publication_date": "2026-12-28",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/canning-complete-intersections/Canning_Revised.pdf",
+          "bytes": 290688,
+          "sha256": "e3e9a5fc6485c2504daa0ba22b9e82feafb5120314f1c51b8a37aa40f7139f76"
+        },
+        {
+          "path": "related-problems/canning-complete-intersections/Canning_Revised_Source.zip",
+          "bytes": 13305,
+          "sha256": "7139b53f1c573b8cac83f21dde528cc66ddc42f999452413e01764adbf8fc686"
+        }
+      ]
+    },
+    {
       "record": "25691639",
       "doi": "10.5281/zenodo.25691639",
       "title": "Common Upper Bounds with Dependent Choice: Injective Kinna–Wagner Coding for Symmetric Grounds",
