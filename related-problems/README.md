@@ -58,4 +58,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Liu–Ponnusamy: sharp covering and logarithmic coefficients](logharmonic-covering-coefficients/): proposed covering conjecture 5.2 and all-degree spiral counterexample to 5.1(c); partial 5.1(b), larger computational supplement pending public deposit.
 
+- [Common upper bounds with dependent choice](dc-common-upper-bounds/): candidate symmetric-ground hypergraph construction with DC below a regular support bound and injective KWP₁; proposed strengthening of Chen's surjective KWP₁* result for uncountable regular bounds. Not a refutation of the HOD conjecture or a result for a single classical Prikry extension.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

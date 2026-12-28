@@ -50,6 +50,7 @@ original title, citation, and license. Archived files are copied verbatim, and l
 
 | Date | Paper (DOI) | Files |
 | --- | --- | --- |
+| 2026-12-28 | [Common Upper Bounds with Dependent Choice: Injective Kinna–Wagner Coding for Symmetric Grounds](https://doi.org/10.5281/zenodo.25691639) | [English PDF](related-problems/dc-common-upper-bounds/HOD_DC.pdf) · [Chinese PDF](related-problems/dc-common-upper-bounds/HOD_DC_zh.pdf) · [Source](related-problems/dc-common-upper-bounds/HOD_DC_Source.zip) · [Scope](related-problems/dc-common-upper-bounds/README.md) |
 | 2026-12-27 | [Sharp Covering and Logarithmic Coefficients of Univalent Log-Harmonic Mappings](https://doi.org/10.5281/zenodo.25688344) | [PDF](related-problems/logharmonic-covering-coefficients/Logharmonic.pdf) · [TeX](related-problems/logharmonic-covering-coefficients/Logharmonic.tex) · [Scope](related-problems/logharmonic-covering-coefficients/README.md) |
 | 2026-12-27 | [A Choice Extension with No SVC Witness](https://doi.org/10.5281/zenodo.25689202) | [PDF](related-problems/hall-choice-extension/Hall_Choice_Extension.pdf) · [Source](related-problems/hall-choice-extension/Hall_Choice_Extension.typ) · [Scope](related-problems/hall-choice-extension/README.md) |
 | 2026-12-27 | [Balanced Constructions of Intersecting Hypergraphs and Ryser Covering Numbers](https://doi.org/10.5281/zenodo.25686733) | [PDF](related-problems/ryser-balanced-covering/Ryser_zh.pdf) · [Source](related-problems/ryser-balanced-covering/Ryser_Source.zip) · [Scope](related-problems/ryser-balanced-covering/README.md) |

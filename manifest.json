@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25691639",
+      "doi": "10.5281/zenodo.25691639",
+      "title": "Common Upper Bounds with Dependent Choice: Injective Kinna–Wagner Coding for Symmetric Grounds",
+      "publication_date": "2026-12-28",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/dc-common-upper-bounds/HOD_DC.pdf",
+          "bytes": 337733,
+          "sha256": "89b05caab89a707cc1550d7a394b609908c390243bb9ffd7c48436ee8bf1e6d5"
+        },
+        {
+          "path": "related-problems/dc-common-upper-bounds/HOD_DC_zh.pdf",
+          "bytes": 490851,
+          "sha256": "325ec4cc66721e31cc4f0bd867cfd8a885a09c6010e2661815436864dcd24971"
+        },
+        {
+          "path": "related-problems/dc-common-upper-bounds/HOD_DC_Source.zip",
+          "bytes": 34828,
+          "sha256": "4b8e8ee843d7a7ff89c821d1ad0af138e68702b88dccca8b1724ee3a6bd556ea"
+        }
+      ]
+    },
+    {
       "record": "25688344",
       "doi": "10.5281/zenodo.25688344",
       "title": "Sharp Covering and Logarithmic Coefficients of Univalent Log-Harmonic Mappings",
