@@ -62,4 +62,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Canning's conjecture: lines on Fano complete intersections](canning-complete-intersections/): candidate joint-Jacobian extension of Yu's hypersurface swept-locus bound, including the full expected dimension in the smooth Fano range; not independently peer-reviewed or formally verified.
 
+- [Strong partition properties and ultrafilters at singular cardinals](ramsey-strong-partition/): candidate answers to Dobrinen–Hathaway Questions 7.1 and 7.2 under AD + V = L(ℝ), with Fubini preservation and a varying-root Milliken counterexample to the unrestricted reduction-order wording. No claim for all equivalent countably closed forcings or the HOD conjecture.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25752394",
+      "doi": "10.5281/zenodo.25752394",
+      "title": "Strong partition properties and ultrafilters at singular cardinals",
+      "publication_date": "2026-12-29",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/ramsey-strong-partition/Ramsey_HOD.pdf",
+          "bytes": 322434,
+          "sha256": "05df680eb6a905c877e11dbd181f81afc7e3069aa5fcf6f29636a8b69c9e130f"
+        },
+        {
+          "path": "related-problems/ramsey-strong-partition/Ramsey_HOD_zh.pdf",
+          "bytes": 520077,
+          "sha256": "1a46f495ee0859c1e178c84b2b60d2193aae750bec298dd09d7bc146c29f89c4"
+        },
+        {
+          "path": "related-problems/ramsey-strong-partition/Ramsey_HOD_Source.zip",
+          "bytes": 32887,
+          "sha256": "baf85c2e198be8cba8a237bd8b0dd23fcf77c987ca910d5c53ffeb4b9d30d072"
+        }
+      ]
+    },
+    {
       "record": "25722518",
       "doi": "10.5281/zenodo.25722518",
       "title": "Lines on complete intersections and Canning's conjecture",
