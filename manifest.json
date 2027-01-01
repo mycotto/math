@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25859307",
+      "doi": "10.5281/zenodo.25859307",
+      "title": "The Burger–Li–Sarnak Spectrum from Bounded Arthur Parameters: A Conditional Proof",
+      "publication_date": "2027-01-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/burger-li-sarnak-atc/BLS_ATC_en.pdf",
+          "bytes": 219662,
+          "sha256": "5a2df8af1a2450f4306084c2905b63dcca82c0d049c2a9959cda5cdec2afa7b9"
+        },
+        {
+          "path": "related-problems/burger-li-sarnak-atc/BLS_ATC_zh.pdf",
+          "bytes": 365180,
+          "sha256": "19e0e8d749a22b9f0fed0ee3afccc68bb7e11ff8808c6935769625d6c9e31739"
+        },
+        {
+          "path": "related-problems/burger-li-sarnak-atc/BLS_ATC_Source.zip",
+          "bytes": 22300,
+          "sha256": "ed24a2972b45de23a22761f59bbfa2a5cf1b216445c1b08ba2187fd704aa9d73"
+        }
+      ]
+    },
+    {
       "record": "25752394",
       "doi": "10.5281/zenodo.25752394",
       "title": "Strong partition properties and ultrafilters at singular cardinals",

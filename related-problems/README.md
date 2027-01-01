@@ -64,4 +64,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Strong partition properties and ultrafilters at singular cardinals](ramsey-strong-partition/): candidate answers to Dobrinen–Hathaway Questions 7.1 and 7.2 under AD + V = L(ℝ), with Fubini preservation and a varying-root Milliken counterexample to the unrestricted reduction-order wording. No claim for all equivalent countably closed forcings or the HOD conjecture.
 
+- [Burger–Li–Sarnak spectrum from bounded Arthur parameters](burger-li-sarnak-atc/): conditional on OpenAI ATC XXII; seven-dimensional triality included in single-level spectral inclusion, with equality only for the original congruence tower closure.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
