@@ -1,0 +1,5 @@
+# Large Partial Quotient Transfer and the Square-Root Endpoint in the Marmi–Moussa–Yoccoz Conjecture: A Variational Revision
+
+[Zenodo preprint](https://doi.org/10.5281/zenodo.25868064) · [60-page Chinese manuscript](MMY_Variation_zh.pdf) · [XeLaTeX source, revision diff and finite-check programs](MMY_Variation_Source.zip)
+
+Candidate conditional proof of the global 1/2-Hölder endpoint. The uniform parabolic-explosion input A0 comes from Jaswal preprints; its justification, the puncture-area comparisons and global induction require independent review. Sections 12–13 develop mixed-variation and holomorphic-coordinate arguments; Section 19.2 is a local conditional coordinate estimate. No assumption of OpenAI's inverse-first-power estimate. Archive and source digest checked; finite variation script reproduced 216 three-point coefficients, 1,024 Fourier modes, 64 Laurent families, 5,021 rational orbit permutations and 512 annulus/radius checks. These do not verify the analytic argument. AI-assisted, unreviewed, not formally verified; no priority claim.

@@ -68,8 +68,12 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Local Invariant Cycles from Semistable to Regular Models: Conditional Proofs of Wu's Conjectures](wu-local-invariant-cycles/): conditional candidate proof, corrected sign convention and two-sided kernel comparison.
 
-- [An Adjoint Criterion and Three-Dimensional Cases of Ito's Torsion Weight–Monodromy Conjecture](ito-torsion-weight-monodromy/): conditional equivalences and partial three-dimensional results; general conjecture remains open.
+- [An Adjoint Criterion and Three-Dimensional Cases of Ito's Torsion Weight–Monodromy Conjecture](ito-torsion-weight-monodromy/): conditional equivalences and partial three-dimensional results; general conjecture remains open in v1.
+
+- [Integral Detection of Cycle Classes and Torsion Weight–Monodromy](ito-torsion-weight-monodromy/): version 2, general conditional candidate under ATC V and Chen; two field-coefficient rank identities and strengthened geometric arguments.
 
 - [Restriction Mass on the Full Imaginary Axis and Young's Logarithmic Asymptotic](young-restriction-mass/): conditional individual-form theorem and proposed unconditional density-one results.
+
+- [Large Partial Quotient Transfer and the Square-Root Endpoint in the Marmi–Moussa–Yoccoz Conjecture: A Variational Revision](mmy-variational-revision/): candidate square-root Hölder estimate under uniform parabolic-explosion input A0; analytic induction and external input not independently verified.
 
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

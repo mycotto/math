@@ -1,6 +1,54 @@
 {
   "records": [
     {
+      "record": "25868265",
+      "doi": "10.5281/zenodo.25868265",
+      "title": "Integral Detection of Cycle Classes and Torsion Weight–Monodromy",
+      "publication_date": "2027-01-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/ito-torsion-weight-monodromy/Ito_Monodromy_Revised.pdf",
+          "bytes": 259824,
+          "sha256": "4579d660bcad0a089a4a523891c53dc18c5ce333d3225ec0a98a290642d280ab"
+        },
+        {
+          "path": "related-problems/ito-torsion-weight-monodromy/Ito_Monodromy_Revised_Source.zip",
+          "bytes": 23328,
+          "sha256": "97d2078e0d3ad924bdcea52fa2cbc2c98c30d1a709edca2d17bdee7594a1c9ba"
+        }
+      ]
+    },
+    {
+      "record": "25868064",
+      "doi": "10.5281/zenodo.25868064",
+      "title": "Large Partial Quotient Transfer and the Square-Root Endpoint in the Marmi–Moussa–Yoccoz Conjecture: A Variational Revision",
+      "publication_date": "2027-01-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/mmy-variational-revision/MMY_Variation_zh.pdf",
+          "bytes": 825673,
+          "sha256": "feeebe33730bf1f6310761dd3e7ffaf4c93209c3b4e9ea722d43ec88a780d90f"
+        },
+        {
+          "path": "related-problems/mmy-variational-revision/MMY_Variation_Source.zip",
+          "bytes": 131717,
+          "sha256": "7bc2ab30814114e1a49eab0dfd740ab3a63d1612e75da84685e20c13cb9501ee"
+        }
+      ]
+    },
+    {
       "record": "25864573",
       "doi": "10.5281/zenodo.25864573",
       "title": "Restriction Mass on the Full Imaginary Axis and Young's Logarithmic Asymptotic",
