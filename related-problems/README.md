@@ -66,4 +66,10 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Burger–Li–Sarnak spectrum from bounded Arthur parameters](burger-li-sarnak-atc/): conditional on OpenAI ATC XXII; seven-dimensional triality included in single-level spectral inclusion, with equality only for the original congruence tower closure.
 
+- [Local Invariant Cycles from Semistable to Regular Models: Conditional Proofs of Wu's Conjectures](wu-local-invariant-cycles/): conditional candidate proof, corrected sign convention and two-sided kernel comparison.
+
+- [An Adjoint Criterion and Three-Dimensional Cases of Ito's Torsion Weight–Monodromy Conjecture](ito-torsion-weight-monodromy/): conditional equivalences and partial three-dimensional results; general conjecture remains open.
+
+- [Restriction Mass on the Full Imaginary Axis and Young's Logarithmic Asymptotic](young-restriction-mass/): conditional individual-form theorem and proposed unconditional density-one results.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

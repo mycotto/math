@@ -1,6 +1,83 @@
 {
   "records": [
     {
+      "record": "25864573",
+      "doi": "10.5281/zenodo.25864573",
+      "title": "Restriction Mass on the Full Imaginary Axis and Young's Logarithmic Asymptotic",
+      "publication_date": "2027-01-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/young-restriction-mass/Young_en.pdf",
+          "bytes": 206304,
+          "sha256": "9d6f9d470e4e12e37b907f582175545e721cc8f15f7afc60cb8ba65a742e68e5"
+        },
+        {
+          "path": "related-problems/young-restriction-mass/Young_zh.pdf",
+          "bytes": 350367,
+          "sha256": "4adfe04d50ff71a2b4cfeecc0c1efcb6076abb0e34e0412b0c46e55b2e028d5e"
+        },
+        {
+          "path": "related-problems/young-restriction-mass/Young_Source.zip",
+          "bytes": 47885,
+          "sha256": "42b70c910bc8ad81b25c7860d86459e07fc798b990d4e9e2bb23fd5499e206a6"
+        }
+      ]
+    },
+    {
+      "record": "25864560",
+      "doi": "10.5281/zenodo.25864560",
+      "title": "An Adjoint Criterion and Three-Dimensional Cases of Ito's Torsion Weight–Monodromy Conjecture",
+      "publication_date": "2027-01-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/ito-torsion-weight-monodromy/Ito_Adjoint_zh.pdf",
+          "bytes": 457789,
+          "sha256": "a955cb08339eea012d902b55660bcd50c9f7f825f491656c8813eede09fcf704"
+        },
+        {
+          "path": "related-problems/ito-torsion-weight-monodromy/Ito_Adjoint_Source.zip",
+          "bytes": 17302,
+          "sha256": "43ce9429951252914075793b732b3fc944e635eff4b022719da1ec412d165f85"
+        }
+      ]
+    },
+    {
+      "record": "25864542",
+      "doi": "10.5281/zenodo.25864542",
+      "title": "Local Invariant Cycles from Semistable to Regular Models: Conditional Proofs of Wu's Conjectures",
+      "publication_date": "2027-01-01",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/wu-local-invariant-cycles/Wu_Audit_zh.pdf",
+          "bytes": 380091,
+          "sha256": "c693d2cda1121b7c8a20b720ab5ebd4f1a42dbdcc39df108095b89a0ec3d0512"
+        },
+        {
+          "path": "related-problems/wu-local-invariant-cycles/Wu_Audit_Source.zip",
+          "bytes": 13365,
+          "sha256": "e91ba98f8ecbd996343fe42eed7d886e6c6cf24da223be199c09c8f43a34724a"
+        }
+      ]
+    },
+    {
       "record": "25859307",
       "doi": "10.5281/zenodo.25859307",
       "title": "The Burger–Li–Sarnak Spectrum from Bounded Arthur Parameters: A Conditional Proof",
