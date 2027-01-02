@@ -1,6 +1,35 @@
 {
   "records": [
     {
+      "record": "25901013",
+      "doi": "10.5281/zenodo.25901013",
+      "title": "Stable Lattices and the First Failure of Semisimple Reduction",
+      "publication_date": "2027-01-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/stable-lattices/Stable_Lattices.pdf",
+          "bytes": 314062,
+          "sha256": "210cac341110f8e68314bde0620046410206250f6798464df7b369a0bb6a568d"
+        },
+        {
+          "path": "related-problems/stable-lattices/Stable_Lattices_zh.pdf",
+          "bytes": 544934,
+          "sha256": "c76fc5dfaf5ac313822e08cf76db3ff001971fb2cffe0c98ee2c68c33c772ae9"
+        },
+        {
+          "path": "related-problems/stable-lattices/Stable_Lattices_Source.zip",
+          "bytes": 34923,
+          "sha256": "cf545761a40d52c38673631a2929e849655faa2d897c85c862006760c505c2ac"
+        }
+      ]
+    },
+    {
       "record": "25888749",
       "doi": "10.5281/zenodo.25888749",
       "title": "The Joint Discrepancy Spectrum of Primitive Representations of Degree Three: Finite Groups, Compact Groups and Frobenius Densities",

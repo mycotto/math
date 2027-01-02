@@ -78,4 +78,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [The Joint Discrepancy Spectrum of Primitive Representations of Degree Three](martin-walji-discrepancy-spectrum/): candidate full two-sided primitive spectrum; automorphic application conditional on ATC VIII.
 
+- [Stable Lattices and the First Failure of Semisimple Reduction](stable-lattices/): two-copy stable-lattice criterion and Smith-form defect formula; arithmetic applications conditional on ATC.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).
