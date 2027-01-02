@@ -76,4 +76,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Large Partial Quotient Transfer and the Square-Root Endpoint in the Marmi–Moussa–Yoccoz Conjecture: A Variational Revision](mmy-variational-revision/): candidate square-root Hölder estimate under uniform parabolic-explosion input A0; analytic induction and external input not independently verified.
 
+- [The Joint Discrepancy Spectrum of Primitive Representations of Degree Three](martin-walji-discrepancy-spectrum/): candidate full two-sided primitive spectrum; automorphic application conditional on ATC VIII.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

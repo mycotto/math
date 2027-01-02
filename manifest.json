@@ -1,6 +1,30 @@
 {
   "records": [
     {
+      "record": "25888749",
+      "doi": "10.5281/zenodo.25888749",
+      "title": "The Joint Discrepancy Spectrum of Primitive Representations of Degree Three: Finite Groups, Compact Groups and Frobenius Densities",
+      "publication_date": "2027-01-02",
+      "type": "publication",
+      "subtype": "preprint",
+      "license": "cc-by-4.0",
+      "authors": [
+        "mycotto"
+      ],
+      "files": [
+        {
+          "path": "related-problems/martin-walji-discrepancy-spectrum/GL3_Spectrum.pdf",
+          "bytes": 434179,
+          "sha256": "89228453a0df0d1b51de29b27965d0cbe5676372160f2da049b80d6125270df8"
+        },
+        {
+          "path": "related-problems/martin-walji-discrepancy-spectrum/GL3_Spectrum_Only_Source.zip",
+          "bytes": 40876,
+          "sha256": "e3481f4f9b3ca2acc8d181e2f60026395a99411905460f3d3fcdb7d4a50daca2"
+        }
+      ]
+    },
+    {
       "record": "25868265",
       "doi": "10.5281/zenodo.25868265",
       "title": "Integral Detection of Cycle Classes and Torsion Weight–Monodromy",
