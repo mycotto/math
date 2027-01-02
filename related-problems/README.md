@@ -80,4 +80,6 @@ This index separates special cases, reductions and neighboring questions from co
 
 - [Stable Lattices and the First Failure of Semisimple Reduction](stable-lattices/): two-copy stable-lattice criterion and Smith-form defect formula; arithmetic applications conditional on ATC.
 
+- [Dewar–Kitson–Nixon sparsity conjecture](dkn-sparsity-rigidity/): AI-assisted candidate proofs through dimension five and arbitrary dimension for odd/noninteger p; small even p in dimension six and higher remain outside scope. Finite certificates are not general proof verification.
+
 See the [complete-statement index](../solved-conjectures/) and [preliminary archive](../preliminary/).

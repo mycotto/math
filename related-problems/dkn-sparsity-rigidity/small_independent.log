@@ -1,0 +1,17 @@
+[3, 6, 15, 28, 45]
+1672056 890488
+5 (0, 0, 0, 0, 4) OK
+5 (0, 0, 0, 1, 3) OK
+5 (0, 0, 0, 2, 2) OK
+5 (0, 0, 1, 1, 2) OK
+5 (0, 1, 1, 1, 1) OK
+27 (0, 0, 0, 0, 4) OK
+27 (0, 0, 0, 1, 3) OK
+27 (0, 0, 0, 2, 2) OK
+27 (0, 0, 1, 1, 2) OK
+27 (0, 1, 1, 1, 1) OK
+n 2 m 2 roots 2 operator_det 3 tree_det 232 seed 451
+n 3 m 2 roots 9 operator_det 38 tree_det 137 seed 451
+n 4 m 2 roots 64 operator_det 205 tree_det 76 seed 451
+n 5 m 2 roots 625 operator_det 45 tree_det 151 seed 451
+Small certificates passed.
