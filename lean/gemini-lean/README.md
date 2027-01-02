@@ -29,3 +29,9 @@ e3834062313220d009b86585082eb5153fad881a24116aacaba9cd65c086a59e  Gemini_Lean_20
 ## Reproduction
 
 Download the ZIP from the linked DOI, extract each original project into its own directory, follow the included pinned toolchain and README, run `lake build`, and replay the specified axiom audit. Every release includes source packages, coverage notes, and independent audit/build evidence. Read the batch README for limitations. This is a supplementary software index, not a claim of complete conjecture proofs.
+
+## Combined GitHub mirror
+
+[Download all five original archives, with checksums](Gemini_Lean_2027-01-02_All_Batches.zip).
+
+SHA-256: `d864ac577a27c4bb6e29ffdf9933b8c63fb817d37c06cff542dac794c617e8f1`.
